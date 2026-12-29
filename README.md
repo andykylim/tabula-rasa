@@ -57,6 +57,16 @@ carries a `tabula-rasa` command (the same server), so an installed
 copy can be run from anywhere. Or skip npm entirely and serve the
 folder with any static server.
 
+## Editions
+
+The design library under `library/` is most of this repository's
+size, and none of it is needed to run: boards carry copies of
+everything they use. `npm run dist` cuts two downloads into
+`dist/`: `tabula-rasa-lite.zip`, the whole system without the
+library (about 10 MB, with a short note inside `library/`
+explaining the extra), and `tabula-rasa-library.zip`, the library
+on its own, for adding to a lite edition later.
+
 ## Licence
 
 MIT, for the engine, kits and demo content: see `LICENSE`. The
