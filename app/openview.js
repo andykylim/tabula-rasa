@@ -346,6 +346,31 @@ export function createOpenView(deps) {
     } else if (item.type === "html") {
       const iframe = deps.el("iframe", "open-frame", box);
       iframe.src = src;
+      // A transparent shield over the frame takes every gesture
+      // in this document, where the stage's own handlers own
+      // them. Prevention inside the frame's document, below, was
+      // not enough on a phone: an in app browser can still pinch
+      // zoom the frame's content natively, the frame documents
+      // carry no viewport limits of their own, and the native
+      // zoom and this view's zoom then fought, growing and
+      // shrinking over each other, which read as the frame
+      // zooming in and out. With the shield, a touch over a web
+      // page behaves exactly like a touch over a photograph.
+      // The one thing the shield would take away is tapping
+      // inside the frame, so a click is forwarded to whatever
+      // sits at that point in the frame's own document.
+      const shield = deps.el("div", "open-shield", box);
+      shield.addEventListener("click", (e) => {
+        const win = iframe.contentWindow;
+        if (!win || !win.document) return;
+        const r = iframe.getBoundingClientRect();
+        const scale = iframe.clientWidth ? r.width / iframe.clientWidth : 1;
+        const el = win.document.elementFromPoint(
+          (e.clientX - r.left) / scale,
+          (e.clientY - r.top) / scale,
+        );
+        if (el) el.click();
+      });
       iframe.addEventListener("load", () => {
         try {
           const win = iframe.contentWindow;
@@ -353,17 +378,15 @@ export function createOpenView(deps) {
           win.addEventListener("keydown", (e) => {
             if (e.key === "Escape") closeOpen();
           });
-          // The frame's document gets no say in page zoom. A pinch
-          // that starts here never reaches the parent document's
-          // gesture prevention, and iOS browsers answer it with a
-          // page zoom: the chrome grows, the view refits into the
-          // shrunken band, and the frame ends up the size it was.
-          // So the gesture is stopped in this document and every
-          // gesture below is forwarded to the view's own zoom and
-          // pan instead. touch-action none makes the frame report
-          // its touches rather than spend them on its own gestures;
-          // the frame is a fixed size box with nowhere to scroll,
-          // and taps still click through.
+          // The frame's document gets no say in page zoom. The
+          // shield above the frame takes gestures in the parent
+          // document; this is the second line of defence for any
+          // gesture that still arrives here, stopped in this
+          // document and forwarded to the view's own zoom and pan
+          // instead. touch-action none makes the frame report
+          // its touches rather than spend them on its own
+          // gestures; the frame is a fixed size box with nowhere
+          // to scroll, and taps still click through.
           win.addEventListener("gesturestart", (e) => e.preventDefault());
           win.addEventListener("gesturechange", (e) => e.preventDefault());
           const doc = iframe.contentDocument;

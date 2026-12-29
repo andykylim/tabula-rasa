@@ -531,6 +531,12 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
   position: absolute; inset: 0; border: 0; pointer-events: none; background: white;
   transition: opacity 0.25s ease;
 }
+/* The Open view's gesture shield over an HTML frame: invisible,
+   and it takes the frame's touches in the parent document so a
+   pinch is the view's own zoom, never the browser's. */
+.frame-box .open-shield {
+  position: absolute; inset: 0; touch-action: none;
+}
 .frame-box iframe.live-frame.loading { opacity: 0; }
 .frame-placeholder {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
