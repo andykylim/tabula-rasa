@@ -21,6 +21,27 @@ const boardSlug = params.get("board");
 
 const boardBase = (slug) => `boards/${slug}/`;
 
+// The page is an app surface, not a document: nothing on it
+// should ever page zoom. Every pinch belongs to the app (the
+// camera on the board, the zoom in the Open view, the zoom in
+// Present mode), and each of those handles its own gestures.
+// The defences elsewhere, the meta viewport, touch-action and
+// the camera's gesturestart prevention, are only partly honoured
+// by in app browsers, whose own pinch handling can still take a
+// gesture that starts on the chrome, a bar or a pill, and zoom
+// the whole page, navigation and all. Owning multi-touch at the
+// document level is the reliable stop: a second finger's touch
+// is prevented here, everywhere, and the app's own handlers,
+// which listen to pointer and touch events of their own, are
+// unaffected. Single touches are never touched, so the panel
+// and the scrolling fit still scroll.
+document.addEventListener("touchstart", (e) => {
+  if (e.touches.length > 1) e.preventDefault();
+}, { passive: false });
+document.addEventListener("touchmove", (e) => {
+  if (e.touches.length > 1) e.preventDefault();
+}, { passive: false });
+
 // Load failures name the problem, in the words the fatal view
 // shows: what was asked for, and what came back.
 async function fetchJson(url) {

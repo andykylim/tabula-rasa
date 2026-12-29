@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { presentFitRect } from "../app/present.js";
+import { presentFitRect, presentLocalPoint } from "../app/present.js";
 
 // Present mode fits each frame into the visible rectangle of the
 // page, holding back two zones for its own chrome: the top corner
@@ -66,4 +66,23 @@ test("a degenerate visible area still yields a usable rect", () => {
   });
   assert.equal(r.w, 80);
   assert.equal(r.h, 80);
+});
+
+// Pinch points are converted into the viewport's local
+// coordinates before the camera sees them. Unturned that is the
+// offset within the screen box; turned, the local axes run down
+// the screen and in from its right edge.
+test("presentLocalPoint: unturned is the offset within the box", () => {
+  const p = presentLocalPoint({ x: 110, y: 220, rect: { left: 10, top: 20 }, rotated: false, layoutW: 390 });
+  assert.deepEqual(p, { x: 100, y: 200 });
+});
+
+test("presentLocalPoint: turned swaps the axes and mirrors y", () => {
+  const p = presentLocalPoint({ x: 90, y: 300, rect: { left: 0, top: 0 }, rotated: true, layoutW: 390 });
+  assert.deepEqual(p, { x: 300, y: 300 });
+});
+
+test("presentLocalPoint: turned honours a screen box offset", () => {
+  const p = presentLocalPoint({ x: 95, y: 307, rect: { left: 5, top: 7 }, rotated: true, layoutW: 390 });
+  assert.deepEqual(p, { x: 300, y: 300 });
 });

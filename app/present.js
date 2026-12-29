@@ -10,6 +10,17 @@
 // restores the camera to exactly where it was before Present
 // started.
 //
+// The reader can pinch to look closer at the current frame, and
+// drag it around while zoomed, the same promise as the Open
+// view. Present owns that gesture itself, through the camera but
+// with the camera locked against its own input: an unlocked
+// camera zoomed away from the fit and the visible rectangle
+// refits then snapped it back, which felt like glitching, and a
+// pinch the app did not take was left for the browser to answer
+// with a page zoom that grew the bar and the pills along with
+// everything else. Stepping, turning or leaving resets the zoom
+// to the fit, and a double tap resets it in place.
+//
 // The fit area is the visible rectangle of the page, not the
 // layout viewport, the same discipline as the Open view: in an in
 // app browser the layout viewport can be taller than the part of
@@ -67,10 +78,29 @@ export function presentFitRect({ vis, layoutW, rotated, barH, pillH }) {
   };
 }
 
+// A screen point in the viewport's local coordinates, the
+// space the camera works in. Unturned, local is the point's
+// offset within the viewport's screen box. Turned, the element
+// is rotated 90 degrees clockwise about its centre, so its
+// local x axis runs down the screen and its local y axis runs
+// from the screen's right edge leftwards (the same axes
+// presentFitRect uses): local x is the screen y, and local y is
+// the layout width minus the screen x. rect is the viewport's
+// screen box, layoutW the layout width. Pure, so the tests can
+// pin it.
+export function presentLocalPoint({ x, y, rect, rotated, layoutW }) {
+  const sx = x - rect.left;
+  const sy = y - rect.top;
+  if (!rotated) return { x: sx, y: sy };
+  return { x: sy, y: layoutW - sx };
+}
+
 export function createPresent(deps) {
   let index = -1;
   let returnView = null;
   let rotated = false;
+  let presentZoom = 1;
+  let presentGesturing = false;
 
   let smoothTimer = null;
 
@@ -167,9 +197,6 @@ export function createPresent(deps) {
     rotated = on;
     $("viewport").classList.toggle("present-rotated", on);
     sizeTurnedViewport();
-    // In the turned view the pointer maths no longer line up, and a
-    // slideshow does not need them: the bar and the keys navigate.
-    deps.camera().locked = on;
     $("present-rotate").setAttribute("aria-pressed", String(on));
   }
 
@@ -179,6 +206,7 @@ export function createPresent(deps) {
   }
 
   function fitPresent(item) {
+    presentZoom = 1;
     const b = presentItemBox(item);
     deps.camera().fitRectIn(b.x, b.y, b.w, b.h, presentRect(rotated));
   }
@@ -188,6 +216,11 @@ export function createPresent(deps) {
     if (index < 0) returnView = { ...deps.camera().view };
     index = startAt;
     if (rotated) setPresentRotated(false);
+    // The camera is locked for the whole presentation: its own
+    // drag and pinch would fight the fit, and the bar and the
+    // keys are the navigation. Present's own pinch below is the
+    // one gesture that still moves the camera.
+    deps.camera().locked = true;
     $("board-ui").classList.add("presenting");
     $("present-bar").hidden = false;
     $("present-exit").hidden = false;
@@ -218,18 +251,26 @@ export function createPresent(deps) {
 
   // A resize or a real device turn while presenting: recheck the
   // rotation still applies, then refit the current frame in place.
+  // Mid pinch, and while the reader is zoomed in, the refit is
+  // skipped: the visible rectangle wobbles during a gesture in an
+  // in app browser, and refitting into the wobble snapped the
+  // frame back to its fit over and over, which was the glitching
+  // a pinch in Present used to do.
   function refitPresent() {
     const item = deps.items()[index];
     if (!item) return;
+    if (presentGesturing) return;
     if (rotated) sizeTurnedViewport();
     if (rotated && !canPresentRotate(item)) setPresentRotated(false);
     syncPresentRotate(item);
+    if (presentZoom > 1) return;
     fitPresent(item);
   }
 
   function stopPresent() {
     index = -1;
     if (rotated) setPresentRotated(false);
+    deps.camera().locked = false;
     $("board-ui").classList.remove("presenting");
     $("present-bar").hidden = true;
     $("present-exit").hidden = true;
@@ -248,6 +289,92 @@ export function createPresent(deps) {
     setPresentRotated(!rotated);
     animateCamera(() => fitPresent(deps.items()[index]));
   }
+
+  // Pinch to look closer, and drag while zoomed, owned as touch
+  // (see the note at the top of this file). The camera is locked,
+  // so these handlers are the only input that moves it while
+  // presenting. Points are converted into the viewport's local
+  // coordinates, turned or not, because that is the space the
+  // camera's zoom and view work in; the conversion for the
+  // turned view is presentLocalPoint above.
+  function toLocal(cx, cy) {
+    const rect = $("viewport").getBoundingClientRect();
+    return presentLocalPoint({ x: cx, y: cy, rect, rotated, layoutW: innerWidth });
+  }
+
+  let presentTouch = null;
+  const vpEl = $("viewport");
+  vpEl.addEventListener("touchstart", (e) => {
+    if (index < 0) return;
+    if (e.touches.length === 2) {
+      const a = e.touches[0];
+      const b = e.touches[1];
+      presentTouch = {
+        pinch: true,
+        d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+        mx: (a.clientX + b.clientX) / 2,
+        my: (a.clientY + b.clientY) / 2,
+      };
+      presentGesturing = true;
+      e.preventDefault();
+    } else if (e.touches.length === 1 && presentZoom > 1) {
+      presentTouch = { pinch: false, x: e.touches[0].clientX, y: e.touches[0].clientY };
+      presentGesturing = true;
+      e.preventDefault();
+    }
+  }, { passive: false });
+  vpEl.addEventListener("touchmove", (e) => {
+    if (!presentTouch) return;
+    e.preventDefault();
+    const cam = deps.camera();
+    if (presentTouch.pinch && e.touches.length === 2) {
+      const a = e.touches[0];
+      const b = e.touches[1];
+      const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      const mx = (a.clientX + b.clientX) / 2;
+      const my = (a.clientY + b.clientY) / 2;
+      const prev = toLocal(presentTouch.mx, presentTouch.my);
+      const now = toLocal(mx, my);
+      cam.setView({
+        k: cam.view.k,
+        x: cam.view.x + (now.x - prev.x),
+        y: cam.view.y + (now.y - prev.y),
+      });
+      if (presentTouch.d > 0 && d > 0) {
+        const target = Math.min(4, Math.max(1, presentZoom * (d / presentTouch.d)));
+        const r = target / presentZoom;
+        if (r !== 1) {
+          cam.zoomAt(now.x, now.y, r);
+          presentZoom = target;
+        }
+      }
+      presentTouch.d = d;
+      presentTouch.mx = mx;
+      presentTouch.my = my;
+    } else if (!presentTouch.pinch && e.touches.length === 1) {
+      const prev = toLocal(presentTouch.x, presentTouch.y);
+      const now = toLocal(e.touches[0].clientX, e.touches[0].clientY);
+      const cam2 = deps.camera();
+      cam2.setView({
+        k: cam2.view.k,
+        x: cam2.view.x + (now.x - prev.x),
+        y: cam2.view.y + (now.y - prev.y),
+      });
+      presentTouch.x = e.touches[0].clientX;
+      presentTouch.y = e.touches[0].clientY;
+    }
+  }, { passive: false });
+  const endPresentTouch = () => {
+    presentTouch = null;
+    presentGesturing = false;
+  };
+  vpEl.addEventListener("touchend", endPresentTouch);
+  vpEl.addEventListener("touchcancel", endPresentTouch);
+  vpEl.addEventListener("dblclick", () => {
+    if (index >= 0 && presentZoom > 1) {
+      animateCamera(() => fitPresent(deps.items()[index]));
+    }
+  });
 
   return {
     start: startPresent,
