@@ -623,7 +623,11 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
      twice; unset, the plain env inset applies. */
   bottom: calc(16px + var(--open-sab, env(safe-area-inset-bottom)));
   display: flex; align-items: center; gap: 2px;
-  max-width: calc(100vw - 24px);
+  /* Capped against the view itself, not 100vw: the view is sized
+     to the visible rectangle, which is narrower than the layout
+     viewport when the page is zoomed or an in app browser eats
+     into it, and a vw cap let the bar spill off both sides. */
+  max-width: calc(100% - 24px);
   background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-bar);
   padding: 5px; box-shadow: var(--shadow-bar);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -631,7 +635,7 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
 #open-head {
   position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
   top: calc(12px + var(--open-sat, env(safe-area-inset-top)));
-  width: max-content; max-width: calc(100vw - 24px);
+  width: max-content; max-width: calc(100% - 24px);
   background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-bar);
   padding: 9px 18px 10px; box-shadow: var(--shadow-bar);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
