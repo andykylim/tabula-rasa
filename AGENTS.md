@@ -41,6 +41,50 @@ of subject needs a new kit in `kits/`, or at most a new size preset in
    before you present it. Check that nothing is cut off, no frame is a
    grey placeholder, and the first screenful makes sense at Fit.
 
+## Bringing in an existing project
+
+Often the person is not asking you to design anything. They have an
+app, a site or a design that already exists, and they want it on a
+board so they can look at it whole. Then your job is to bring copies
+in, faithfully. Two rules govern everything below: never modify the
+project you took the work from, and everything on a board is a local
+file. A frame never points at a live address; a board is a self
+contained folder that shows what was captured, as it was captured,
+even offline.
+
+Take the first route that fits:
+
+1. Files as they stand. Finished HTML, images, SVGs and markdown go
+   in as they are, with the assets they reference (images, fonts,
+   stylesheets) copied alongside, keeping their relative paths. The
+   canvas displays them untouched.
+2. A project with a build step. Run the build in the project's own
+   repo, with its own install and its own build command, then take
+   the build output (the `dist`, `build`, `out` or `public` folder,
+   whatever it produces) as the files for route 1. Never hand the
+   canvas unbuilt source, and never wire the canvas into their
+   build; the canvas has no build step of its own and needs none.
+3. A deployed site. Save the pages and their assets from the live
+   address. If JavaScript assembles the pages in the browser, open
+   them in a browser instead and capture what renders: save the
+   rendered pages, or take a screenshot of each screen at the
+   frame's size and use it as an image frame. A screenshot is a
+   perfectly good frame; it is often the most faithful one.
+4. Nothing capturable. If the screens sit behind a login, live data
+   or a backend you cannot reach, rebuild them as static frames
+   from the source and the design, following the kit as usual, and
+   say plainly in the board's notes that they are recreations.
+
+Whichever route you took, record it: the board's notes name where
+the frames came from, when they were captured, and which route. If
+a screen shows data, note the state it was in (the date, test data
+or real, whose account) so nobody later mistakes a capture for the
+live thing. Work on a copy throughout: if you cloned their repo,
+the clone is your working copy and nothing is ever pushed back to
+theirs. Then finish as usual: scene, `npm run thumbs`,
+`npm run index`, `npm test`, and look at the board before you
+present it.
+
 ## Viewing a board
 
 Boards are keyboard viewable: Tab reaches the frames, the arrow
