@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" font-family="Inter, Arial, sans-serif">
+  <rect width="920" height="600" fill="#F4EFE6"/>
+  <text x="48" y="60" font-size="13" font-weight="600" letter-spacing="2.5" fill="#C2511B">THE SHOWROOM · ST PHILIPS, BRISTOL</text>
+  <text x="48" y="94" font-size="28" font-weight="300" fill="#1E2A23">One room: look, ride, buy, service.</text>
+
+  <!-- shell: 20 m x 6.5 m = 130 sq m = 1,400 sq ft -->
+  <g>
+    <rect x="70" y="150" width="780" height="264" fill="#FBF8F1" stroke="#22402F" stroke-width="4"/>
+    <!-- entrance -->
+    <rect x="120" y="406" width="90" height="10" fill="#F4EFE6"/>
+    <path d="M120 414 A90 90 0 0 1 210 324" fill="none" stroke="#B9AE97" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="165" y="440" font-size="13" font-weight="600" fill="#1E2A23" text-anchor="middle">ENTRANCE</text>
+
+    <!-- display -->
+    <rect x="86" y="166" width="300" height="150" fill="#EFE7D3"/>
+    <text x="106" y="196" font-size="15" font-weight="700" fill="#22402F">DISPLAY</text>
+    <text x="106" y="218" font-size="13" fill="#5C6A61">Six Dray One bikes, one per colour</text>
+    <text x="106" y="236" font-size="13" fill="#5C6A61">and one cut in half to show the frame</text>
+    <g fill="none" stroke="#7D9B76" stroke-width="5" stroke-linecap="round">
+      <path d="M120 286 l44 -16 M164 270 l30 16 M214 286 l44 -16 M258 270 l30 16 M308 286 l44 -16"/>
+    </g>
+
+    <!-- workshop -->
+    <rect x="402" y="166" width="250" height="150" fill="#E4E9DF"/>
+    <text x="422" y="196" font-size="15" font-weight="700" fill="#22402F">WORKSHOP</text>
+    <text x="422" y="218" font-size="13" fill="#5C6A61">Three stands. Every bike is assembled</text>
+    <text x="422" y="236" font-size="13" fill="#5C6A61">and serviced here, in the open.</text>
+    <g stroke="#22402F" stroke-width="3" fill="none">
+      <rect x="430" y="262" width="52" height="26"/>
+      <rect x="500" y="262" width="52" height="26"/>
+      <rect x="570" y="262" width="52" height="26"/>
+    </g>
+
+    <!-- handover -->
+    <rect x="668" y="166" width="166" height="150" fill="#F3DFD2"/>
+    <text x="688" y="196" font-size="15" font-weight="700" fill="#22402F">HANDOVER</text>
+    <text x="688" y="218" font-size="13" fill="#5C6A61">Fitting, first ride</text>
+    <text x="688" y="236" font-size="13" fill="#5C6A61">out of the yard door,</text>
+    <text x="688" y="254" font-size="13" fill="#5C6A61">helmets on the wall.</text>
+
+    <!-- office and store -->
+    <rect x="86" y="332" width="300" height="66" fill="#EFE7D3"/>
+    <text x="106" y="372" font-size="14" font-weight="700" fill="#22402F">COFFEE AND COUNTER</text>
+    <rect x="402" y="332" width="250" height="66" fill="#E4E9DF"/>
+    <text x="422" y="372" font-size="14" font-weight="700" fill="#22402F">PARTS STORE</text>
+    <rect x="668" y="332" width="166" height="66" fill="#EFE7D3"/>
+    <text x="688" y="372" font-size="14" font-weight="700" fill="#22402F">OFFICE</text>
+
+    <!-- yard door -->
+    <rect x="700" y="406" width="90" height="10" fill="#F4EFE6"/>
+    <text x="745" y="440" font-size="13" font-weight="600" fill="#1E2A23" text-anchor="middle">YARD DOOR</text>
+  </g>
+
+  <!-- dimensions -->
+  <g stroke="#5C6A61" stroke-width="1.5">
+    <line x1="70" y1="486" x2="850" y2="486"/>
+    <line x1="70" y1="476" x2="70" y2="496"/>
+    <line x1="850" y1="476" x2="850" y2="496"/>
+  </g>
+  <text x="460" y="514" font-size="16" font-weight="600" fill="#1E2A23" text-anchor="middle">20 m x 6.5 m · 130 sq m · 1,400 sq ft</text>
+  <text x="48" y="556" font-size="14" fill="#5C6A61">Plan drawn for this board, following the space kit. Layout reference: the Vossen studio pages in the Canvas library (library/space).</text>
+</svg>

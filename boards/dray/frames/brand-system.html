@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dray, brand system: colour, type, voice</title>
+<!--
+  Drawn from the brand book template in
+  library/brand-identity/brand-book/ (brand-book-studio, MIT):
+  its palette page, type page and voice page, condensed onto
+  one frame. Content is Dray's own.
+-->
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300; src: url(fonts/Fraunces-300.woff2) format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 300; src: url(fonts/Fraunces-300i.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url(fonts/Inter-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url(fonts/Inter-600.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url(fonts/Inter-700.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Inter', sans-serif; background: #F4EFE6; color: #1E2A23; }
+.frame { width: 560px; height: 440px; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C2511B; }
+h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 27px; line-height: 1.12; }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.sw { border-radius: 10px; padding: 10px; height: 86px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 11px; line-height: 1.35; box-shadow: 0 1px 2px rgba(30,42,35,.06), 0 8px 24px rgba(30,42,35,.05); }
+.sw b { font-size: 12px; }
+.sw.green { background: #22402F; color: #EDE6D6; }
+.sw.cream { background: #FBF8F1; color: #1E2A23; }
+.sw.orchard { background: #7D9B76; color: #14231A; }
+.sw.blossom { background: #E2A3B4; color: #3A1F27; }
+.sw.ember { background: #C2511B; color: #FFF7EA; }
+.type { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.type .cell { background: #FBF8F1; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(30,42,35,.05), 0 8px 24px rgba(30,42,35,.05); }
+.type .lab { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6A61; }
+.type .big-serif { font-family: 'Fraunces', serif; font-weight: 300; font-size: 30px; margin-top: 6px; }
+.type .big-sans { font-weight: 700; font-size: 21px; margin-top: 9px; }
+.voice { border-top: 1px solid #E3DCCB; padding-top: 14px; font-size: 14px; line-height: 1.55; }
+.voice b { font-weight: 700; }
+.voice .no { color: #5C6A61; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div>
+    <p class="eyebrow">Brand system · Pages 4 to 9, condensed</p>
+    <h2>Depot green, cream, and one warm accent.</h2>
+  </div>
+  <div class="swatches">
+    <div class="sw green"><b>Depot</b>#22402F</div>
+    <div class="sw cream"><b>Cream</b>#F4EFE6</div>
+    <div class="sw orchard"><b>Orchard</b>#7D9B76</div>
+    <div class="sw blossom"><b>Blossom</b>#E2A3B4</div>
+    <div class="sw ember"><b>Ember</b>#C2511B</div>
+  </div>
+  <div class="type">
+    <div class="cell"><p class="lab">Display · Fraunces</p><p class="big-serif">Carry it all.</p></div>
+    <div class="cell"><p class="lab">Text · Inter</p><p class="big-sans">200 kg, all in.</p></div>
+  </div>
+  <p class="voice"><b>Voice:</b> plain words, loads before features. We say <b>carries two children</b>, never <span class="no">transports up to two juvenile passengers</span>. Numbers are stated once and kept everywhere.</p>
+</div>
+</body>
+</html>

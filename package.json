@@ -1,7 +1,6 @@
 {
   "description": "A canvas an agent fills and a person explores. Editing happens in files, never on the canvas.",
-  "name": "canvas",
-  "private": true,
+  "name": "tabula-rasa",
   "scripts": {
     "check": "node scripts/check.mjs",
     "index": "node scripts/index.mjs",

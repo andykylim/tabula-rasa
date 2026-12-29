@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Adapted for the Dray companion app from the Canvas library Stride screens (library/app, ummydev/ui-templates, MIT): layout, components and type are the template's own; every word and figure is Dray's. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dray app · Ride complete</title>
+<!--
+  Converted for Canvas from ummydev/ui-templates, apps/running/screens/04-summary.html (MIT).
+  Conversion: Tailwind browser CDN and the external tokens.css link removed, utility
+  classes translated to the plain CSS below, light theme only, tokens inlined,
+  fonts local. Content and layout are the source screen's own. See ../SOURCES.md.
+-->
+<style>
+@font-face { font-family: 'Barlow'; src: url('fonts/barlow-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('fonts/barlow-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; color: #111214; background: #f6f6f4; -webkit-font-smoothing: antialiased; }
+main { width: 390px; height: 844px; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; background: #f6f6f4; }
+h1, h2, .heading { font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 700; text-transform: uppercase; }
+.statusbar { height: 48px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 32px 0; font-size: 15px; font-weight: 600; }
+.statusbar .icons { display: flex; align-items: center; gap: 6px; }
+header.bar { height: 48px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+header.bar h1 { font-size: 19px; }
+.iconbtn { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: none; background: none; border-radius: 50%; color: inherit; }
+.iconbtn svg { width: 24px; height: 24px; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 16px; overflow: hidden; padding: 4px 20px 0; }
+.title h2 { font-size: 28px; line-height: 1.1; text-transform: uppercase; }
+.title p { font-size: 13px; color: #5b6068; margin-top: 2px; }
+figure.map { background: #ffffff; border-radius: 16px; overflow: hidden; }
+figure.map svg { display: block; width: 100%; height: 150px; }
+.pb { display: flex; align-items: center; gap: 12px; background: #efefec; border-radius: 16px; padding: 12px 16px; font-size: 15px; }
+.pb .ic { color: #c99400; flex: none; }
+.pb .ic svg { width: 20px; height: 20px; display: block; }
+.pb b { font-weight: 600; }
+.totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+.total .v { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.total .v .u { font-size: 15px; color: #5b6068; margin-left: 2px; }
+.total .k { margin-top: 4px; font-size: 13px; color: #5b6068; }
+section.splits h2 { font-size: 19px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+section.splits h2 .all { font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 600; text-transform: none; color: #5b6068; }
+ol.splits { list-style: none; display: flex; flex-direction: column; gap: 6px; padding: 0; }
+ol.splits li { display: grid; grid-template-columns: 24px 44px 1fr; align-items: center; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+ol.splits .n { color: #5b6068; }
+ol.splits .t { font-weight: 600; }
+ol.splits .bar { height: 8px; border-radius: 999px; background: rgba(15, 156, 140, 0.6); }
+ol.splits .bar.best { background: #C2511B; }
+.actions { margin-top: auto; display: grid; grid-template-columns: 1fr 2fr; gap: 12px; padding-bottom: 8px; }
+.actions a, .actions button { height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; border: none; }
+.actions .save { background: #efefec; color: #111214; }
+.actions .share { background: #C2511B; color: #ffffff; }
+.actions .share svg { width: 20px; height: 20px; }
+.homebar { height: 34px; flex: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+.homebar span { width: 134px; height: 5px; border-radius: 999px; background: rgba(17, 18, 20, 0.8); }
+
+/* Board adaptation: the splits rows carry load labels, not split
+   times, so the label column is widened to fit them. */
+ol.splits li { grid-template-columns: 24px 128px 1fr; }
+.splits .t { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="statusbar"><span>9:41</span><span class="icons" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .5 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c.5 0 .9.2 1.2.5L8 11.2 6.8 9.8c.3-.3.7-.5 1.2-.5Z"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor"/><path d="M24 4v4a2 2 0 0 0 0-4Z" fill="currentColor" opacity=".4"/></svg></span></div>
+  <header class="bar">
+    <button class="iconbtn" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <h1>Ride complete</h1>
+    <button class="iconbtn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg></button>
+  </header>
+  <div class="body">
+    <div class="title"><h2>School run</h2><p>Thursday 6 Nov · 08:12 · Via the common</p></div>
+    <figure class="map">
+      <svg viewBox="0 0 350 150" role="img" aria-label="Route map">
+        <g stroke="#e2e2dc" stroke-width="6" stroke-linecap="round" fill="none"><path d="M-10 40h380M-10 112h380M70-10v180M210-10v180M300-10v180"/><path d="M-10 150 120 20M140 160 260-10" stroke-width="10" stroke="#f0f0ec"/></g>
+        <path d="M30 120c20-6 30-30 52-40s46-6 60-24 18-36 44-38 52 14 70 34 18 44 40 52 22 26 6 34-60 4-92 2-74 8-104-4-52-8-76-16Z" fill="none" stroke="#C2511B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="30" cy="120" r="7" fill="#0f9c8c" stroke="#ffffff" stroke-width="3"/>
+      </svg>
+    </figure>
+    <p class="pb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg></span><span><b>Day 12 without the car</b> · the school run streak</span></p>
+    <section class="totals" aria-label="Totals">
+      <div class="total"><p class="v">3.4<span class="u">km</span></p><p class="k">Distance</p></div>
+      <div class="total"><p class="v">14:22</p><p class="k">Time</p></div>
+      <div class="total"><p class="v">14.2<span class="u">km/h</span></p><p class="k">Avg speed</p></div>
+      <div class="total"><p class="v">58<span class="u">kg</span></p><p class="k">Load carried</p></div>
+      <div class="total"><p class="v">4<span class="u">%</span></p><p class="k">Battery used</p></div>
+      <div class="total"><p class="v">0.6<span class="u">kg</span></p><p class="k">CO2 saved</p></div>
+    </section>
+    <section class="splits" aria-labelledby="splits-h">
+      <h2 id="splits-h">The load <span class="all">58 kg carried</span></h2>
+      <ol class="splits">
+        <li><span class="n">1</span><span class="t">Children · 41 kg</span><span class="bar" style="width:90%"></span></li>
+        <li><span class="n">2</span><span class="t">Bags · 8 kg</span><span class="bar" style="width:32%"></span></li>
+        <li><span class="n">3</span><span class="t">Cello · 4 kg</span><span class="bar" style="width:20%"></span></li>
+        <li><span class="n">4</span><span class="t">Canopy · 3 kg</span><span class="bar" style="width:16%"></span></li>
+        <li><span class="n">5</span><span class="t">Lock, tools · 2 kg</span><span class="bar" style="width:12%"></span></li>
+        <li><span class="n">6</span><span class="t">Total · 58 of 85 kg</span><span class="bar" style="width:68%"></span></li>
+      </ol>
+    </section>
+    <div class="actions">
+      <a class="save" href="#">Save trip</a>
+      <button class="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>Share</button>
+    </div>
+  </div>
+  <div class="homebar" aria-hidden="true"><span></span></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "hero": "frames/hero.preview.png",
+  "colours": "frames/colours.preview.png",
+  "specs": "frames/specs.preview.png",
+  "load": "frames/load.preview.png",
+  "brand-cover": "frames/brand-cover.preview.png",
+  "brand-system": "frames/brand-system.preview.png",
+  "website": "frames/website.preview.png",
+  "app-today": "frames/app-today.preview.png",
+  "app-trips": "frames/app-trips.preview.png",
+  "app-ride": "frames/app-ride.preview.png",
+  "deck-cover": "frames/deck-cover.preview.png",
+  "deck-numbers": "frames/deck-numbers.preview.png",
+  "deck-ask": "frames/deck-ask.preview.png",
+  "review": "frames/review.preview.png",
+  "showroom": "frames/showroom.preview.png"
+}

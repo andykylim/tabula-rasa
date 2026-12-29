@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dray One, specifications</title>
+<!-- Custom frame, built to kits/physical-product.md. The spec
+     label treatment follows the gear label in the Keytu website
+     template (library/website/openlanding), restyled to the
+     Dray brand palette. -->
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300; src: url(fonts/Fraunces-300.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url(fonts/Inter-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url(fonts/Inter-600.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url(fonts/Inter-700.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Inter', sans-serif; color: #1E2A23; background: #F4EFE6; }
+.frame { width: 560px; height: 440px; padding: 32px 36px; display: flex; flex-direction: column; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C2511B; }
+h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 34px; line-height: 1.1; margin: 8px 0 18px; }
+.spec { background: #FBF8F1; padding: 18px 20px 8px; outline: 1px dashed #22402F; outline-offset: -7px; box-shadow: 0 1px 2px rgba(30,42,35,.05), 0 8px 24px rgba(30,42,35,.06); }
+.spec p.lab { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6A61; margin-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+td { padding: 6.5px 0; border-bottom: 1px solid #E3DCCB; }
+tr:last-child td { border-bottom: none; }
+td:first-child { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5C6A61; }
+td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; }
+.foot .price { font-size: 24px; font-weight: 700; }
+.foot .note { font-size: 13px; color: #5C6A61; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <p class="eyebrow">Dray One · Specification</p>
+  <h2>Built to carry, not to race.</h2>
+  <div class="spec">
+    <p class="lab">DR-01 · Gear label</p>
+    <table>
+      <tr><td>Motor</td><td>250 W mid-drive · 85 Nm</td></tr>
+      <tr><td>Battery</td><td>672 Wh, locks to the frame</td></tr>
+      <tr><td>Range</td><td>Up to 110 km per charge</td></tr>
+      <tr><td>Load</td><td>200 kg all in · deck 85 kg</td></tr>
+      <tr><td>Weight</td><td>34 kg</td></tr>
+      <tr><td>Gears</td><td>8 speed hub, belt drive</td></tr>
+      <tr><td>Brakes</td><td>Hydraulic disc, front and rear</td></tr>
+      <tr><td>Warranty</td><td>5 years, frame and fork</td></tr>
+    </table>
+  </div>
+  <div class="foot">
+    <span class="price">£3,899</span>
+    <span class="note">Reserve with a £199 deposit</span>
+  </div>
+</div>
+</body>
+</html>

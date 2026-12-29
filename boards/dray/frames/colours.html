@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dray One, three colours</title>
+<!-- Custom frame, built to kits/physical-product.md. The bike
+     is drawn once as an inline SVG and repeated in each colour,
+     the way a configurator shows one shape in three finishes. -->
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300; src: url(fonts/Fraunces-300.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url(fonts/Inter-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url(fonts/Inter-600.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url(fonts/Inter-700.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Inter', sans-serif; color: #1E2A23; background: #F4EFE6; }
+.frame { width: 560px; height: 440px; display: grid; grid-template-columns: 196px 1fr; }
+.photo { position: relative; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.photo span { position: absolute; left: 12px; bottom: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #F4EFE6; background: rgba(18,26,21,0.55); padding: 6px 10px; border-radius: 999px; }
+.body { padding: 22px 26px 18px 22px; display: flex; flex-direction: column; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C2511B; }
+h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 26px; line-height: 1.12; margin: 6px 0 12px; }
+ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+li { display: grid; grid-template-columns: 104px 1fr; gap: 10px; align-items: center; background: #FBF8F1; border-radius: 12px; padding: 7px 10px; box-shadow: 0 1px 2px rgba(30,42,35,.05), 0 8px 24px rgba(30,42,35,.05); }
+li .name { font-weight: 700; font-size: 15px; }
+li .note { font-size: 12.5px; color: #5C6A61; line-height: 1.35; }
+.foot { margin-top: auto; font-size: 13px; color: #5C6A61; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="photo">
+    <img src="img/alley.jpg" alt="A cargo bike parked in a sunny cobbled alley">
+    <span>On the street</span>
+  </div>
+  <div class="body">
+    <p class="eyebrow">Dray One · Colours</p>
+    <h2>Three colours, one shape.</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 300 150" aria-label="Dray One in Orchard Green"><g fill="none" stroke="#26262B" stroke-width="5"><circle cx="58" cy="112" r="27"/><circle cx="252" cy="112" r="27"/></g><g fill="none" stroke="#7D9B76" stroke-width="8" stroke-linecap="round"><path d="M58 112 L128 62 L196 112"/><path d="M128 62 L236 62 L252 112"/><path d="M34 62 L132 62"/></g><rect x="28" y="52" width="112" height="9" rx="4" fill="#7D9B76"/><rect x="196" y="40" width="52" height="26" rx="5" fill="none" stroke="#7D9B76" stroke-width="6"/></svg>
+        <div><p class="name">Orchard Green</p><p class="note">The quiet one. Matches the gate, the hedge, most of Bristol.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 150" aria-label="Dray One in Blossom Pink"><g fill="none" stroke="#26262B" stroke-width="5"><circle cx="58" cy="112" r="27"/><circle cx="252" cy="112" r="27"/></g><g fill="none" stroke="#E2A3B4" stroke-width="8" stroke-linecap="round"><path d="M58 112 L128 62 L196 112"/><path d="M128 62 L236 62 L252 112"/><path d="M34 62 L132 62"/></g><rect x="28" y="52" width="112" height="9" rx="4" fill="#E2A3B4"/><rect x="196" y="40" width="52" height="26" rx="5" fill="none" stroke="#E2A3B4" stroke-width="6"/></svg>
+        <div><p class="name">Blossom Pink</p><p class="note">The one in the photograph on this board. Children vote for it.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 150" aria-label="Dray One in Coal Black"><g fill="none" stroke="#26262B" stroke-width="5"><circle cx="58" cy="112" r="27"/><circle cx="252" cy="112" r="27"/></g><g fill="none" stroke="#3A3A40" stroke-width="8" stroke-linecap="round"><path d="M58 112 L128 62 L196 112"/><path d="M128 62 L236 62 L252 112"/><path d="M34 62 L132 62"/></g><rect x="28" y="52" width="112" height="9" rx="4" fill="#3A3A40"/><rect x="196" y="40" width="52" height="26" rx="5" fill="none" stroke="#3A3A40" stroke-width="6"/></svg>
+        <div><p class="name">Coal Black</p><p class="note">For couriers and minimalists. Hides a winter of road salt.</p></div>
+      </li>
+    </ul>
+    <p class="foot">Every colour costs the same: £3,899, paint included in the price.</p>
+  </div>
+</div>
+</body>
+</html>
