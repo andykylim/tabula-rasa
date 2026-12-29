@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Tiny static dev server. No dependencies.
 // Also offers /__version?board=<slug>: a signature hashed from
 // every file in the board's folder, which the board page polls

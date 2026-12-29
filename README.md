@@ -44,13 +44,18 @@ beat the library and why.
 
 ## Running it
 
-No build step, no dependencies. Serve the folder with any static
-server, or use the included one:
+No build step, no dependencies to install. From the repo root:
 
 ```
-npm run dev     # local server
+npm install     # nothing to fetch, it just sets the project up
+npm start       # serves the canvas at http://localhost:4173
 npm test        # checks every board, including an overflow scan
 ```
+
+`npm run dev` does the same as `npm start`. The package also
+carries a `tabula-rasa` command (the same server), so an installed
+copy can be run from anywhere. Or skip npm entirely and serve the
+folder with any static server.
 
 ## Licence
 
