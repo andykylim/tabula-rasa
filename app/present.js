@@ -143,9 +143,30 @@ export function createPresent(deps) {
     return sFit < 1 && presentScale(item, true) > sFit * 1.3;
   }
 
+  // The turned viewport is sized in measured pixels, not with
+  // the stylesheet's 100vh and 100vw: on iOS those units describe
+  // the largest viewport, not the current layout, and any
+  // difference shifts the whole turned world along the screen by
+  // half of it, which slides one end of the fitted frame under
+  // the chrome or off the edge. presentFitRect is written against
+  // innerWidth and innerHeight, so the element is made exactly
+  // that size, and the stylesheet sizes stay as the fallback for
+  // the moment before this runs.
+  function sizeTurnedViewport() {
+    const vp = $("viewport");
+    if (rotated) {
+      vp.style.width = innerHeight + "px";
+      vp.style.height = innerWidth + "px";
+    } else {
+      vp.style.width = "";
+      vp.style.height = "";
+    }
+  }
+
   function setPresentRotated(on) {
     rotated = on;
     $("viewport").classList.toggle("present-rotated", on);
+    sizeTurnedViewport();
     // In the turned view the pointer maths no longer line up, and a
     // slideshow does not need them: the bar and the keys navigate.
     deps.camera().locked = on;
@@ -200,6 +221,7 @@ export function createPresent(deps) {
   function refitPresent() {
     const item = deps.items()[index];
     if (!item) return;
+    if (rotated) sizeTurnedViewport();
     if (rotated && !canPresentRotate(item)) setPresentRotated(false);
     syncPresentRotate(item);
     fitPresent(item);

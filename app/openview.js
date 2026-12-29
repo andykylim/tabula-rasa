@@ -12,6 +12,18 @@
 // below the header, aligns to the top of that space in a
 // scrolling stage instead of bleeding off the top.
 //
+// The reader can zoom the frame itself, with a pinch, a wheel or
+// a double tap, and drag it around while zoomed. The zoom is the
+// view's own, applied to the fitted frame only: the header and
+// the bar never scale. That is a deliberate defence as much as a
+// feature. A pinch that starts on an HTML frame lands in the
+// frame's own document, where the page's gesture prevention
+// cannot reach it, and iOS browsers answer it with a page zoom
+// that grows the chrome and, once the view refits into the
+// shrunken visible band, leaves the frame the size it was. So
+// the frame's gestures are stopped in its document and forwarded
+// here, and the zoom happens in the transform instead.
+//
 // The view is sized to the visible rectangle of the page, not the
 // layout viewport. In an in app browser, and in mobile Safari,
 // the layout viewport can be taller than the part of the page
@@ -100,9 +112,47 @@ export function panelRect({ vis, width, barClearance = 0 }) {
   };
 }
 
+// How far a zoomed frame may be dragged: far enough to bring
+// any part of it across the space it sits in, never so far that
+// the space is left empty. box and space are the fitted box and
+// the space, in the same axes (already swapped when the frame is
+// turned). A flat margin covers the case where the box is
+// smaller than the space, so a slight zoom can still be nudged.
+// Pure arithmetic, so the tests can pin it.
+export function clampPan({ boxW, boxH, spaceW, spaceH, x, y }) {
+  const mx = Math.max(0, (boxW - spaceW) / 2) + 24;
+  const my = Math.max(0, (boxH - spaceH) / 2) + 24;
+  return {
+    x: Math.min(mx, Math.max(-mx, x)),
+    y: Math.min(my, Math.max(-my, y)),
+  };
+}
+
 export function createOpenView(deps) {
   let current = null;
   let rotated = false;
+  let zoom = 1;
+  let pan = { x: 0, y: 0 };
+
+  function resetZoom() {
+    zoom = 1;
+    pan = { x: 0, y: 0 };
+  }
+
+  function setZoom(next) {
+    zoom = Math.min(4, Math.max(1, next));
+    if (zoom === 1) pan = { x: 0, y: 0 };
+    layoutOpen();
+  }
+
+  function zoomBy(factor) {
+    setZoom(zoom * factor);
+  }
+
+  function panBy(dx, dy) {
+    pan = { x: pan.x + dx, y: pan.y + dy };
+    layoutOpen();
+  }
 
   function safeInsets() {
     return readSafeInsets();
@@ -143,10 +193,63 @@ export function createOpenView(deps) {
     window.visualViewport.addEventListener("scroll", onVisibleChange);
   }
 
+  // Zoom and pan gestures on the stage itself: a wheel (a
+  // trackpad pinch arrives as a wheel with ctrl held), a two
+  // finger pinch, a drag while zoomed, a double tap or click to
+  // toggle. These cover the backdrop and the frames that live in
+  // this document (images and markdown cards); HTML frames run
+  // in their own document and forward their gestures from the
+  // load handler in openFrame. In the scrolling fit a plain
+  // wheel keeps its scroll, so the tall frame still reads as a
+  // page; a pinch or a zoomed drag takes over from there.
+  const stageEl = $("open-stage");
+  stageEl.addEventListener("wheel", (e) => {
+    if (!current) return;
+    if (zoom === 1 && !e.ctrlKey && $("open-view").classList.contains("scrolls")) return;
+    e.preventDefault();
+    zoomBy(Math.exp(-e.deltaY * 0.002));
+  }, { passive: false });
+  const stagePointers = new Map();
+  let stagePinch = null;
+  stageEl.addEventListener("pointerdown", (e) => {
+    if (!current) return;
+    stagePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (stagePointers.size === 2) {
+      const [a, b] = [...stagePointers.values()];
+      stagePinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom };
+    }
+    try { stageEl.setPointerCapture(e.pointerId); } catch {}
+  });
+  stageEl.addEventListener("pointermove", (e) => {
+    if (!stagePointers.has(e.pointerId)) return;
+    const prev = stagePointers.get(e.pointerId);
+    const dx = e.clientX - prev.x;
+    const dy = e.clientY - prev.y;
+    stagePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (stagePinch && stagePointers.size === 2) {
+      const [a, b] = [...stagePointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (stagePinch.d > 0) setZoom(stagePinch.zoom * (d / stagePinch.d));
+      panBy(dx / 2, dy / 2);
+    } else if (zoom > 1) {
+      panBy(dx, dy);
+    }
+  });
+  const endStagePointer = (e) => {
+    stagePointers.delete(e.pointerId);
+    if (stagePointers.size < 2) stagePinch = null;
+  };
+  stageEl.addEventListener("pointerup", endStagePointer);
+  stageEl.addEventListener("pointercancel", endStagePointer);
+  stageEl.addEventListener("dblclick", () => {
+    if (current) setZoom(zoom > 1 ? 1 : 2);
+  });
+
   function openFrame(item) {
     if (deps.present.active) deps.present.stop();
     current = item;
     rotated = false;
+    resetZoom();
     $("open-title").textContent = item.title;
     const content = $("open-content");
     content.innerHTML = "";
@@ -166,43 +269,130 @@ export function createOpenView(deps) {
           win.addEventListener("keydown", (e) => {
             if (e.key === "Escape") closeOpen();
           });
-          // In the scrolling fit, gestures over the frame land in the
-          // frame's own document, which has nowhere to scroll, and a
-          // wheel there never reaches the stage at all, so the wheel
-          // is forwarded to the stage here.
+          // The frame's document gets no say in page zoom. A pinch
+          // that starts here never reaches the parent document's
+          // gesture prevention, and iOS browsers answer it with a
+          // page zoom: the chrome grows, the view refits into the
+          // shrunken band, and the frame ends up the size it was.
+          // So the gesture is stopped in this document and every
+          // gesture below is forwarded to the view's own zoom and
+          // pan instead. touch-action none makes the frame report
+          // its touches rather than spend them on its own gestures;
+          // the frame is a fixed size box with nowhere to scroll,
+          // and taps still click through.
+          win.addEventListener("gesturestart", (e) => e.preventDefault());
+          win.addEventListener("gesturechange", (e) => e.preventDefault());
+          const doc = iframe.contentDocument;
+          if (doc) {
+            doc.documentElement.style.touchAction = "none";
+            if (doc.body) doc.body.style.touchAction = "none";
+          }
+          // Gestures over the frame land in the frame's own
+          // document and never reach the stage at all, so the
+          // wheel is forwarded here: to the stage's scroll in the
+          // scrolling fit at the fitted size, and to the zoom
+          // everywhere else (a trackpad pinch arrives as a wheel
+          // with ctrl held, and zooms in every fit).
           const stage = $("open-stage");
           const scrolling = () => !!current && $("open-view").classList.contains("scrolls");
           win.addEventListener("wheel", (e) => {
-            if (!scrolling()) return;
+            if (!current) return;
+            if (scrolling() && zoom === 1 && !e.ctrlKey) {
+              e.preventDefault();
+              stage.scrollTop += (e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY);
+              return;
+            }
             e.preventDefault();
-            stage.scrollTop += (e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY);
+            zoomBy(Math.exp(-e.deltaY * 0.002));
           }, { passive: false });
+          win.addEventListener("dblclick", () => {
+            if (current) setZoom(zoom > 1 ? 1 : 2);
+          });
+          // A mouse drag on the frame pans it while zoomed. The
+          // deltas are in frame coordinates, so they are scaled
+          // by the frame's current on screen scale, measured the
+          // same way as the touch reconstruction below.
+          let mouseDrag = null;
+          win.addEventListener("mousedown", (e) => {
+            if (zoom <= 1) return;
+            const r = iframe.getBoundingClientRect();
+            const scale = iframe.clientWidth ? r.width / iframe.clientWidth : 1;
+            mouseDrag = { scale, x: e.clientX, y: e.clientY };
+          });
+          win.addEventListener("mousemove", (e) => {
+            if (!mouseDrag) return;
+            panBy((e.clientX - mouseDrag.x) * mouseDrag.scale, (e.clientY - mouseDrag.y) * mouseDrag.scale);
+            mouseDrag.x = e.clientX;
+            mouseDrag.y = e.clientY;
+          });
+          win.addEventListener("mouseup", () => { mouseDrag = null; });
           // Touch drags are topped up, not forwarded. A drag on the
           // frame may or may not chain up to the stage's native
           // scroll depending on the browser, so each move works out
-          // where the finger is on the screen, reconstructed from the
-          // frame's current position on it plus the touch position
-          // inside the frame, and sets the stage scroll to exactly
-          // the distance the finger travelled. The reconstruction
-          // matters: the frame moves as the stage scrolls, so raw
-          // in frame coordinates feed the scroll back into itself.
-          // Where chaining already scrolled the right amount this is
-          // a no-op, and nothing is ever prevented, so taps inside
-          // the frame still click.
+          // where the finger is on the screen, reconstructed from
+          // the frame's current position on it plus the touch
+          // position inside the frame, and sets the stage scroll
+          // to exactly the distance the finger travelled. The
+          // reconstruction matters: the frame moves as the stage
+          // scrolls, so raw in frame coordinates feed the scroll
+          // back into itself. Where chaining already scrolled the
+          // right amount this is a no-op, and nothing is ever
+          // prevented in that case, so taps inside the frame still
+          // click. A pinch, and a drag while zoomed, are the view's
+          // own: those are prevented and forwarded to the zoom and
+          // pan, in the same reconstructed screen coordinates.
           let touch = null;
+          let pinch = null;
+          const screenPoint = (t, scale) => {
+            const r = iframe.getBoundingClientRect();
+            return { x: r.left + t.clientX * scale, y: r.top + t.clientY * scale };
+          };
           win.addEventListener("touchstart", (e) => {
             const r = iframe.getBoundingClientRect();
             const scale = iframe.clientWidth ? r.width / iframe.clientWidth : 1;
-            touch = { scale, top: stage.scrollTop, y: r.top + e.touches[0].clientY * scale };
+            if (e.touches.length === 2) {
+              const a = screenPoint(e.touches[0], scale);
+              const b = screenPoint(e.touches[1], scale);
+              pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+              touch = null;
+            } else if (e.touches.length === 1) {
+              const p = screenPoint(e.touches[0], scale);
+              touch = { scale, top: stage.scrollTop, y: p.y, x: p.x };
+              pinch = null;
+            }
           }, { passive: true });
           win.addEventListener("touchmove", (e) => {
-            if (!touch || !scrolling()) return;
-            const r = iframe.getBoundingClientRect();
-            const y = r.top + e.touches[0].clientY * touch.scale;
-            const want = touch.top + (touch.y - y);
+            if (pinch && e.touches.length === 2) {
+              e.preventDefault();
+              const r = iframe.getBoundingClientRect();
+              const scale = iframe.clientWidth ? r.width / iframe.clientWidth : 1;
+              const a = screenPoint(e.touches[0], scale);
+              const b = screenPoint(e.touches[1], scale);
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              const mx = (a.x + b.x) / 2;
+              const my = (a.y + b.y) / 2;
+              if (pinch.d > 0) setZoom(pinch.zoom * (d / pinch.d));
+              panBy(mx - pinch.mx, my - pinch.my);
+              pinch.mx = mx;
+              pinch.my = my;
+              return;
+            }
+            if (!touch) return;
+            const p = screenPoint(e.touches[0], touch.scale);
+            if (zoom > 1) {
+              e.preventDefault();
+              panBy(p.x - touch.x, p.y - touch.y);
+              touch.x = p.x;
+              touch.y = p.y;
+              return;
+            }
+            if (!scrolling()) return;
+            const want = touch.top + (touch.y - p.y);
             if (Math.abs(stage.scrollTop - want) > 2) stage.scrollTop = Math.max(0, want);
-          }, { passive: true });
-          win.addEventListener("touchend", () => { touch = null; }, { passive: true });
+          }, { passive: false });
+          const endTouch = () => { touch = null; pinch = null; };
+          win.addEventListener("touchend", endTouch, { passive: true });
+          win.addEventListener("touchcancel", endTouch, { passive: true });
         } catch {}
       });
     } else if (item.type === "image") {
@@ -282,7 +472,9 @@ export function createOpenView(deps) {
       ? Math.min(2, availW / current.width)
       : Math.min(cap, availW / current.width, fitH / current.height);
     const sTurned = Math.min(cap, fitH / current.width, availW / current.height);
-    const s = rotated ? sTurned : sFit;
+    // The reader's own zoom multiplies the fit. At zoom 1 every
+    // number below is exactly what it was before zoom existed.
+    const s = (rotated ? sTurned : sFit) * zoom;
     const boxW = (rotated ? current.height : current.width) * s;
     const boxH = (rotated ? current.width : current.height) * s;
     $("open-size").style.width = boxW + "px";
@@ -304,22 +496,36 @@ export function createOpenView(deps) {
     // it aligns to the top of that space and the stage scrolls: the
     // top of the frame, where titles and status bars live, is
     // always shown first, clear of the header, and the rest is a
-    // scroll away. See the scrolls rules in styles.css.
-    const scrolls = !rotated && boxH > fitH + 1;
+    // scroll away. See the scrolls rules in styles.css. Zooming
+    // leaves the scrolling fit behind: a zoomed frame is centred
+    // and dragged, not scrolled, and dropping back to the fitted
+    // size restores the scroll.
+    const scrolls = !rotated && zoom === 1 && boxH > fitH + 1;
     $("open-view").classList.toggle("scrolls", scrolls);
+    $("open-view").classList.toggle("zoomed", zoom > 1);
     // Centre the frame in the space below the header, or align it
     // to the top of that space when it scrolls. The CSS transform
     // does the centring around this top in the first case and only
-    // the horizontal centring in the second.
-    $("open-size").style.top = scrolls
+    // the horizontal centring in the second. The pan rides on the
+    // same transform, clamped so a zoomed frame can be dragged
+    // anywhere across the space but never lost off it; in the
+    // scrolling fit the stylesheet's own transform rules apply
+    // and the inline one is cleared.
+    pan = clampPan({ boxW, boxH, spaceW: availW, spaceH: fitH, x: pan.x, y: pan.y });
+    const sizeEl = $("open-size");
+    sizeEl.style.top = scrolls
       ? inset + "px"
       : inset + fitH / 2 + "px";
+    sizeEl.style.transform = scrolls
+      ? ""
+      : `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px))`;
   }
 
   function closeOpen() {
     if (!current) return;
     current = null;
     rotated = false;
+    resetZoom();
     $("open-view").classList.remove("scrolls");
     $("open-view").hidden = true;
     $("open-content").innerHTML = "";
@@ -330,6 +536,7 @@ export function createOpenView(deps) {
 
   function toggleRotate() {
     rotated = !rotated;
+    resetZoom();
     layoutOpen();
   }
 

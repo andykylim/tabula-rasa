@@ -650,6 +650,10 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
   font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.3;
 }
 #open-stage { position: absolute; inset: 0; overflow: hidden; }
+/* While the reader has zoomed the frame, the stage is a surface
+   they drag it around on. */
+#open-view.zoomed #open-stage { cursor: grab; }
+#open-view.zoomed #open-stage:active { cursor: grabbing; }
 /* Centred by translate, not by a grid or flex track: a track grows
    to fit an oversized frame and pins it to the top, while this
    centres it and lets it bleed equally off opposite edges. The

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { visibleRect, readSafeInsets } from "../app/openview.js";
+import { visibleRect, readSafeInsets, clampPan } from "../app/openview.js";
 
 // The Open view must fill the part of the screen the reader can
 // actually see. In an in app browser that is less than the layout
@@ -74,4 +74,23 @@ test("no visual viewport and no insets: the full layout", () => {
 // through visibleRect above.
 test("readSafeInsets is exported for the other readers", () => {
   assert.equal(typeof readSafeInsets, "function");
+});
+
+// The zoomed frame can be dragged, but never so far that the
+// space it sits in is left empty: half the overflow each way,
+// plus a small flat margin when the box is smaller than the
+// space.
+test("clampPan: a box that fills its space exactly gets only the flat margin", () => {
+  const p = clampPan({ boxW: 300, boxH: 500, spaceW: 300, spaceH: 500, x: 90, y: -90 });
+  assert.deepEqual(p, { x: 24, y: -24 });
+});
+
+test("clampPan: a box twice its space can be dragged half the overflow plus the margin", () => {
+  const p = clampPan({ boxW: 600, boxH: 1000, spaceW: 300, spaceH: 500, x: 500, y: -999 });
+  assert.deepEqual(p, { x: 174, y: -274 });
+});
+
+test("clampPan: a pan inside the range passes through untouched", () => {
+  const p = clampPan({ boxW: 600, boxH: 1000, spaceW: 300, spaceH: 500, x: 40, y: -60 });
+  assert.deepEqual(p, { x: 40, y: -60 });
 });
