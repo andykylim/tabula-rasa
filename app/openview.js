@@ -133,16 +133,52 @@ export function createOpenView(deps) {
   let rotated = false;
   let zoom = 1;
   let pan = { x: 0, y: 0 };
+  // The centre of the space the frame is fitted into, in screen
+  // coordinates, recorded by every layoutOpen. Zooming is
+  // anchored: the content point under the reader's fingers, or
+  // under the cursor, stays under them as the scale changes.
+  // Zooming around the centre of the space instead made the
+  // frame swim about under a pinch, worse the further in you
+  // went, which read as jitter.
+  let spaceCentre = null;
+  // True while a pinch or a zoomed drag is in progress, here or
+  // forwarded from a frame. The visible rectangle can wobble
+  // mid gesture in an in app browser; refitting into the wobble
+  // fights the gesture, so visible change refits wait for the
+  // gesture to end and then run once.
+  let gesturing = false;
 
   function resetZoom() {
     zoom = 1;
     pan = { x: 0, y: 0 };
   }
 
-  function setZoom(next) {
-    zoom = Math.min(4, Math.max(1, next));
+  // Zoom to next, keeping the content point at the screen point
+  // (ax, ay) fixed. A point at offset q from the space centre
+  // sits at centre + pan + q * zoom on screen; solving for the
+  // pan that keeps the anchored point still gives the formula
+  // below. With no recorded centre yet, the zoom is plain.
+  function setZoomAt(next, ax, ay) {
+    const z = Math.min(4, Math.max(1, next));
+    if (spaceCentre && z !== zoom) {
+      const r = z / zoom;
+      pan = {
+        x: (ax - spaceCentre.x) * (1 - r) + pan.x * r,
+        y: (ay - spaceCentre.y) * (1 - r) + pan.y * r,
+      };
+    }
+    zoom = z;
     if (zoom === 1) pan = { x: 0, y: 0 };
     layoutOpen();
+  }
+
+  function setZoom(next) {
+    if (spaceCentre) setZoomAt(next, spaceCentre.x, spaceCentre.y);
+    else {
+      zoom = Math.min(4, Math.max(1, next));
+      if (zoom === 1) pan = { x: 0, y: 0 };
+      layoutOpen();
+    }
   }
 
   function zoomBy(factor) {
@@ -186,9 +222,11 @@ export function createOpenView(deps) {
 
   // Browser chrome coming and going (an in app browser's bars, a
   // phone's URL bar collapsing) changes the visible rectangle
-  // without necessarily firing a window resize.
+  // without necessarily firing a window resize. Mid gesture the
+  // changes are the gesture's own wobble, so they are skipped;
+  // the gesture's end runs the refit once.
   if (window.visualViewport) {
-    const onVisibleChange = () => { if (current) layoutOpen(); };
+    const onVisibleChange = () => { if (current && !gesturing) layoutOpen(); };
     window.visualViewport.addEventListener("resize", onVisibleChange);
     window.visualViewport.addEventListener("scroll", onVisibleChange);
   }
@@ -202,45 +240,91 @@ export function createOpenView(deps) {
   // load handler in openFrame. In the scrolling fit a plain
   // wheel keeps its scroll, so the tall frame still reads as a
   // page; a pinch or a zoomed drag takes over from there.
+  //
+  // Touch is handled as touch, not through pointer events. An
+  // earlier version pinched through pointer events and never
+  // prevented a single touch move, and in an in app browser,
+  // whose own gesture handling is only partly held off by
+  // touch-action, the browser's page zoom and this view's zoom
+  // fought over the same gesture while the visible rectangle
+  // refits landed mid pinch: the frame jittered about even
+  // though the zoom itself worked. Owning the touches, and
+  // preventing them, is what fixed the same fight inside HTML
+  // frames. Pointer events are left to the mouse and the pen,
+  // which only ever drag.
   const stageEl = $("open-stage");
   stageEl.addEventListener("wheel", (e) => {
     if (!current) return;
     if (zoom === 1 && !e.ctrlKey && $("open-view").classList.contains("scrolls")) return;
     e.preventDefault();
-    zoomBy(Math.exp(-e.deltaY * 0.002));
+    setZoomAt(zoom * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY);
   }, { passive: false });
-  const stagePointers = new Map();
-  let stagePinch = null;
-  stageEl.addEventListener("pointerdown", (e) => {
+  let stageTouch = null;
+  stageEl.addEventListener("touchstart", (e) => {
     if (!current) return;
-    stagePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (stagePointers.size === 2) {
-      const [a, b] = [...stagePointers.values()];
-      stagePinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom };
+    if (e.touches.length === 2) {
+      const a = e.touches[0];
+      const b = e.touches[1];
+      stageTouch = {
+        pinch: true,
+        d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+        mx: (a.clientX + b.clientX) / 2,
+        my: (a.clientY + b.clientY) / 2,
+      };
+      gesturing = true;
+      e.preventDefault();
+    } else if (e.touches.length === 1 && zoom > 1) {
+      stageTouch = { pinch: false, x: e.touches[0].clientX, y: e.touches[0].clientY };
+      gesturing = true;
+      e.preventDefault();
     }
+  }, { passive: false });
+  stageEl.addEventListener("touchmove", (e) => {
+    if (!stageTouch) return;
+    e.preventDefault();
+    if (stageTouch.pinch && e.touches.length === 2) {
+      const a = e.touches[0];
+      const b = e.touches[1];
+      const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      const mx = (a.clientX + b.clientX) / 2;
+      const my = (a.clientY + b.clientY) / 2;
+      panBy(mx - stageTouch.mx, my - stageTouch.my);
+      if (stageTouch.d > 0 && d > 0) setZoomAt(zoom * (d / stageTouch.d), mx, my);
+      stageTouch.d = d;
+      stageTouch.mx = mx;
+      stageTouch.my = my;
+    } else if (!stageTouch.pinch && e.touches.length === 1) {
+      panBy(e.touches[0].clientX - stageTouch.x, e.touches[0].clientY - stageTouch.y);
+      stageTouch.x = e.touches[0].clientX;
+      stageTouch.y = e.touches[0].clientY;
+    }
+  }, { passive: false });
+  const endStageTouch = () => {
+    if (!stageTouch) return;
+    stageTouch = null;
+    gesturing = false;
+    if (current) layoutOpen();
+  };
+  stageEl.addEventListener("touchend", endStageTouch);
+  stageEl.addEventListener("touchcancel", endStageTouch);
+  // Mouse and pen: a drag pans while zoomed. Touch pointers are
+  // ignored here; the touch handlers above own them, and
+  // answering both would double every move.
+  let mouseDrag = null;
+  stageEl.addEventListener("pointerdown", (e) => {
+    if (!current || e.pointerType === "touch" || zoom <= 1) return;
+    mouseDrag = { x: e.clientX, y: e.clientY };
     try { stageEl.setPointerCapture(e.pointerId); } catch {}
   });
   stageEl.addEventListener("pointermove", (e) => {
-    if (!stagePointers.has(e.pointerId)) return;
-    const prev = stagePointers.get(e.pointerId);
-    const dx = e.clientX - prev.x;
-    const dy = e.clientY - prev.y;
-    stagePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (stagePinch && stagePointers.size === 2) {
-      const [a, b] = [...stagePointers.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (stagePinch.d > 0) setZoom(stagePinch.zoom * (d / stagePinch.d));
-      panBy(dx / 2, dy / 2);
-    } else if (zoom > 1) {
-      panBy(dx, dy);
-    }
+    if (!mouseDrag || e.pointerType === "touch") return;
+    panBy(e.clientX - mouseDrag.x, e.clientY - mouseDrag.y);
+    mouseDrag.x = e.clientX;
+    mouseDrag.y = e.clientY;
   });
-  const endStagePointer = (e) => {
-    stagePointers.delete(e.pointerId);
-    if (stagePointers.size < 2) stagePinch = null;
-  };
-  stageEl.addEventListener("pointerup", endStagePointer);
-  stageEl.addEventListener("pointercancel", endStagePointer);
+  const endMouseDrag = () => { mouseDrag = null; };
+  stageEl.addEventListener("pointerup", endMouseDrag);
+  stageEl.addEventListener("pointercancel", endMouseDrag);
   stageEl.addEventListener("dblclick", () => {
     if (current) setZoom(zoom > 1 ? 1 : 2);
   });
@@ -303,7 +387,16 @@ export function createOpenView(deps) {
               return;
             }
             e.preventDefault();
-            zoomBy(Math.exp(-e.deltaY * 0.002));
+            // Anchored at the cursor, in screen coordinates: the
+            // wheel event's position is in frame coordinates, so
+            // it is reconstructed the same way as a touch point.
+            const r = iframe.getBoundingClientRect();
+            const scale = iframe.clientWidth ? r.width / iframe.clientWidth : 1;
+            setZoomAt(
+              zoom * Math.exp(-e.deltaY * 0.002),
+              r.left + e.clientX * scale,
+              r.top + e.clientY * scale,
+            );
           }, { passive: false });
           win.addEventListener("dblclick", () => {
             if (current) setZoom(zoom > 1 ? 1 : 2);
@@ -353,7 +446,8 @@ export function createOpenView(deps) {
             if (e.touches.length === 2) {
               const a = screenPoint(e.touches[0], scale);
               const b = screenPoint(e.touches[1], scale);
-              pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+              pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+              gesturing = true;
               touch = null;
             } else if (e.touches.length === 1) {
               const p = screenPoint(e.touches[0], scale);
@@ -371,8 +465,14 @@ export function createOpenView(deps) {
               const d = Math.hypot(a.x - b.x, a.y - b.y);
               const mx = (a.x + b.x) / 2;
               const my = (a.y + b.y) / 2;
-              if (pinch.d > 0) setZoom(pinch.zoom * (d / pinch.d));
+              // Incremental and anchored at the fingers'
+              // midpoint, the same discipline as the stage's own
+              // pinch: the step's ratio applies around where the
+              // fingers are now, so the content under them stays
+              // under them instead of swimming toward the centre.
               panBy(mx - pinch.mx, my - pinch.my);
+              if (pinch.d > 0 && d > 0) setZoomAt(zoom * (d / pinch.d), mx, my);
+              pinch.d = d;
               pinch.mx = mx;
               pinch.my = my;
               return;
@@ -390,13 +490,23 @@ export function createOpenView(deps) {
             const want = touch.top + (touch.y - p.y);
             if (Math.abs(stage.scrollTop - want) > 2) stage.scrollTop = Math.max(0, want);
           }, { passive: false });
-          const endTouch = () => { touch = null; pinch = null; };
+          const endTouch = () => {
+            touch = null;
+            pinch = null;
+            if (gesturing) {
+              gesturing = false;
+              if (current) layoutOpen();
+            }
+          };
           win.addEventListener("touchend", endTouch, { passive: true });
           win.addEventListener("touchcancel", endTouch, { passive: true });
         } catch {}
       });
     } else if (item.type === "image") {
       const img = deps.el("img", "content-image", box);
+      // A mouse drag on the open image pans it while zoomed; the
+      // browser's own picture dragging would ghost it instead.
+      img.draggable = false;
       img.addEventListener("error", () => {
         img.remove();
         deps.showFrameError(box, `Could not load this image. Check the file ${item.src} exists.`);
@@ -506,6 +616,14 @@ export function createOpenView(deps) {
     const scrolls = !rotated && zoom === 1 && boxH > fitH + 1;
     $("open-view").classList.toggle("scrolls", scrolls);
     $("open-view").classList.toggle("zoomed", zoom > 1);
+    // Where the fitted space sits on the screen, for anchored
+    // zooming: its centre is the stage's centre across, and the
+    // middle of the space below the header down.
+    const stageRect = stage.getBoundingClientRect();
+    spaceCentre = {
+      x: stageRect.left + availW / 2,
+      y: stageRect.top + inset + fitH / 2,
+    };
     // Centre the frame in the space below the header, or align it
     // to the top of that space when it scrolls. The CSS transform
     // does the centring around this top in the first case and only
