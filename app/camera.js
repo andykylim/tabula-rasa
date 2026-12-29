@@ -14,6 +14,14 @@ export class Camera {
     this.drag = null;
     this.pinch = null;
     this.locked = false;
+    // The last fit this camera was left in, if any: {kind: "all",
+    // bounds} or {kind: "item", item, pad}. fitAll and fitItem arm
+    // it; anything that takes the view somewhere else (a drag, a
+    // pinch, a wheel zoom, a setView from outside) clears it.
+    // While it is armed, a window resize refits, so a fitted board
+    // stays fitted; once the reader has taken the view somewhere
+    // of their own, a resize leaves it exactly where it is.
+    this.lastFit = null;
     this._bind();
   }
 
@@ -24,11 +32,13 @@ export class Camera {
   }
 
   setView(view) {
+    this.lastFit = null;
     this.view = { ...view };
     this.apply();
   }
 
   zoomAt(px, py, factor) {
+    this.lastFit = null;
     const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, this.view.k * factor));
     const ratio = k / this.view.k;
     this.view.x = px - (px - this.view.x) * ratio;
@@ -65,11 +75,22 @@ export class Camera {
   }
 
   fitAll(bounds) {
+    this.lastFit = { kind: "all", bounds };
     this.fitRect(0, 0, bounds.width, bounds.height);
   }
 
   fitItem(item, pad = 0.86) {
+    this.lastFit = { kind: "item", item, pad };
     this.fitRect(item.x, item.y - 10, item.width, item.height + 68, pad);
+  }
+
+  // Refit after a window resize, but only while the view is
+  // still the fit it was left in. Returns true when it refit.
+  refitIfFollowing() {
+    if (!this.lastFit) return false;
+    if (this.lastFit.kind === "all") this.fitAll(this.lastFit.bounds);
+    else this.fitItem(this.lastFit.item, this.lastFit.pad);
+    return true;
   }
 
   save(key) {
@@ -109,6 +130,7 @@ export class Camera {
         // never scrolls or zooms. Matches the Workflow canvas.
         e.preventDefault();
         if (this.locked) return;
+        this.lastFit = null;
         const p = this._local(e);
         if (e.ctrlKey || e.metaKey) {
           this.zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.01));
@@ -154,6 +176,7 @@ export class Camera {
       if (!this.pointers.has(e.pointerId)) return;
       this.pointers.set(e.pointerId, this._local(e));
       if (this.pinch && this.pointers.size === 2) {
+        this.lastFit = null;
         const now = this._pinchState();
         const v0 = this.pinch.view;
         const k = Math.min(
@@ -176,6 +199,7 @@ export class Camera {
         vp.classList.add("dragging");
       }
       if (this.drag.moved) {
+        this.lastFit = null;
         this.view.x = this.drag.x + dx;
         this.view.y = this.drag.y + dy;
         this.apply();

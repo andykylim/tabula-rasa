@@ -483,7 +483,10 @@ async function showBoard() {
   });
   window.addEventListener("resize", () => {
     if (present.active) present.refit();
-    else camera.apply();
+    // A board left in a fit refits to the new size, so it is
+    // never stranded off centre by a window change; a view the
+    // reader has taken somewhere themselves is left alone.
+    else if (!camera.refitIfFollowing()) camera.apply();
     openView.layout();
     layoutPanel();
   });
