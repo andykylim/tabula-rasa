@@ -1,9 +1,0 @@
-{
-  "materials": "frames/materials.preview.png",
-  "in-use": "frames/in-use.preview.png",
-  "use-sequence": "frames/use-sequence.preview.png",
-  "colour-black": "frames/colour-black.preview.png",
-  "colour-bone": "frames/colour-bone.preview.png",
-  "colour-terracotta": "frames/colour-terracotta.preview.png",
-  "packaging": "frames/packaging.preview.png"
-}
