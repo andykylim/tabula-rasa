@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Inter';src:url('fonts/inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Inter', -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f1; color: #1d2721; font-variant-numeric: tabular-nums; }
+.phone { width:390px; height:844px; overflow:hidden; position:relative; background:linear-gradient(180deg,#f8faf5 0%,#f4f6f1 45%,#eef2e9 100%); display:flex; flex-direction:column; }
+.media { position:relative; flex:none; height:264px; }
+.media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 74%; }
+.media .fade { position:absolute; left:0; right:0; bottom:0; height:120px; background:linear-gradient(180deg,rgba(18,53,36,0),rgba(18,53,36,.72)); }
+.status { position:absolute; top:0; left:0; right:0; height:54px; display:flex; align-items:center; justify-content:space-between; padding:12px 28px 0 30px; }
+.status .time { font-size:15px; font-weight:600; color:#1d2721; }
+.status .icons { display:flex; align-items:center; gap:7px; color:#1d2721; }
+.circlebtn { position:absolute; top:66px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.94); box-shadow:0 1px 2px rgba(20,30,25,.12), 0 8px 20px rgba(20,30,25,.18); display:flex; align-items:center; justify-content:center; color:#1d2721; }
+.circlebtn.back { left:16px; }
+.circlebtn.share { right:16px; }
+.facts { position:absolute; left:20px; right:20px; bottom:14px; display:flex; }
+.fact { flex:1; color:white; }
+.fact + .fact { border-left:1px solid rgba(255,255,255,.35); padding-left:14px; margin-left:14px; }
+.fact svg { display:block; margin-bottom:5px; }
+.fact b { display:block; font-size:14px; font-weight:600; line-height:1.3; }
+.content { flex:1; overflow:hidden; padding:10px 20px 0; }
+.tag { display:inline-block; background:#dff2c2; color:#2e5b1e; font-size:11px; font-weight:700; padding:6px 10px; border-radius:999px; letter-spacing:.08em; text-transform:uppercase; }
+h1 { font-size:32px; font-weight:800; letter-spacing:-.02em; color:#123524; line-height:1.12; margin-top:8px; }
+.sub { color:#5f7165; font-size:16px; margin-top:6px; line-height:1.45; }
+.card { background:#ffffff; border-radius:20px; padding:8px 16px; margin-top:9px; box-shadow:0 1px 2px rgba(20,30,25,.05), 0 10px 30px rgba(20,30,25,.07); }
+.prow { display:flex; align-items:center; gap:12px; min-height:64px; padding:10px 0; border-bottom:1px solid #eef1ea; }
+.prow:last-child { border-bottom:0; }
+.avatar { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; color:white; font-size:14px; flex:none; }
+.prow .nm { font-size:16px; font-weight:600; color:#123524; }
+.prow .mt { color:#66776c; font-size:14px; margin-top:2px; line-height:1.4; }
+.infocard { background:#ffffff; border-radius:20px; padding:13px 16px; margin-top:9px; box-shadow:0 1px 2px rgba(20,30,25,.05), 0 10px 30px rgba(20,30,25,.07); }
+.infocard h2 { font-size:19px; font-weight:700; color:#123524; letter-spacing:-.01em; }
+.infocard p { color:#66776c; font-size:14px; margin-top:6px; line-height:1.45; }
+.sticky { flex:none; background:rgba(255,255,255,.97); border-top:1px solid #e3e9e2; box-shadow:0 -8px 24px rgba(20,30,25,.07); padding:12px 20px 0; }
+.sticky .cap { text-align:center; font-size:12.5px; color:#66776c; margin-bottom:10px; }
+.sticky .act { display:flex; align-items:center; gap:16px; }
+.sticky .price { font-size:17px; font-weight:700; color:#123524; white-space:nowrap; }
+.sticky .price span { display:block; font-size:12.5px; font-weight:400; color:#66776c; margin-top:2px; }
+.btn { flex:1; display:flex; align-items:center; justify-content:center; height:52px; text-align:center; background:linear-gradient(180deg,#1d5c39,#17452c); color:white; font-weight:700; border-radius:16px; font-size:17px; box-shadow:0 1px 2px rgba(20,30,25,.12), 0 8px 20px rgba(23,69,44,.25); }
+.homezone { height:24px; display:flex; align-items:center; justify-content:center; }
+.homebar { width:134px; height:5px; border-radius:99px; background:#1d2721; opacity:.85; }
+</style></head><body><div class="phone">
+<div class="media"><img src="img/padel.jpg" alt="The blue courts at Punto Club"><div class="fade"></div>
+<div class="status"><span class="time">9:41</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 6.5a15 15 0 0 1 19 0"/><path d="M5.5 10.5a10 10 0 0 1 13 0"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><svg width="27" height="12" viewBox="0 0 27 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".5"/></svg></span></div>
+<span class="circlebtn back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span>
+<span class="circlebtn share"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></span>
+<div class="facts">
+<div class="fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><b>Court 3, indoor</b></div>
+<div class="fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><b>19:00 to 20:30</b></div>
+<div class="fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Level 3.5 and up</b></div>
+</div>
+</div>
+<div class="content">
+<span class="tag">Match detail</span>
+<h1>Thursday doubles,<br>19:00 to 20:30</h1>
+<p class="sub">Court 3, indoor. Friendly but competitive, everyone level 3.5 and up.</p>
+<div class="card">
+  <div class="prow"><div class="avatar" style="background:#e07a5f">MR</div><div><div class="nm">Maya R.</div><div class="mt">Level 4.4, plays left side</div></div></div>
+  <div class="prow"><div class="avatar" style="background:#3d405b">JT</div><div><div class="nm">Jonah T.</div><div class="mt">Level 4.0, strong at the net</div></div></div>
+  <div class="prow"><div class="avatar" style="background:#81b29a">AK</div><div><div class="nm">Amara K.</div><div class="mt">Level 3.8, first game at Punto</div></div></div>
+  <div class="prow"><div class="avatar" style="background:#dfe6dc;color:#7a887f">+</div><div><div class="nm">One spot open</div><div class="mt">That could be you</div></div></div>
+</div>
+<div class="infocard">
+  <h2>Good to know</h2>
+  <p>Arrive 10 minutes early for a warm up. Rackets to hire at the desk for 3 pounds. Balls are provided and the cafe stays open until 21:30.</p>
+</div>
+</div>
+<div class="sticky"><p class="cap">Paid only if the match fills.</p><div class="act"><div class="price">3.50 pounds<span>Your share of the court fee.</span></div><a class="btn">Take the last spot</a></div><div class="homezone"><div class="homebar"></div></div></div>
+</div></body></html>

@@ -1,0 +1,12 @@
+{
+  "cover-frame": "frames/cover.preview.png",
+  "contents": "frames/contents.preview.png",
+  "feature-opener": "frames/feature-opener.preview.png",
+  "feature-article": "frames/feature-article.preview.png",
+  "second-feature": "frames/second-feature.preview.png",
+  "department-pages": "frames/department-pages.preview.png",
+  "last-page": "frames/last-page.preview.png",
+  "flatplan": "frames/flatplan.preview.png",
+  "flatplan-back": "frames/flatplan-back.preview.png",
+  "grid-type": "frames/grid-type.preview.png"
+}

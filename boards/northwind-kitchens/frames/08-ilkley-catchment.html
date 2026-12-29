@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family:"Fraunces"; src:url("fonts/fraunces.woff2") format("woff2"); font-weight:100 900; }
+@font-face { font-family:"Inter"; src:url("fonts/inter.woff2") format("woff2"); font-weight:100 900; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter",sans-serif; background:#faf7f1; color:#262019; width:960px; height:540px; overflow:hidden; font-variant-numeric:tabular-nums; }
+.slide { position:relative; width:960px; height:540px; padding:44px 56px 40px; display:flex; flex-direction:column; background:linear-gradient(168deg,#fdfbf7 0%,#faf7f1 55%,#f4efe4 100%); }
+.kickrow { display:flex; justify-content:space-between; align-items:baseline; }
+.kicker { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#b3541e; }
+.slidenum { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#6f6455; }
+h1 { font-family:"Fraunces",serif; font-size:30px; font-weight:700; line-height:1.15; letter-spacing:-0.01em; color:#262019; margin-top:12px; max-width:848px; }
+.sub { font-size:13px; line-height:1.5; color:#6f6455; margin-top:8px; max-width:760px; }
+.evidence { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.takeaway { border-top:2px solid #b3541e; padding-top:10px; font-size:15px; font-weight:600; line-height:1.45; color:#262019; }
+.takeaway .tl { color:#b3541e; }
+.source { margin-top:8px; font-size:11px; line-height:1.4; color:#6f6455; }
+.stat { font-family:"Fraunces",serif; font-weight:700; color:#b3541e; letter-spacing:-0.02em; }
+table { border-collapse:collapse; width:100%; }
+
+.split { position:relative; width:960px; height:540px; display:flex; background:linear-gradient(168deg,#fdfbf7 0%,#faf7f1 55%,#f4efe4 100%); }
+.sleft { width:576px; padding:44px 40px 40px 56px; display:flex; flex-direction:column; }
+.sphoto { width:384px; height:540px; object-fit:cover; object-position:center center; }
+.srow { display:flex; gap:20px; align-items:baseline; padding:9px 0; border-top:1px solid #e3dccd; }
+.srow:first-child { border-top:none; }
+.snum { font-size:30px; line-height:1; width:118px; flex:none; }
+.stext { font-size:15px; line-height:1.5; color:#262019; }
+</style></head><body>
+
+<div class="split">
+<div class="sleft">
+<div class="kickrow"><div class="kicker">The Ilkley case</div><div class="slidenum">Slide 8</div></div>
+<h1>Ilkley puts 28,400 households within 20 minutes, with no bespoke rival in town</h1>
+<div class="evidence">
+<div class="srow"><div class="stat snum">28,400</div><p class="stext">households within a 20 minute drive of the proposed Ilkley site on The Grove</p></div>
+<div class="srow"><div class="stat snum">7,900</div><p class="stext">of those households have income over £75,000, the group that buys most Northwind kitchens</p></div>
+<div class="srow"><div class="stat snum">0</div><p class="stext">bespoke kitchen showrooms in Ilkley today. One national chain is the only kitchen showroom in town</p></div>
+</div>
+<div class="takeaway"><span class="tl">Takeaway:</span> Ilkley has the households Harrogate already sells to, and nobody local selling the way Northwind sells.</div>
+<div class="source">Source: Ilkley catchment study, November 2026, using census and drive time data, and a survey of kitchen retailers in Ilkley, November 2026.</div>
+</div>
+<img class="sphoto" src="img/kitchen2.jpg" alt="">
+</div>
+
+</body></html>

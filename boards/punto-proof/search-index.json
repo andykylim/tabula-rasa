@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "signature": "1vte9rv",
+  "frames": {
+    "pitch": "Punto, padel without the group chat chaos Finding a fourth, booking the court and splitting the fee takes three apps and a long thread. Punto does it in one place. - Book any court at the club in under a minute - Match with players at your level, with one tap to join an open game - Pay only your share, and only when the match fills For the club, Punto fills off peak courts with open matches and gives the desk a clear view of the day. The test: from download to a booked open match at your level in under five minutes. Platform: iOS, so every screen follows Apple's navigation, back, sheet and button patterns. Fidelity: these screens are finished in content and looks, static in behaviour, a concept and not a tested prototype.",
+    "home": "Home · Punto, on the Stride template 9:41 Punto Club Morning, Alex Thursday looks busy. Two open matches fit your level. 3 of 4 spots in Next match Tonight, 19:00, Court 3 Friendly doubles, level 3.5 to 4.5 MR JT AK +1 One spot left See match details Your form Level 4.1 Serving is your strongest stat this month. 67% Win rate 4 of 6 Won, last matches 54% Win rate last month Open match Saturday 10:30, Court 1 Competitive ladder game. Winner stays on. Balls provided. Home Book Matches Profile",
+    "notes": "What this proof shows Punto's Home, rebuilt using only the library's Stride Today screen. Every word and figure is Punto's own. The ring, built for a weekly goal, became the match filling up: 3 of 4 spots in. The week card became the next match, the start button See match details, the last run card Your form, the plan row Saturday's open match. The template gave type roles, spacing and the tab bar for free. It cost the court photograph and the line \"You are playing with Maya R.\", and its orange replaces Punto's green. Verdict: good enough to keep, marked experimental. See library/app/INDEX.md ."
+  }
+}

@@ -1,0 +1,739 @@
+/* Canvas chrome design system.
+   One button system for every bar: same height, radius, weight and
+   states. Primary actions are solid green, secondary actions sit on a
+   soft tint, quiet actions are bare until hovered. Board content
+   styles live further down and keep their own look. */
+
+:root {
+  color-scheme: light;
+  --ink: #1d2620;
+  --ink-soft: #2a352d;
+  --muted: #5b6a60;
+  --faint: #849184;
+  --line: #dbe2dc;
+  --line-strong: #b7c8ba;
+  --line-soft: #e6ece7;
+  --accent: #1f6f43;
+  --accent-deep: #175c36;
+  --accent-dark: #123f27;
+  --accent-soft: #e7f1ea;
+  --accent-softer: #f1f6f2;
+  --accent-press: #dcebe0;
+  --surface: #ffffff;
+  --chrome: rgba(255, 255, 255, 0.98);
+  --page-bg: #f6f7f5;
+  --board-bg: #f2f4f1;
+  --board-dot: #ccd6cd;
+  --board-ink: #22352a;
+  --board-muted: #5a6860;
+  --board-faint: #718076;
+  --find-bg: #f4f7f4;
+  --find-focus-bg: #ffffff;
+  --minimap-bg: #edf1ed;
+  --minimap-board: #eef1ee;
+  --minimap-frame: #b9c8bc;
+  --minimap-flow: #8aa892;
+  --hint-bg: rgba(23, 32, 26, 0.86);
+  --hint-ink: #f2f5f2;
+  --open-backdrop: rgba(18, 26, 21, 0.58);
+  --radius-bar: 16px;
+  --radius-btn: 10px;
+  --btn-h: 40px;
+  /* Flat chrome: no drop shadows on buttons or bars anywhere. The
+     1px --line border every bar already carries does the separating
+     work the shadows used to do. */
+  --shadow-bar: none;
+  --shadow-panel: none;
+}
+
+/* Dark theme: the same chrome, revalued for a dark room. Only the
+   variables change; every rule below reads them. The surfaces go
+   to deep green tinted neutrals, text and borders flip to their
+   dark equivalents, and the accent stays in the same green
+   family, lifted a step so it still reads as a line and as text
+   on a dark surface. What is NOT here: anything inside a frame.
+   Frame boxes, markdown cards and flow nodes keep their authored
+   colours in both themes, and the board PNG export keeps its
+   light backdrop (app/export.js owns its own colours). The words
+   the engine draws straight onto the backdrop, section titles,
+   frame captions and flow arrows, take the --board-* values so
+   they stay legible on whichever backdrop is showing. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8ede8;
+  --ink-soft: #ccd5cc;
+  --muted: #a7b3a8;
+  --faint: #8a988c;
+  --line: #333d34;
+  --line-strong: #4a584c;
+  --line-soft: #2a332b;
+  --accent: #47a86b;
+  --accent-deep: #5ebe85;
+  --accent-dark: #d9f2e2;
+  --accent-soft: #22392a;
+  --accent-softer: #1b261e;
+  --accent-press: #2c4a36;
+  --surface: #1e2420;
+  /* Fully opaque in dark, where the light theme's 0.98 is not:
+     a bright frame behind a 0.97 panel still ghosts through as
+     a visible rectangle on a dark surface, while on the light
+     board the same step is invisible. The hairline border, not
+     translucency, is what separates the chrome in both themes. */
+  --chrome: rgb(30, 37, 31);
+  --page-bg: #111511;
+  --board-bg: #151a15;
+  --board-dot: #2e3830;
+  --board-ink: #e6ece6;
+  --board-muted: #a7b3a8;
+  --board-faint: #8a988c;
+  --find-bg: #171d18;
+  --find-focus-bg: #232b24;
+  --minimap-bg: #171d18;
+  --minimap-board: #141814;
+  --minimap-frame: #3d4f42;
+  --minimap-flow: #54755f;
+  --hint-bg: rgba(233, 238, 233, 0.94);
+  --hint-ink: #17201a;
+  --open-backdrop: rgba(5, 8, 6, 0.66);
+  --flow-line: #57b47e;
+  --flow-label: #a7b3a8;
+}
+/* Flow arrows are drawn by main.js with light theme colours as
+   SVG attributes; in dark the stylesheet takes over, because the
+   arrows sit on the backdrop, not inside a frame. */
+[data-theme="dark"] .flow-arrows line { stroke: var(--flow-line); }
+[data-theme="dark"] .flow-arrows text { fill: var(--flow-label); }
+[data-theme="dark"] .flow-arrows marker path { fill: var(--flow-line); }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; touch-action: manipulation; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page-bg);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+
+/* Fatal load errors: a plain card that names the problem, in the
+   same flat language as the rest of the chrome. */
+#fatal { padding: 48px 20px; overflow-y: auto; height: 100%; }
+.fatal-card {
+  max-width: 620px; margin: 0 auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-bar);
+  padding: 28px 30px;
+}
+.fatal-card h1 { margin: 0 0 14px; font-size: 24px; letter-spacing: -0.01em; }
+#fatal-message { margin: 0 0 16px; line-height: 1.55; white-space: pre-wrap; color: var(--ink); }
+.fatal-hint { margin: 0 0 10px; color: var(--muted); line-height: 1.55; font-size: 15px; }
+.fatal-hint code { background: var(--accent-softer); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+.fatal-hint a { color: var(--accent); font-weight: 600; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Buttons: one system everywhere */
+.btn {
+  font-size: 14px; font-weight: 600; line-height: 1; color: var(--ink);
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius-btn);
+  min-height: var(--btn-h); padding: 0 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  white-space: nowrap; user-select: none; -webkit-user-select: none;
+  transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease,
+    box-shadow 0.13s ease, transform 0.06s ease;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.35; pointer-events: none; }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--accent-deep); }
+.btn-primary:active { background: var(--accent-dark); }
+.btn-secondary { background: var(--accent-softer); border-color: var(--line); color: var(--ink); }
+.btn-secondary:hover { background: var(--accent-soft); border-color: var(--line-strong); }
+.btn-secondary:active { background: var(--accent-press); }
+.btn-quiet { background: transparent; color: var(--ink); }
+.btn-quiet:hover { background: var(--accent-softer); }
+.btn-quiet:active { background: var(--accent-soft); }
+.btn-icon { width: var(--btn-h); padding: 0; }
+
+/* Floating bars: selection, present */
+.bar {
+  position: absolute; z-index: 32; left: 50%; transform: translateX(-50%);
+  top: calc(12px + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 6px;
+  max-width: calc(100vw - 24px);
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-bar);
+  padding: 6px; box-shadow: var(--shadow-bar);
+  animation: bar-in 0.16s ease;
+}
+@keyframes bar-in {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.bar-sep, .ctl-sep { width: 1px; align-self: stretch; margin: 7px 3px; background: var(--line); flex: none; }
+/* The selection bar is segmented exactly like the bottom controls
+   pill: same padding, gap and blur, every item a plain quiet segment,
+   thin dividers between them. No filled or tinted buttons here. */
+#selection-bar {
+  padding: 4px; gap: 2px;
+  /* A centred bar's shrink to fit width is capped at half the
+     viewport, which once squeezed the title into a tall thin
+     column and the icon buttons below their size. Max content
+     width lets the bar take what its segments need, up to the
+     usual edge insets, and the title wraps inside its share. */
+  width: max-content;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+/* The selection bar is the compact member of the bar family:
+   shorter segments than the standard 40px button, even padding
+   on every segment so each label sits centred between its
+   dividers, and no segment may shrink. Before this, the bar's
+   segments flexed: at phone width the menu button was squeezed
+   to a sliver, Copy reference sprawled, and the close button was
+   pushed out of the bar altogether. The title is the only
+   flexible part; on phones it drops out (see the media query),
+   which leaves a row of fixed, balanced segments. */
+#selection-bar .btn {
+  flex: none; min-height: 34px; padding: 0 10px; font-size: 13.5px;
+}
+#selection-bar .btn-icon { width: 34px; padding: 0; }
+#selection-bar .bar-sep { margin: 6px 2px; }
+/* The selection title wraps rather than truncates, the same
+   discipline as the present label: a long title makes the bar
+   taller, never shorter on words. (Below 560px the title drops
+   out entirely, by design; see the media query.) */
+#selection-title {
+  font-size: 14px; font-weight: 650; padding: 0 8px; line-height: 1.2;
+  max-width: min(44vw, 480px); min-width: 0; overflow-wrap: break-word;
+}
+/* Where the title shows, it takes whatever room is left by
+   wrapping; the segments never give up their size for it. */
+/* The present bar lives at the bottom, not the top: one flat
+   segmented bar in the same family as the selection bar and the
+   Open view bar. White bar, thin dividers, plain segments, and the
+   counter and title segment never truncates. The bar holds only
+   Back, the counter and title, and Next; Present's other actions
+   are pills at the top corners (see .present-pill below). */
+#present-bar {
+  top: auto; bottom: calc(16px + env(safe-area-inset-bottom));
+  padding: 5px; gap: 2px;
+  /* Max content width, the same fix as the selection bar: a
+     centred bar's shrink to fit width is capped at the space
+     left of its centre line, half the viewport, which once the
+     title could wrap squeezed the bar into a tall thin column.
+     Max content lets the bar take what its segments need, up to
+     the .bar max-width (the viewport less the side insets), and
+     the label wraps inside its share. */
+  width: max-content;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  animation: present-in 0.16s ease;
+}
+@keyframes present-in {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+/* Back and Next are fixed size segments: they never shrink,
+   whatever the title does. The label takes whatever room is
+   left (flex with min-width 0, so it can shrink below its
+   content's full width) and the title wraps inside it, centred,
+   over as many lines as it needs. A long title makes the bar
+   taller, never wider than the screen and never shorter on
+   words: titles are not truncated in Present. The fit in
+   present.js reads the bar's measured height, so a taller bar
+   simply leaves the frame a little less room. */
+#present-bar .btn { flex: none; }
+#present-label {
+  display: flex; align-items: baseline; gap: 7px;
+  flex: 1 1 auto; min-width: 0;
+  font-size: 14px; padding: 0 6px; font-variant-numeric: tabular-nums;
+  user-select: none; -webkit-user-select: none;
+}
+#present-count { font-weight: 600; color: var(--muted); flex: none; }
+#present-name {
+  font-weight: 650; color: var(--ink);
+  flex: 1 1 auto; min-width: 0;
+  overflow-wrap: break-word; text-align: center;
+}
+/* Present's top corner actions: Exit at the top right, and Rotate
+   at the top left on the frames where turning earns its keep.
+   Each is a small pill in the same chrome family as the bars,
+   inset from the edges like them, and labelled in words, never a
+   bare icon. They show only while presenting (present.js owns the
+   hidden attribute), and the fit area in present.js holds the
+   frames clear of the corners they sit in. */
+.present-pill {
+  position: absolute; z-index: 33;
+  top: calc(12px + env(safe-area-inset-top));
+  min-height: 36px; padding: 0 15px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13.5px; font-weight: 600; line-height: 1; color: var(--ink);
+  background: var(--chrome); border: 1px solid var(--line); border-radius: 999px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  user-select: none; -webkit-user-select: none;
+  transition: background-color 0.13s ease, transform 0.06s ease;
+  animation: pill-in 0.16s ease;
+}
+@keyframes pill-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.present-pill:hover { background: var(--accent-softer); }
+.present-pill:active { background: var(--accent-soft); transform: translateY(1px); }
+.present-pill[aria-pressed="true"] { background: var(--accent-soft); }
+#present-rotate { left: calc(12px + env(safe-area-inset-left)); }
+#present-exit { right: calc(12px + env(safe-area-inset-right)); }
+
+/* Home: a calm, editorial index of the boards. Compact text led
+   cards, flat with hairline borders and no shadows, under a quiet
+   header. The boards read as a neat index, not big buttons. */
+#home { overflow-y: auto; height: 100%; padding: 52px 24px 72px; overscroll-behavior: contain; }
+.home-head { max-width: 880px; margin: 0 auto 28px; border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+.home-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.logo { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.logo::after { content: "."; color: var(--accent); }
+.home-count { margin: 0; font-size: 11px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.home-sub { font-size: 15px; color: var(--muted); max-width: 520px; line-height: 1.5; margin: 10px 0 0; }
+.board-list {
+  max-width: 880px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px;
+}
+.board-card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  transition: border-color 0.16s ease;
+}
+.board-card:hover { border-color: var(--line-strong); }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 12px; }
+.board-card h2 { margin: 0 0 4px; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; }
+.board-card p { margin: 0 0 12px; color: var(--muted); line-height: 1.45; font-size: 13.5px; }
+.board-card .board-meta {
+  margin-top: auto; border-top: 1px solid var(--line); padding-top: 9px;
+  font-size: 10.5px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint);
+}
+.home-foot { max-width: 880px; margin: 34px auto 0; color: var(--faint); font-size: 13px; }
+@media (max-width: 760px) {
+  #home { padding: 36px 18px 52px; }
+  .home-head { margin-bottom: 22px; padding-bottom: 18px; }
+  .logo { font-size: 25px; }
+}
+
+/* Board shell */
+#board-ui { height: 100%; position: relative; }
+/* The chrome sits outside #viewport, so without this the browser
+   claims gestures that start on it: rapid taps on the zoom buttons
+   read as double tap zoom and a pinch on a bar zooms the page
+   itself, buttons and all, and the canvas camera cannot undo it.
+   iOS Safari ignores user-scalable=no, so touch-action does the
+   work. Bars and controls take none, the panel keeps vertical
+   scrolling for its own scroll area via pan-y, which still
+   excludes pinch and double tap zoom. */
+#controls, .bar, .present-pill, #panel-toggle, #open-view, #open-bar, #open-head, #hint { touch-action: none; }
+#panel, .panel-scroll { touch-action: pan-y; }
+#viewport {
+  position: absolute; inset: 0; overflow: hidden; touch-action: none;
+  user-select: none; -webkit-user-select: none; cursor: grab;
+  background-color: var(--board-bg);
+  background-image: radial-gradient(circle, var(--board-dot) 1.15px, transparent 1.15px);
+  background-size: 26px 26px;
+}
+#viewport.dragging { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+/* Present steps glide: the class is only on the world while a
+   programmatic present move runs, so hand dragging and zooming
+   stay instant and direct. */
+#world.smooth { transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.21, 1); }
+/* Present rotation: the viewport itself turns in the page, the same
+   trick as the Open view, because a page cannot unlock the phone's
+   own rotation lock. The world and the camera work in the turned
+   element's local space, its layout width and height swapped, while
+   the chrome outside it, the present bar included, stays upright. */
+#viewport { transition: transform 0.35s ease; }
+#viewport.present-rotated {
+  inset: auto; left: 50%; top: 50%;
+  width: 100vh; height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* Side panel. The geometry below is the fallback: on a board,
+   main.js sets the panel's box from the visible rectangle of
+   the page (panelRect in app/openview.js), so in an in app
+   browser the panel lives inside the band the reader can
+   actually see instead of running the full layout height
+   behind the browser's chrome. overflow: hidden is the
+   guarantee that nothing the panel holds can paint outside
+   its border: the content scrolls inside, see .panel-scroll. */
+.panel {
+  position: absolute; z-index: 30; left: 14px; top: 14px; bottom: 14px; width: 268px;
+  background: var(--chrome); border: 1px solid var(--line); border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+}
+/* The panel's one scroll area: header, find, outline and the
+   minimap in a single column that scrolls as a whole, so every
+   section is reachable however tall the board's title or
+   outline runs, and the foot of the content is the foot of the
+   panel, never a slab hanging over the board. The inner column
+   is at least as tall as the scroll area, so on a tall panel
+   the minimap still rests at the foot (its auto top margin
+   takes the spare room), and taller when the content needs
+   more, which is what scrolls. The close button sits outside
+   the scroll area, on the panel itself, so it stays put. */
+.panel-scroll {
+  position: absolute; inset: 0; border-radius: inherit;
+  overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+.panel-inner {
+  display: flex; flex-direction: column; gap: 13px;
+  padding: 18px 16px 16px; min-height: 100%;
+}
+.panel-top .back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--accent-deep); text-decoration: none; font-size: 13px; font-weight: 650;
+  padding: 6px 10px; margin: -4px 0 0 -10px; border-radius: 8px;
+  transition: background-color 0.13s ease;
+}
+.panel-top .back::before { content: "\2190"; font-weight: 700; }
+.panel-top .back:hover { background: var(--accent-softer); }
+.panel-top .back:active { background: var(--accent-soft); }
+.panel-top h1 { font-size: 20px; font-weight: 750; letter-spacing: -0.015em; margin: 10px 0 5px; line-height: 1.2; }
+.panel-top p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+/* Board level actions: export the board as a PNG, or copy a link
+   that opens it straight into Present mode. */
+.panel-actions { display: flex; gap: 4px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.panel-actions .btn { min-height: 34px; padding: 0 10px; font-size: 13px; }
+/* Appearance: the one Light / Dark control, in the panel menu.
+   It recolours the chrome only (see the theme variables at the
+   top of this file); frames are never touched. A segmented
+   control in the panel's own language: hairline border, the
+   chosen side on the soft accent tint. The choice is stored per
+   device and applies on every page, the home page included;
+   the home page carries no control of its own. */
+.panel-theme { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.panel-theme-label {
+  font-size: 11px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--faint);
+}
+.theme-switch {
+  display: flex; flex: 1; border: 1px solid var(--line); border-radius: var(--radius-btn);
+  padding: 3px; gap: 3px;
+}
+.theme-choice {
+  flex: 1; min-height: 30px; padding: 0 10px; border: none; border-radius: 7px;
+  background: transparent; color: var(--muted);
+  font-size: 13px; font-weight: 600; line-height: 1;
+  transition: background-color 0.13s ease, color 0.13s ease;
+}
+.theme-choice:hover { background: var(--accent-softer); color: var(--ink); }
+.theme-choice[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+
+/* Clean view (?clean=1): every piece of chrome steps away, for
+   embedding a board or taking a clean screenshot of it. The board
+   itself still pans and zooms, and Present still steps with the
+   arrow keys. */
+.clean-view #controls, .clean-view #panel-toggle, .clean-view #hint,
+.clean-view #panel, .clean-view .bar, .clean-view .present-pill { display: none !important; }
+#find {
+  font: inherit; font-size: 14px; height: var(--btn-h); padding: 0 12px; border-radius: var(--radius-btn);
+  border: 1px solid var(--line); background: var(--find-bg); color: var(--ink); outline: none;
+  transition: border-color 0.13s ease, background-color 0.13s ease, box-shadow 0.13s ease;
+}
+#find::placeholder { color: var(--faint); }
+#find:focus { border-color: var(--accent); background: var(--find-focus-bg); }
+/* The outline takes its natural height: it scrolls with the
+   whole panel (see .panel-scroll), not in a squeezed window of
+   its own between the header and the minimap. */
+.outline { margin: 0 -4px; padding: 0 4px; }
+.outline-group { margin-bottom: 10px; }
+.outline-section {
+  font-size: 11px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--faint); margin: 10px 6px 5px;
+}
+.outline-item {
+  display: flex; align-items: center; width: 100%; text-align: left;
+  background: none; border: none; border-radius: 9px;
+  padding: 8px 10px; font-size: 14px; font-weight: 500; color: var(--ink-soft);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.outline-item:hover { background: var(--accent-softer); }
+.outline-item:active { background: var(--accent-soft); }
+.outline-item.active {
+  background: var(--accent-soft); color: var(--accent-dark); font-weight: 650;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+#panel-close { display: none; position: absolute; top: 10px; right: 10px; }
+/* The auto top margin is what rests the minimap at the panel's
+   foot on a tall panel: it takes whatever room the column
+   leaves, and collapses to nothing when the content runs tall
+   and the panel scrolls. */
+.minimap-wrap { margin-top: auto; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+.minimap-label {
+  font-size: 11px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--faint); margin-bottom: 7px;
+}
+#minimap {
+  width: 100%; height: 118px; display: block; border-radius: 12px;
+  background: var(--minimap-bg); border: 1px solid var(--line); touch-action: none;
+}
+
+#panel-toggle {
+  display: none; position: absolute; z-index: 31;
+  left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top));
+  width: var(--btn-h); height: var(--btn-h); padding: 0; border-radius: var(--radius-btn);
+  background: var(--chrome); border: 1px solid var(--line); box-shadow: var(--shadow-bar);
+  color: var(--ink);
+  align-items: center; justify-content: center;
+  transition: background-color 0.13s ease, transform 0.06s ease, opacity 0.15s ease;
+}
+#panel-toggle svg { width: 19px; height: 19px; }
+#panel-toggle:hover { background: var(--accent-softer); }
+#panel-toggle:active { background: var(--accent-soft); transform: translateY(1px); }
+/* One top row at a time: while a frame is selected or presenting,
+   the bar at the top carries the panel toggle inside it, so the
+   standalone corner toggle steps back. It returns when the bar goes. */
+#board-ui.selection-active #panel-toggle,
+#board-ui.presenting #panel-toggle { opacity: 0; pointer-events: none; }
+/* Presenting is a slideshow: every other piece of chrome hides,
+   including the panel with its minimap, and only the present bar
+   and its two top corner pills remain. State is untouched, so
+   exiting brings it all back. */
+#board-ui.presenting #controls,
+#board-ui.presenting #hint,
+#board-ui.presenting #selection-bar { display: none; }
+#board-ui.presenting #panel { display: none; }
+
+/* Frames */
+.section-title {
+  position: absolute; font-size: 34px; font-weight: 800; letter-spacing: -0.01em; color: var(--board-ink);
+  white-space: nowrap;
+}
+.section-title small { display: block; font-size: 16px; font-weight: 500; color: var(--board-faint); letter-spacing: 0; margin-top: 4px; }
+.frame { position: absolute; }
+.frame-box {
+  position: relative; overflow: hidden; border-radius: 18px; background: white;
+  border: 1px solid #d8e0d9; box-shadow: 0 6px 22px rgba(28, 46, 36, 0.08);
+}
+.frame.selected .frame-box { outline: var(--selw, 4px) solid var(--accent); outline-offset: 2px; }
+/* Keyboard focus gets the selection's ring, on the frame box for
+   frames and on the node itself for flow nodes. */
+.frame:focus-visible .frame-box { outline: var(--selw, 4px) solid var(--accent); outline-offset: 2px; }
+.flow-node:focus-visible { outline: var(--selw, 4px) solid var(--accent); outline-offset: 2px; }
+.frame.dimmed { opacity: 0.25; }
+.frame-caption { padding: 10px 4px 0; }
+.frame-caption .cap-title { font-size: 19px; font-weight: 700; color: var(--board-ink); }
+.frame-caption .cap-text { font-size: 15px; color: var(--board-muted); margin-top: 2px; line-height: 1.35; }
+.frame-box img.preview, .frame-box img.content-image {
+  width: 100%; height: 100%; object-fit: contain; display: block; background: white;
+}
+.frame-box iframe.live-frame {
+  position: absolute; inset: 0; border: 0; pointer-events: none; background: white;
+  transition: opacity 0.25s ease;
+}
+.frame-box iframe.live-frame.loading { opacity: 0; }
+.frame-placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(45deg, #eef2ee, #eef2ee 14px, #e6ece6 14px, #e6ece6 28px);
+  color: #718076; font-size: 17px; font-weight: 600; padding: 20px; text-align: center;
+}
+.frame-error {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: #fdf1f0; border: 2px dashed #d98a84; border-radius: 16px;
+  color: #8f2f28; font-size: 17px; font-weight: 600; padding: 20px; text-align: center;
+}
+.md-card.md-error {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: #fdf1f0; color: #8f2f28; font-weight: 600;
+}
+.md-card {
+  height: 100%; overflow: hidden; padding: 28px 30px; background: white;
+  font-size: 17px; line-height: 1.5; color: #2a362f;
+}
+.md-card h1 { font-size: 27px; margin: 0 0 12px; line-height: 1.2; }
+.md-card h2 { font-size: 20px; margin: 20px 0 8px; }
+.md-card h3 { font-size: 17px; margin: 16px 0 6px; }
+.md-card p { margin: 0 0 10px; }
+.md-card ul { margin: 0 0 10px; padding-left: 22px; }
+.md-card table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 8px; }
+.md-card th, .md-card td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e2e8e3; }
+.md-card th { color: #17452c; }
+
+/* Flow */
+.flow-node {
+  position: absolute; background: white; border: 1.6px solid #9db8a6; border-radius: 16px;
+  padding: 18px 20px; box-shadow: 0 6px 22px rgba(28, 46, 36, 0.08); cursor: pointer;
+}
+.flow-node .node-title { font-size: 20px; font-weight: 750; margin-bottom: 6px; color: #1c3325; }
+.flow-node .node-text { font-size: 15px; color: #54645a; line-height: 1.4; }
+.flow-node.selected { outline: var(--selw, 4px) solid var(--accent); outline-offset: 2px; }
+.flow-arrows { position: absolute; pointer-events: none; overflow: visible; }
+
+/* Bottom controls pill */
+#controls {
+  position: absolute; z-index: 30;
+  right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex; gap: 2px; align-items: center;
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-bar);
+  padding: 5px; box-shadow: var(--shadow-bar);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#controls #zoom-level { min-width: 50px; padding: 0 4px; font-variant-numeric: tabular-nums; font-weight: 650; }
+/* The zoom trio is one tight group: narrower icon buttons and a
+   narrower percentage, so minus, percentage and plus sit close
+   with small even gaps instead of drifting apart across the
+   pill. Present and Fit keep the standard button size. */
+#controls #zoom-out, #controls #zoom-in { width: 34px; padding: 0; }
+#hint {
+  position: absolute; z-index: 20; left: 50%; transform: translateX(-50%);
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  font-size: 12.5px; font-weight: 500; color: var(--hint-ink); background: var(--hint-bg);
+  padding: 7px 13px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+
+/* Open view: one frame, full screen, over the canvas. The frame's
+   name sits in a floating header at the top, in the same chrome
+   family as the bars: inset from the edges, rounded, centred, with
+   the title at full width, wrapping when it needs to and never
+   truncated. The rotate note rides in the same header as a second,
+   quieter line, only while turning the frame would help. The stage
+   fits the frame into the space below the header (openview.js
+   reserves that zone), so the header never covers the top of the
+   frame. The bottom bar holds actions only, Rotate where it
+   applies, PNG and Done, one segmented bar in the same family as
+   the board controls pill. The dimmed backdrop only shows where
+   the frame's aspect ratio leaves space it cannot use.
+   openview.js places the view over the visible rectangle of the
+   page (visualViewport clipped by the safe area insets), which
+   can be smaller than the layout viewport behind browser chrome;
+   the stylesheet's inset 0 is the fallback for browsers without
+   visualViewport. */
+#open-view {
+  position: absolute; inset: 0; z-index: 40;
+  background: var(--open-backdrop);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: open-in 0.15s ease;
+}
+@keyframes open-in { from { opacity: 0; } to { opacity: 1; } }
+#open-bar {
+  position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
+  /* --open-sab is set by openview.js when it places the view
+     inside the safe area itself, so the inset is not counted
+     twice; unset, the plain env inset applies. */
+  bottom: calc(16px + var(--open-sab, env(safe-area-inset-bottom)));
+  display: flex; align-items: center; gap: 2px;
+  max-width: calc(100vw - 24px);
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-bar);
+  padding: 5px; box-shadow: var(--shadow-bar);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#open-head {
+  position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
+  top: calc(12px + var(--open-sat, env(safe-area-inset-top)));
+  width: max-content; max-width: calc(100vw - 24px);
+  background: var(--chrome); border: 1px solid var(--line); border-radius: var(--radius-bar);
+  padding: 9px 18px 10px; box-shadow: var(--shadow-bar);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+  animation: bar-in 0.16s ease;
+}
+#open-title { font-size: 14px; font-weight: 650; line-height: 1.25; }
+/* The rotate note: a quiet second line under the title, muted and
+   smaller, in the header rather than a dark pill of its own. */
+#open-hint {
+  margin-top: 3px;
+  font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.3;
+}
+#open-stage { position: absolute; inset: 0; overflow: hidden; }
+/* Centred by translate, not by a grid or flex track: a track grows
+   to fit an oversized frame and pins it to the top, while this
+   centres it and lets it bleed equally off opposite edges. The
+   top here is the fallback; openview.js sets the exact top inline,
+   the centre of the space below the header. */
+#open-size {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+}
+/* Scrolling fit: when the fitted frame is taller than the space
+   below the header (a portrait frame width fitted into a shorter
+   viewport), it aligns to the top of that space instead of
+   centring, and the stage scrolls vertically to the rest of it.
+   openview.js sets the exact top as an inline style, header height
+   plus a gap, in both modes; here it is only the transform that
+   changes. The top of a frame is where its title and status bar
+   live; it is never bled off or left under the header. pan-y on
+   the stage keeps the open view's page zoom prevention intact
+   while letting the vertical scroll through, and overscroll
+   containment keeps the gesture off the board behind. */
+#open-view.scrolls #open-stage {
+  overflow-y: auto; overflow-x: hidden;
+  touch-action: pan-y; overscroll-behavior: contain;
+}
+#open-view.scrolls #open-size { transform: translateX(-50%); }
+#open-size { animation: open-in 0.18s ease; }
+#open-content {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0;
+  border-radius: 18px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+#open-view.flush #open-content { border-radius: 0; box-shadow: none; }
+#open-view.flush #open-content .frame-box { border-radius: 0; }
+#open-content .frame-box { box-shadow: none; }
+#open-content iframe.open-frame { width: 100%; height: 100%; border: 0; display: block; background: white; }
+
+@media (max-width: 760px) {
+  .panel { transform: translateX(-115%); transition: transform 0.2s ease, top 0.2s ease; width: min(280px, 84vw); }
+  .panel.open { transform: none; }
+  #panel-close { display: inline-flex; }
+  /* While the panel is open on a phone, the floating chrome steps back. */
+  #panel-toggle, #controls { transition: opacity 0.15s ease; }
+  #board-ui.panel-open #panel-toggle, #board-ui.panel-open #controls {
+    opacity: 0; pointer-events: none;
+  }
+  /* With a top bar showing (selection or present), the open panel
+     starts below it, so the bar never covers the panel's own top.
+     main.js sets the same clearance from the visible rectangle
+     (an inline style, which wins); this rule is the fallback for
+     a browser with no visualViewport for it to measure. */
+  #board-ui.selection-active.panel-open .panel,
+  #board-ui.presenting.panel-open .panel { top: calc(76px + env(safe-area-inset-top)); }
+  #panel-toggle { display: inline-flex; }
+  #hint { display: none; }
+  #controls {
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .home-head .logo { font-size: 25px; }
+  #home { padding: 36px 18px 52px; }
+}
+
+@media (max-width: 560px) {
+  /* The focused frame is on screen; the bar is actions only, so the
+     title and its divider drop out. The remaining segments are
+     fixed size (see #selection-bar .btn), share one padding at
+     every width, and fit with room to spare. */
+  #selection-title, #selection-bar .sel-sep-title { display: none; }
+  /* The present bar makes the opposite trade: Back and Next go
+     icon only, and the counter stacks above the title, so the
+     title always gets its full room and never truncates. */
+  #present-prev .btn-label, #present-next .btn-label { display: none; }
+  #present-prev, #present-next { width: var(--btn-h); padding: 0; }
+  #present-label { flex-direction: column; align-items: center; gap: 0; line-height: 1.15; padding: 0 4px; }
+  /* Stacked, the title spans the label's full width so a long
+     one wraps across it and centres, instead of shrinking to
+     its longest line. */
+  #present-name { flex: none; width: 100%; }
+  #present-count { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  #present-dot { display: none; }
+}
+
+@media (pointer: coarse) {
+  .outline-item { min-height: 40px; }
+}
+
+/* Reduced motion, last so it wins: nothing glides, turns or
+   slides. The camera glide in Present mode, the in page rotation
+   and the panel slide all land instantly instead. */
+@media (prefers-reduced-motion: reduce) {
+  #world.smooth, #viewport, .panel { transition: none; }
+}

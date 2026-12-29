@@ -1,0 +1,47 @@
+/*
+ * Stride design tokens, light theme, converted for Canvas.
+ *
+ * Source: ummydev/ui-templates, apps/running/tokens.css and
+ * DESIGN.md (MIT). See SOURCES.md in this folder.
+ *
+ * What changed in conversion: the dark theme and the Google Fonts
+ * import are gone (Canvas is light only, and frames never load
+ * network assets), the oklch values are resolved to the hex
+ * values the Stride DESIGN.md itself publishes, and the Barlow
+ * faces are declared as local @font-face from fonts/ in this
+ * folder. Frames built from this slice copy the tokens they use
+ * into their own style block; they never link this file.
+ */
+
+@font-face { font-family: 'Barlow'; src: url('fonts/barlow-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('fonts/barlow-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('fonts/barlow-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --radius: 16px;
+  --touch: 48px;
+  --screen-padding: 20px;
+  --tab-bar: 64px;
+  --font-sans: 'Barlow', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+
+  --background: #f6f6f4;
+  --foreground: #111214;
+  --card: #ffffff;
+  --card-foreground: #111214;
+  --primary: #c83a08;
+  --primary-foreground: #ffffff;
+  --secondary: #efefec;
+  --secondary-foreground: #111214;
+  --muted: #f0f0ec;
+  --muted-foreground: #5b6068;
+  --accent: #e9e9e4;
+  --accent-foreground: #111214;
+  --destructive: #c62f1d;
+  --border: #e2e2dc;
+  --input: #d8d8d0;
+  --ring: #c83a08;
+  --chart-2: #0f9c8c;
+  --chart-3: #c99400;
+}

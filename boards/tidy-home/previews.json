@@ -1,0 +1,16 @@
+{
+  "sitemap": "frames/sitemap.preview.png",
+  "hero-desktop": "frames/hero-desktop.preview.png",
+  "hero-phone": "frames/hero-phone.preview.png",
+  "proof-strip": "frames/proof-strip.preview.png",
+  "problem-solution": "frames/problem-solution.preview.png",
+  "features": "frames/features.preview.png",
+  "how-it-works": "frames/how-it-works.preview.png",
+  "questions": "frames/questions.preview.png",
+  "pricing": "frames/pricing.preview.png",
+  "final-cta-footer": "frames/final-cta-footer.preview.png",
+  "product-deep-clean": "frames/product-deep-clean.preview.png",
+  "trust": "frames/trust.preview.png",
+  "states": "frames/states.preview.png",
+  "booking-form": "frames/booking-form.preview.png"
+}

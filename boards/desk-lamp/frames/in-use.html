@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #ffffff; color: #1d2721; }
+
+.scene { position:relative; height:600px; background:linear-gradient(#e9e2d2 0 62%, #a9805a 62% 100%); overflow:hidden; }
+.sun { position:absolute; top:52px; left:56px; background:white; border-radius:14px; padding:14px 18px; max-width:300px; box-shadow:0 8px 24px rgba(80,60,20,.12); }
+.sun h1 { font-size:22px; color:#33302a; } .sun p { color:#6f6656; font-size:14px; margin-top:5px; line-height:1.45; }
+.glow { position:absolute; right:120px; top:170px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle, rgba(255,214,130,.85), rgba(255,214,130,0) 65%); }
+.desk { position:absolute; left:0; right:0; bottom:0; height:150px; background:#8a6544; }
+.laptop { position:absolute; right:210px; bottom:118px; width:230px; height:140px; background:#2f3336; border-radius:10px 10px 0 0; padding:12px; color:#cfd8cf; font-size:12.5px; }
+.laptop b { color:white; font-size:14px; display:block; margin-bottom:6px; }
+.book { position:absolute; right:480px; bottom:118px; width:120px; height:26px; background:#b3543f; border-radius:4px; }
+.mug { position:absolute; right:150px; bottom:118px; width:44px; height:52px; background:#ece5d5; border-radius:6px 6px 10px 10px; }
+.lamp { position:absolute; right:96px; bottom:118px; }
+.caption { position:absolute; left:56px; bottom:36px; color:#fff8ec; font-size:14.5px; max-width:340px; line-height:1.5; text-shadow:0 1px 6px rgba(60,40,10,.4); }
+
+</style></head><body>
+<div class="scene">
+  <div class="sun"><h1>On a real desk, at 9 pm</h1><p>Warm light pooled on the work, the rest of the room left alone. No glare in the laptop screen, because the shade sits forward of it.</p></div>
+  <div class="glow"></div>
+  <svg class="lamp" width="300" height="330" viewBox="0 0 300 330">
+    <ellipse cx="215" cy="318" rx="72" ry="10" fill="#33302a"/>
+    <rect x="205" y="120" width="19" height="198" rx="9" fill="#45423c"/>
+    <path d="M 214 128 L 120 40" stroke="#45423c" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 92 22 L 152 58 L 128 100 L 70 62 Z" fill="#33302a"/>
+    <circle cx="112" cy="62" r="10" fill="#ffe1a0"/>
+  </svg>
+  <svg style="position:absolute;right:6px;bottom:104px" width="230" height="90" viewBox="0 0 230 90">
+    <path d="M 6 62 C 50 78, 92 72, 128 60" stroke="#7a7264" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="106" cy="66" r="13" fill="#33302a"/><circle cx="106" cy="66" r="5" fill="#ffd98a"/>
+    <path d="M 128 60 C 152 44, 178 44, 198 54 L 226 40 L 230 66 L 202 82 C 176 90, 146 82, 128 60 Z" fill="#e8b48c"/>
+    <path d="M 132 52 C 144 40, 160 38, 172 44" stroke="#c98f5f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="laptop"><b>Chapter 4, draft</b>The lamp is the only light on, and the page is still easy to read. That is the whole brief.</div>
+  <div class="book"></div><div class="mug"></div>
+  <div class="desk"></div>
+  <p class="caption">Arc in Bone Black, on a 1200 mm oak desk, with a 13 inch laptop and a paperback for scale.</p>
+</div>
+</body></html>

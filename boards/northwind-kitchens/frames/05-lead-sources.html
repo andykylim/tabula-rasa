@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family:"Fraunces"; src:url("fonts/fraunces.woff2") format("woff2"); font-weight:100 900; }
+@font-face { font-family:"Inter"; src:url("fonts/inter.woff2") format("woff2"); font-weight:100 900; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter",sans-serif; background:#faf7f1; color:#262019; width:960px; height:540px; overflow:hidden; font-variant-numeric:tabular-nums; }
+.slide { position:relative; width:960px; height:540px; padding:44px 56px 40px; display:flex; flex-direction:column; background:linear-gradient(168deg,#fdfbf7 0%,#faf7f1 55%,#f4efe4 100%); }
+.kickrow { display:flex; justify-content:space-between; align-items:baseline; }
+.kicker { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#b3541e; }
+.slidenum { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#6f6455; }
+h1 { font-family:"Fraunces",serif; font-size:30px; font-weight:700; line-height:1.15; letter-spacing:-0.01em; color:#262019; margin-top:12px; max-width:848px; }
+.sub { font-size:13px; line-height:1.5; color:#6f6455; margin-top:8px; max-width:760px; }
+.evidence { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.takeaway { border-top:2px solid #b3541e; padding-top:10px; font-size:15px; font-weight:600; line-height:1.45; color:#262019; }
+.takeaway .tl { color:#b3541e; }
+.source { margin-top:8px; font-size:11px; line-height:1.4; color:#6f6455; }
+.stat { font-family:"Fraunces",serif; font-weight:700; color:#b3541e; letter-spacing:-0.02em; }
+table { border-collapse:collapse; width:100%; }
+
+.hrow { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+.hrow:last-child { margin-bottom:0; }
+.hlab { width:196px; font-size:15px; line-height:1.35; text-align:right; color:#262019; }
+.track { flex:1; }
+.fill { height:32px; background:#cfc6b8; border-radius:0 6px 6px 0; }
+.fill.accent { background:#b3541e; }
+.hval { width:48px; font-size:15px; font-weight:700; color:#262019; }
+</style></head><body>
+
+<div class="slide">
+<div class="kickrow"><div class="kicker">The growth</div><div class="slidenum">Slide 5</div></div>
+<h1>Walk ins and referrals bring 61 per cent of all leads</h1>
+<p class="sub">Leads by source, January to November 2026, 642 leads in total, sorted largest first.</p>
+<div class="evidence">
+<div class="hchart">
+<div class="hrow"><div class="hlab">Showroom walk ins</div><div class="track"><div class="fill accent" style="width:100%"></div></div><div class="hval">236</div></div>
+<div class="hrow"><div class="hlab">Referrals from customers</div><div class="track"><div class="fill" style="width:65%"></div></div><div class="hval">154</div></div>
+<div class="hrow"><div class="hlab">Website enquiries</div><div class="track"><div class="fill" style="width:54%"></div></div><div class="hval">128</div></div>
+<div class="hrow"><div class="hlab">Partner builders</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="hval">71</div></div>
+<div class="hrow"><div class="hlab">Events and other</div><div class="track"><div class="fill" style="width:22%"></div></div><div class="hval">53</div></div>
+</div>
+</div>
+<div class="takeaway"><span class="tl">Takeaway:</span> 390 of 642 leads came through the door or through a past customer. Both depend on a showroom people can reach.</div>
+<div class="source">Source: enquiry log, January to November 2026.</div>
+</div>
+
+</body></html>

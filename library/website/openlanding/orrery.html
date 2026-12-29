@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrery · OpenLandingPage (rebuilt)</title>
+<!--
+  Rebuilt for Canvas from OpenLandingPage, "Orrery"
+  (github.com/Famanias/openlanding.page, commit
+  7ca8ba68638fdd6532c12222d60547858df0c97e), MIT. OpenLandingPage ships each
+  template as a Next.js route plus a published rebuild prompt; this frame
+  follows that prompt (openlanding.page/copy/orrery-prompt.md) as a static
+  page: the keynote deck is laid out as stacked slides, the count-up figures
+  show their final values, and the slides that call for generated still-life
+  photographs use the prompt's own fallback, a hatched box labelled with its
+  image key. Geist Mono is not on Google Fonts, so JetBrains Mono stands in.
+  Fonts are local files in this library's openlanding/fonts folder. The words
+  are the template's own demo content: a board built from this template
+  replaces all of them with its subject's own. See SOURCES.md in this folder.
+-->
+<style>
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; src: url(fonts/InstrumentSerif-400i.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; src: url(fonts/InstrumentSerif-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; src: url(fonts/InterTight-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; src: url(fonts/InterTight-500.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; src: url(fonts/InterTight-600.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; src: url(fonts/JetBrainsMono-400.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; src: url(fonts/JetBrainsMono-500.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+:root { --ink: #0E0F13; --bone: #F2EFE8; --ultra: #2F3BFF; --amber: #FFB000; }
+body { font-family: "Inter Tight", sans-serif; font-size: 17px; line-height: 1.55; color: var(--ink); background: var(--bone); }
+.mono { font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; }
+.serif em { font-style: italic; }
+header.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(20px, 5vw, 80px); background: var(--bone); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.logo { font-family: "Instrument Serif", serif; font-size: 26px; }
+.logo b { color: var(--ultra); font-weight: 400; }
+.btn { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; padding: 0 22px; line-height: 44px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
+.btn.solid { background: var(--ultra); border-color: var(--ultra); color: #fff; }
+.slide { padding: 72px clamp(20px, 5vw, 80px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.slide.ink { background: var(--ink); color: var(--bone); }
+.eyebrow { display: flex; align-items: center; gap: 14px; color: var(--ultra); margin-bottom: 28px; }
+.slide.ink .eyebrow { color: var(--amber); }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+h1 { font-size: clamp(44px, 6.4vw, 92px); line-height: 1.02; }
+h2 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.08; margin-bottom: 20px; }
+.lead { max-width: 34em; }
+.title-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; align-items: center; }
+.kicker { color: var(--ultra); margin-bottom: 22px; }
+.cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+.hint { margin-top: 34px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.hatch { border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); background: repeating-linear-gradient(45deg, transparent 0 10px, color-mix(in srgb, var(--ink) 7%, transparent) 10px 11px); display: grid; place-items: center; min-height: 260px; }
+.hatch span { font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; background: var(--bone); padding: 4px 10px; }
+.slide.ink .hatch { border-color: color-mix(in srgb, var(--bone) 30%, transparent); }
+.slide.ink .hatch span { background: var(--ink); }
+.failures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
+.failures .n { font-family: "Instrument Serif", serif; font-size: 40px; color: var(--ultra); }
+.failures h3 { font-size: 19px; margin: 8px 0 6px; }
+.legend { display: grid; gap: 0; margin-top: 30px; max-width: 560px; }
+.legend div { display: flex; justify-content: space-between; padding: 13px 2px; border-bottom: 1px solid color-mix(in srgb, var(--bone) 18%, transparent); }
+.legend .amber { color: var(--amber); }
+.diagram { display: block; margin: 26px auto 0; max-width: 520px; width: 100%; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+.steps .num { font-family: "Instrument Serif", serif; font-size: 64px; color: var(--ultra); }
+.steps h3 { margin: 6px 0; font-size: 20px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+.card .hatch { min-height: 170px; aspect-ratio: 4/3; }
+.card h3 { margin: 14px 0 6px; font-size: 20px; }
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
+.figure .big { font-family: "Instrument Serif", serif; font-size: clamp(56px, 7vw, 104px); }
+.figure .big i { font-style: normal; color: var(--ultra); font-size: 0.45em; }
+blockquote.big { font-family: "Instrument Serif", serif; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.25; max-width: 22em; }
+blockquote.big em { font-style: italic; }
+.quotes { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; align-items: start; }
+.quotes .who { margin-top: 14px; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+.tier { border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding: 28px; }
+.tier.hot { background: var(--ink); color: var(--bone); }
+.tier .price { font-family: "Instrument Serif", serif; font-size: 44px; margin: 10px 0; }
+.tier ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+.tier li::before { content: "✓ "; color: var(--ultra); }
+.tier.hot li::before { color: var(--amber); }
+.badge { display: inline-block; background: var(--amber); color: var(--ink); padding: 3px 10px; border-radius: 999px; }
+.claims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: color-mix(in srgb, var(--bone) 20%, transparent); margin-top: 30px; }
+.claims div { background: var(--ink); padding: 22px; }
+form.demo { max-width: 520px; display: grid; gap: 14px; margin-top: 26px; }
+form.demo label { display: grid; gap: 6px; }
+form.demo input { font: inherit; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: #fff; border-radius: 6px; }
+footer.foot { display: flex; justify-content: space-between; gap: 20px; padding: 26px clamp(20px, 5vw, 80px); flex-wrap: wrap; }
+.counter { position: fixed; left: 20px; bottom: 18px; background: var(--ink); color: var(--bone); padding: 7px 14px; border-radius: 999px; z-index: 6; }
+@media (max-width: 860px) { .title-grid, .quotes { grid-template-columns: 1fr; } .failures, .steps, .cards, .figures, .tiers, .claims { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo">Orrery<b>.</b></div>
+  <a class="btn solid" href="#cta">Book a demo</a>
+</header>
+
+<section class="slide">
+  <div class="title-grid">
+    <div>
+      <p class="mono kicker">The orchestration layer for AI agents</p>
+      <h1 class="serif">Many agents,<br><em>one clockwork.</em></h1>
+      <p class="lead" style="margin-top:20px">Orrery runs teams of specialised AI agents the way an orrery moves its planets. Each one keeps its own orbit, and all of them stay in time.</p>
+      <div class="cta-row"><a class="btn solid" href="#cta">Book a demo</a><a class="btn" href="#how">How it works →</a></div>
+      <p class="mono hint">Scroll, or press →</p>
+    </div>
+    <div class="hatch" style="aspect-ratio:16/10"><span>title-orbits · 16:9</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="mono eyebrow">02 — The problem</p>
+  <div class="title-grid">
+    <div class="hatch" style="aspect-ratio:4/5; min-height:340px"><span>problem-single · 4:5</span></div>
+    <div>
+      <h2 class="serif">One agent <em>isn't</em> a team.</h2>
+      <div class="failures" style="grid-template-columns:1fr; gap:18px; margin-top:10px">
+        <div><span class="n">1</span><h3>It loses the thread.</h3><p>Long work outgrows one context, and the brief quietly becomes a summary of a summary.</p></div>
+        <div><span class="n">2</span><h3>It does everything at one depth.</h3><p>Research, building and checking all get the same pass, so nothing gets a specialist's pass.</p></div>
+        <div><span class="n">3</span><h3>Nobody checks its work.</h3><p>A single agent marks its own homework, and its mistakes ship with its answers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide ink">
+  <p class="mono eyebrow">03 — The orrery</p>
+  <h2 class="serif">Specialists on their own orbits, <em>kept in time.</em></h2>
+  <svg class="diagram" viewBox="0 0 600 600" role="img" aria-label="Orbit diagram: a core, an inner orbit with two agents, an outer dashed orbit with three">
+    <circle cx="300" cy="300" r="10" fill="#F2EFE8"/>
+    <circle cx="300" cy="300" r="120" fill="none" stroke="#F2EFE8" stroke-opacity="0.5"/>
+    <circle cx="300" cy="300" r="230" fill="none" stroke="#F2EFE8" stroke-opacity="0.5" stroke-dasharray="4 7"/>
+    <g stroke="#F2EFE8" stroke-opacity="0.35"><line x1="300" y1="300" x2="300" y2="180"/><line x1="300" y1="300" x2="403" y2="360"/><line x1="300" y1="300" x2="530" y2="300"/><line x1="300" y1="300" x2="185" y2="470"/><line x1="300" y1="300" x2="140" y2="150"/></g>
+    <circle cx="300" cy="180" r="9" fill="#F2EFE8"/><circle cx="403" cy="360" r="9" fill="#F2EFE8"/>
+    <circle cx="530" cy="300" r="16" fill="#2F3BFF"/><circle cx="185" cy="470" r="9" fill="#F2EFE8"/><circle cx="140" cy="150" r="9" fill="#F2EFE8"/>
+    <circle cx="403" cy="360" r="5" fill="#FFB000"/>
+  </svg>
+  <div class="legend">
+    <div><span>The conductor</span><span class="mono">keeps time</span></div>
+    <div><span>Researchers</span><span class="mono">inner orbit</span></div>
+    <div><span>Builders</span><span class="mono">outer orbit</span></div>
+    <div><span>Shared memory</span><span class="mono">one record</span></div>
+    <div><span class="amber">The hand-off</span><span class="mono amber">checked, logged</span></div>
+  </div>
+</section>
+
+<section class="slide" id="how">
+  <p class="mono eyebrow">04 — How it works</p>
+  <h2 class="serif">Three steps from brief <em>to finished work.</em></h2>
+  <div class="steps">
+    <div><div class="num">1</div><h3>Describe the work</h3><p>Write the brief the way you would hand it to a person. Orrery reads it whole.</p></div>
+    <div><div class="num">2</div><h3>Orrery assembles the team</h3><p>Specialists are picked for the job, given their orbits, and set in time with each other.</p></div>
+    <div><div class="num">3</div><h3>Review, approve, ship</h3><p>Work arrives checked, with the hand-offs logged, ready for a human decision.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="mono eyebrow">05 — Use cases</p>
+  <h2 class="serif">Where teams put <em>it to work.</em></h2>
+  <div class="cards">
+    <div class="card"><div class="hatch"><span>usecase-1 · 4:3</span></div><h3>Customer operations</h3><p>Queues triaged, answers drafted, edge cases escalated with the full thread attached.</p></div>
+    <div class="card"><div class="hatch"><span>usecase-2 · 4:3</span></div><h3>Research and analysis</h3><p>Sources gathered in parallel, claims cross-checked, findings written up with citations.</p></div>
+    <div class="card"><div class="hatch"><span>usecase-3 · 4:3</span></div><h3>Software engineering</h3><p>Builders and reviewers on separate orbits, so the code that ships was read twice.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="mono eyebrow">06 — Results</p>
+  <h2 class="serif">Measured in work <em>that ships.</em></h2>
+  <div class="figures">
+    <div class="figure"><div class="big">4.2<i>×</i></div><p>More finished work per team, per week.</p></div>
+    <div class="figure"><div class="big">63<i>%</i></div><p>Fewer hand-offs lost between tools and people.</p></div>
+    <div class="figure"><div class="big">99.6<i>%</i></div><p>Of hand-offs logged with a named checker.</p></div>
+  </div>
+  <p class="mono hint">Figures from the template's own demo content.</p>
+</section>
+
+<section class="slide">
+  <p class="mono eyebrow">07 — Customers</p>
+  <div class="quotes">
+    <div><blockquote class="big">"The first time the work came back <em>better briefed than we left it,</em> we stopped asking how it works."</blockquote><p class="mono who">Head of Operations, logistics group</p></div>
+    <div><blockquote class="big" style="font-size:24px">"Every hand-off has a name on it. That is the whole pitch, and it holds."</blockquote><p class="mono who">CTO, fintech</p></div>
+    <div><blockquote class="big" style="font-size:24px">"It feels less like software and more like a well-run studio."</blockquote><p class="mono who">Founder, research consultancy</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="mono eyebrow">08 — Pricing</p>
+  <h2 class="serif">Priced by the team, <em>not the token.</em></h2>
+  <div class="tiers">
+    <div class="tier"><p class="mono">Starter</p><div class="price">$49</div><p>For one team finding its orbit.</p><ul><li>3 agent seats</li><li>Shared memory</li><li>Hand-off log</li></ul></div>
+    <div class="tier hot"><p class="mono">Team <span class="badge">Most teams</span></p><div class="price">$390</div><p>For teams shipping work every week.</p><ul><li>Unlimited seats</li><li>Approval gates</li><li>Audit export</li></ul></div>
+    <div class="tier"><p class="mono">Enterprise</p><div class="price">Custom</div><p>For regulated and multi-team work.</p><ul><li>Data residency</li><li>SSO and SCIM</li><li>Named support</li></ul></div>
+  </div>
+</section>
+
+<section class="slide ink">
+  <p class="mono eyebrow">09 — Security</p>
+  <h2 class="serif">Built for teams that <em>answer to auditors.</em></h2>
+  <div class="claims">
+    <div><h3>SOC 2 Type II</h3><p>Audited annually, report available under NDA.</p></div>
+    <div><h3>Data residency</h3><p>Work stays in the region you choose.</p></div>
+    <div><h3>Every hand-off logged</h3><p>Who passed what to whom, and who checked it.</p></div>
+    <div><h3>Approval gates</h3><p>Nothing leaves the orbit without a human yes.</p></div>
+    <div><h3>No training on your work</h3><p>Your briefs and outputs are never training data.</p></div>
+    <div><h3>SSO and SCIM</h3><p>Provisioning and access through your directory.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="cta">
+  <p class="mono eyebrow">10 — Book a demo</p>
+  <h2 class="serif">Put your agents <em>in orbit.</em></h2>
+  <p class="lead">Thirty minutes with the team that built Orrery, on your own brief, with your own agents in the room.</p>
+  <form class="demo" onsubmit="return false">
+    <label class="mono">Name<input type="text" autocomplete="name"></label>
+    <label class="mono">Work email<input type="email" autocomplete="email"></label>
+    <label class="mono">Company<input type="text" autocomplete="organization"></label>
+    <p><a class="btn solid" href="#cta">Book a demo</a></p>
+  </form>
+</section>
+
+<footer class="foot">
+  <span class="logo">Orrery<b style="color:var(--ultra)">.</b></span>
+  <span class="mono">© 2026 Orrery Labs</span>
+  <span class="mono">Privacy · Terms · Security</span>
+</footer>
+<div class="counter mono">10 slides · static</div>
+</body>
+</html>

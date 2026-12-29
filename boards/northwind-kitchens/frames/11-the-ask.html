@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family:"Fraunces"; src:url("fonts/fraunces.woff2") format("woff2"); font-weight:100 900; }
+@font-face { font-family:"Inter"; src:url("fonts/inter.woff2") format("woff2"); font-weight:100 900; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter",sans-serif; background:#faf7f1; color:#262019; width:960px; height:540px; overflow:hidden; font-variant-numeric:tabular-nums; }
+.slide { position:relative; width:960px; height:540px; padding:44px 56px 40px; display:flex; flex-direction:column; background:linear-gradient(168deg,#fdfbf7 0%,#faf7f1 55%,#f4efe4 100%); }
+.kickrow { display:flex; justify-content:space-between; align-items:baseline; }
+.kicker { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#b3541e; }
+.slidenum { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#6f6455; }
+h1 { font-family:"Fraunces",serif; font-size:30px; font-weight:700; line-height:1.15; letter-spacing:-0.01em; color:#262019; margin-top:12px; max-width:848px; }
+.sub { font-size:13px; line-height:1.5; color:#6f6455; margin-top:8px; max-width:760px; }
+.evidence { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.takeaway { border-top:2px solid #b3541e; padding-top:10px; font-size:15px; font-weight:600; line-height:1.45; color:#262019; }
+.takeaway .tl { color:#b3541e; }
+.source { margin-top:8px; font-size:11px; line-height:1.4; color:#6f6455; }
+.stat { font-family:"Fraunces",serif; font-weight:700; color:#b3541e; letter-spacing:-0.02em; }
+table { border-collapse:collapse; width:100%; }
+
+.askslide { position:relative; width:960px; height:540px; padding:44px 56px 40px; display:flex; flex-direction:column; background:linear-gradient(155deg,#332b21 0%,#262019 58%,#1d1812 100%); color:#ffffff; }
+.kicker.light { color:rgba(255,255,255,0.7); }
+.slidenum.light { color:rgba(255,255,255,0.7); }
+.ahead { font-family:"Fraunces",serif; font-size:30px; font-weight:700; line-height:1.15; color:#ffffff; margin-top:12px; max-width:800px; }
+.adecision { font-family:"Fraunces",serif; font-size:32px; font-weight:700; line-height:1.25; color:#ffffff; margin-top:14px; max-width:820px; }
+.adecision .alabel { color:#e08a52; }
+.steps { margin-top:16px; }
+.srow2 { display:flex; gap:20px; padding:7px 0; border-top:1px solid rgba(255,255,255,0.25); font-size:14px; line-height:1.4; color:rgba(255,255,255,0.85); }
+.srow2.head { border-top:none; padding-top:0; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
+.sstep { flex:1; }
+.sown { width:250px; }
+.sdate { width:104px; text-align:right; font-weight:600; color:#ffffff; }
+.srow2.head .sdate { color:rgba(255,255,255,0.55); }
+.aneeded { margin-top:auto; font-size:15px; font-weight:700; color:#e08a52; }
+.source.light { color:rgba(255,255,255,0.55); }
+</style></head><body>
+
+<div class="askslide">
+<div class="kickrow"><div class="kicker light">The decision</div><div class="slidenum light">Slide 11</div></div>
+<h1 class="ahead">The board is asked to approve Ilkley today, for an opening on 10 April 2027</h1>
+<p class="adecision"><span class="alabel">The decision requested:</span> approve the second showroom in Ilkley, the five year lease on The Grove unit and the £186,000 opening budget.</p>
+<div class="steps">
+<div class="srow2 head"><div class="sstep">Next step</div><div class="sown">Owner</div><div class="sdate">Date</div></div>
+<div class="srow2"><div class="sstep">Board approves the Ilkley lease and the £186,000 opening budget</div><div class="sown">The board</div><div class="sdate">18 Dec 2026</div></div>
+<div class="srow2"><div class="sstep">Sign the lease and pay the deposit</div><div class="sown">Priya Shah, Finance Director</div><div class="sdate">16 Jan 2027</div></div>
+<div class="srow2"><div class="sstep">Fit out begins at the unit on The Grove</div><div class="sown">Tom Ellery, Showroom Manager</div><div class="sdate">2 Feb 2027</div></div>
+<div class="srow2"><div class="sstep">Showroom manager and two designers in post</div><div class="sown">Eleanor Hart, Managing Director</div><div class="sdate">27 Feb 2027</div></div>
+<div class="srow2"><div class="sstep">Ilkley showroom opens</div><div class="sown">Eleanor Hart, Managing Director</div><div class="sdate">10 Apr 2027</div></div>
+</div>
+<p class="aneeded">Decision needed by 18 December 2026</p>
+<div class="source light">Source: proposed plan, December 2026. Dates are commitments if the board approves today.</div>
+</div>
+
+</body></html>

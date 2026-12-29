@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand book (Brand Book Studio) · brand pattern</title>
+<!--
+  Converted for Canvas from the brand book template in brand-book-studio
+  (github.com/spotozkin/brand-book-studio, MIT; licence text in this
+  library's LICENSE-brand-book-studio file and provenance in SOURCES.md).
+  The upstream file is a WeasyPrint print stylesheet and component library
+  whose own header forbids shipping its assembly order as-is: every book
+  gets a fresh assembly and fresh words. This conversion keeps the
+  template's variable system and component CSS (inches converted to
+  pixels at 96dpi, pages stacked as screen pages, print rules removed)
+  and assembles a bespoke short book for an invented practice,
+  Northfern Studio, with all copy written for the conversion.
+  To use it: set the :root variables to the subject's palette, swap the
+  two font families, replace the words and the mark, and reorder or drop
+  pages to fit the brand. The demo brand is fictional.
+-->
+<style>
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces-300.woff2') format('woff2'); font-weight: 300 700; font-style: normal; }
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces-300i.woff2') format('woff2'); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-600.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-700.woff2') format('woff2'); font-weight: 700; }
+
+:root {
+  --color-primary: #1B3A2F;
+  --color-primary-bold: #2C5744;
+  --color-secondary: #C9A24B;
+  --color-accent: #6E4C5C;
+  --color-neutral-dark: #1A1A1A;
+  --color-neutral-mid: #6B6B6B;
+  --color-neutral-light: #F4F1EC;
+  --color-bg: #FFFFFF;
+  --color-text: #1A1A1A;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', Helvetica, Arial, sans-serif;
+  --margin: 82px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); color: var(--color-text); background: #E9E6E0; }
+.book { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 0; }
+.page { width: 816px; min-height: 1056px; padding: var(--margin); position: relative; overflow: hidden; background: var(--color-bg); box-shadow: 0 2px 18px rgba(20, 25, 20, .14); display: flex; flex-direction: column; }
+.page.full-bleed { padding: 0; }
+
+.dots-on-dark { background-image: radial-gradient(rgba(255,255,255,0.14) 1.2px, transparent 1.2px); background-size: 16px 16px; }
+.dots-on-light { background-image: radial-gradient(rgba(0,0,0,0.08) 1.2px, transparent 1.2px); background-size: 16px 16px; }
+
+.cover { background: var(--color-primary-bold); color: #FFFFFF; flex-direction: row; }
+.cover-text { width: 62%; padding: var(--margin); display: flex; flex-direction: column; justify-content: center; }
+.cover-accent-block { width: 38%; background: var(--color-secondary); }
+.cover .eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-size: 15px; opacity: 0.8; margin-bottom: 38px; }
+.cover h1 { font-family: var(--font-display); font-weight: 400; font-size: 61px; line-height: 1.08; margin-bottom: 29px; }
+.cover .essence { font-size: 19px; max-width: 480px; opacity: 0.92; font-style: italic; font-family: var(--font-display); }
+
+.section-label { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; color: var(--color-secondary); font-weight: 600; margin-bottom: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 37px; color: var(--color-primary); margin-bottom: 34px; }
+h3 { font-family: var(--font-display); font-weight: 400; font-size: 21px; color: var(--color-primary); margin-bottom: 14px; margin-top: 29px; }
+p, li { font-size: 15px; line-height: 1.6; color: var(--color-text); margin-bottom: 14px; }
+.lede { font-size: 17px; color: var(--color-neutral-mid); max-width: 576px; margin-bottom: 29px; }
+
+.toc-list { margin-top: 29px; }
+.toc-item { display: flex; align-items: baseline; gap: 24px; padding: 15px 0; border-bottom: 1px solid var(--color-neutral-light); }
+.toc-item .num { font-family: var(--font-display); font-size: 21px; color: var(--color-secondary); width: 48px; }
+.toc-item .label { font-size: 17px; color: var(--color-primary); font-weight: 600; }
+.toc-item .desc { font-size: 13px; color: var(--color-neutral-mid); margin-left: auto; }
+
+.tone-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 19px; }
+.tone-card { border-left: 3px solid var(--color-secondary); padding-left: 19px; }
+.tone-card .word { font-family: var(--font-display); font-size: 19px; color: var(--color-primary); }
+.tone-card .sounds-like { font-size: 13px; color: var(--color-neutral-mid); margin-top: 5px; line-height: 1.55; }
+.we-are-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; margin-top: 19px; }
+.we-are-grid h4 { font-size: 16px; color: var(--color-primary); margin-bottom: 12px; }
+.we-are-grid ul { list-style: none; }
+.we-are-grid li { font-size: 14px; padding: 6px 0 6px 19px; position: relative; margin-bottom: 0; }
+.we-are-grid li::before { content: ""; position: absolute; left: 0; top: 14px; width: 8px; height: 8px; background: var(--color-secondary); }
+.not-grid li::before { background: var(--color-neutral-mid); }
+.say-not { margin-top: 19px; }
+.say-not .row { padding: 17px 19px; margin-bottom: 10px; border-radius: 4px; }
+.say-not .row.say { background: var(--color-neutral-light); border-left: 3px solid var(--color-secondary); }
+.say-not .row.not { background: var(--color-neutral-light); opacity: 0.6; border-left: 3px solid var(--color-neutral-mid); }
+.say-not .row .tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--color-primary); }
+.say-not .row p { margin: 5px 0 0 0; font-style: italic; }
+
+.swatch-row { display: flex; gap: 19px; margin-top: 19px; flex-wrap: wrap; }
+.swatch { width: 168px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-neutral-light); }
+.swatch .block { height: 96px; }
+.swatch .label { padding: 10px; background: var(--color-bg); }
+.swatch .label .name { font-weight: 600; font-size: 12px; display: block; }
+.swatch .label .hex { color: var(--color-neutral-mid); font-family: monospace; font-size: 11px; }
+.swatch .label .usage { font-size: 10px; color: var(--color-neutral-mid); margin-top: 4px; display: block; }
+
+.type-specimen { margin-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--color-neutral-light); }
+.type-specimen .sample { font-family: var(--font-display); color: var(--color-primary); }
+.type-specimen .meta { font-size: 11px; color: var(--color-neutral-mid); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+.type-specimen.body-sample .sample { font-family: var(--font-body); color: var(--color-text); font-weight: 400; }
+
+.mark-showcase { display: flex; align-items: center; gap: 34px; margin-top: 19px; }
+.mark-wordmark { font-family: var(--font-display); font-size: 29px; color: var(--color-primary); }
+.mark-wordmark .sub { display: block; font-size: 12px; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-secondary); margin-top: 6px; font-weight: 600; }
+.logo-variation-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 19px; }
+.logo-variation-grid .cell { aspect-ratio: 1; border: 1px solid var(--color-neutral-light); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; }
+.logo-variation-grid .cell .cap { font-size: 9px; text-align: center; opacity: 0.7; }
+.spec-box { border: 1px solid var(--color-neutral-light); background: var(--color-neutral-light); padding: 29px; border-radius: 6px; margin-top: 19px; }
+.spec-box h4 { font-size: 15px; color: var(--color-primary); margin-bottom: 10px; }
+.spec-box p { margin-bottom: 0; font-size: 14px; }
+
+.ui-block { margin-top: 24px; }
+.ui-block .caption { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-neutral-mid); margin-bottom: 12px; }
+.btn-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 21px; border-radius: 4px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.btn-primary { background: var(--color-primary-bold); color: #FFFFFF; }
+.btn-secondary { background: var(--color-secondary); color: var(--color-neutral-dark); }
+.btn-ghost { background: transparent; border: 1.5px solid var(--color-primary-bold); color: var(--color-primary-bold); }
+.card-row { display: flex; gap: 19px; margin-top: 14px; }
+.ui-card { flex: 1; background: var(--color-neutral-light); border-radius: 6px; padding: 19px; }
+.ui-card .card-title { font-family: var(--font-display); font-size: 16px; color: var(--color-primary); margin-bottom: 8px; }
+.ui-card .card-body { font-size: 12px; color: var(--color-neutral-mid); margin-bottom: 0; line-height: 1.55; }
+.stats-bar { display: flex; background: var(--color-primary-bold); border-radius: 6px; margin-top: 14px; overflow: hidden; }
+.stats-bar .stat { flex: 1; padding: 19px; border-right: 1px solid rgba(255,255,255,0.15); }
+.stats-bar .stat:last-child { border-right: none; }
+.stats-bar .stat .num { font-family: var(--font-display); font-size: 24px; color: #FFFFFF; }
+.stats-bar .stat .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.75); margin-top: 3px; }
+
+.closing { background: var(--color-secondary); color: var(--color-neutral-dark); }
+.closing .pattern-band { flex: 1; }
+.closing .closing-text { padding: var(--margin); }
+.closing h2 { font-family: var(--font-display); font-size: 53px; color: var(--color-neutral-dark); line-height: 1.1; margin-bottom: 14px; }
+.closing h2 em { color: var(--color-primary-bold); }
+.closing .meta { font-size: 13px; margin-top: 14px; }
+.closing .tag { font-style: italic; font-size: 13px; opacity: 0.8; font-family: var(--font-display); }
+
+.page-footer { position: absolute; bottom: 38px; left: var(--margin); right: var(--margin); display: flex; justify-content: space-between; font-size: 11px; color: var(--color-neutral-mid); border-top: 1px solid var(--color-neutral-light); padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="book">
+
+<div class="page full-bleed cover">
+  <div class="cover-text">
+    <div class="eyebrow">Brand Book</div>
+    <h1>Northfern Studio</h1>
+    <div class="essence">Gardens that look after themselves, mostly, and the people who learn to love them.</div>
+  </div>
+  <div class="cover-accent-block dots-on-dark"></div>
+</div>
+
+<div class="page">
+  <div class="section-label">Contents</div>
+  <h2>What this book settles</h2>
+  <div class="toc-list">
+    <div class="toc-item"><span class="num">01</span><span class="label">Where we stand</span><span class="desc">The practice in one page</span></div>
+    <div class="toc-item"><span class="num">02</span><span class="label">How we sound</span><span class="desc">Voice, in examples</span></div>
+    <div class="toc-item"><span class="num">03</span><span class="label">Colour</span><span class="desc">Five colours, strict jobs</span></div>
+    <div class="toc-item"><span class="num">04</span><span class="label">Type</span><span class="desc">Two families, four sizes</span></div>
+    <div class="toc-item"><span class="num">05</span><span class="label">The mark</span><span class="desc">Use, space, misuse</span></div>
+    <div class="toc-item"><span class="num">06</span><span class="label">Pieces</span><span class="desc">Buttons, cards, numbers</span></div>
+  </div>
+  <div class="page-footer"><span>Northfern Studio</span><span>Contents</span></div>
+</div>
+
+<div class="page">
+  <div class="section-label">01 — Where we stand</div>
+  <h2>A practice for slow gardens</h2>
+  <p class="lede">Northfern designs gardens that improve as they are left alone: planted densely, built honestly, and handed over with the knowledge to keep them.</p>
+  <h3>Who it is for</h3>
+  <p>Owners of ordinary plots who want a garden that feels established in year one and generous by year five, without a maintenance contract or a weekly gardener. Most clients arrive with a lawn, a fence and a feeling that both could be better.</p>
+  <h3>What sets it apart</h3>
+  <p>The planting plan is the product. Every scheme ships with a year by year care calendar written for the owner, in plain words, so the garden's second designer is the person who lives with it. No scheme depends on plants the local nurseries cannot supply.</p>
+  <div class="page-footer"><span>Northfern Studio</span><span>01</span></div>
+</div>
+
+<div class="page">
+  <div class="section-label">02 — How we sound</div>
+  <h2>Plain words, muddy boots</h2>
+  <div class="tone-grid">
+    <div class="tone-card"><div class="word">Unhurried</div><div class="sounds-like">Sounds like: seasons named, years counted honestly.<br>Not: instant transformations.</div></div>
+    <div class="tone-card"><div class="word">Practical</div><div class="sounds-like">Sounds like: quantities, spacings, what to do in March.<br>Not: mood language with no instructions.</div></div>
+    <div class="tone-card"><div class="word">Warm</div><div class="sounds-like">Sounds like: a neighbour who happens to know plants.<br>Not: a showroom.</div></div>
+  </div>
+  <h3>We are / We are not</h3>
+  <div class="we-are-grid">
+    <div><h4>We are</h4><ul><li>Specific about plants and numbers</li><li>Honest about what year one looks like</li><li>Cheerful about weeds in the right places</li></ul></div>
+    <div><h4>We are not</h4><ul class="not-grid"><li>A lifestyle brand with a garden attached</li><li>Sellers of maintenance contracts</li><li>Impressed by rarity for its own sake</li></ul></div>
+  </div>
+  <h3>Copy examples</h3>
+  <div class="say-not">
+    <div class="row say"><div class="tag">Say this</div><p>By the second June the border will mostly look after itself. Here is the one weekend of work it still needs.</p></div>
+    <div class="row not"><div class="tag">Not this</div><p>Unlock your outdoor sanctuary with our effortless planting solution.</p></div>
+  </div>
+  <div class="page-footer"><span>Northfern Studio</span><span>02</span></div>
+</div>
+
+<div class="page">
+  <div class="section-label">03 — Colour</div>
+  <h2>Colours taken from the plot</h2>
+  <div class="swatch-row">
+    <div class="swatch"><div class="block" style="background: #2C5744;"></div><div class="label"><span class="name">Fern</span><span class="hex">#2C5744</span><span class="usage">Headlines, covers, large surfaces</span></div></div>
+    <div class="swatch"><div class="block" style="background: #1B3A2F;"></div><div class="label"><span class="name">Deep Fern</span><span class="hex">#1B3A2F</span><span class="usage">Text on light, footers</span></div></div>
+    <div class="swatch"><div class="block" style="background: #C9A24B;"></div><div class="label"><span class="name">Hay</span><span class="hex">#C9A24B</span><span class="usage">Actions, labels, the accent block</span></div></div>
+    <div class="swatch"><div class="block" style="background: #6E4C5C;"></div><div class="label"><span class="name">Damson</span><span class="hex">#6E4C5C</span><span class="usage">Sparingly: autumn, offers, warnings</span></div></div>
+    <div class="swatch"><div class="block" style="background: #F4F1EC; border-bottom:1px solid #ddd;"></div><div class="label"><span class="name">Limestone</span><span class="hex">#F4F1EC</span><span class="usage">Page and card background</span></div></div>
+  </div>
+  <h3>How the colours share the work</h3>
+  <p>Fern carries identity, Hay carries action, Damson appears at most once per page. Limestone is the ground everything sits on; white is reserved for cards that must lift off it. If a page needs a sixth colour, the page is wrong, not the palette.</p>
+  <p style="font-size:12px; color:var(--color-neutral-mid);">Text-safe note: Deep Fern on Limestone passes 4.5:1 for body text. Hay never carries text smaller than a headline, and never on white.</p>
+  <div class="page-footer"><span>Northfern Studio</span><span>03</span></div>
+</div>
+
+<div class="page">
+  <div class="section-label">04 — Type</div>
+  <h2>Two families, used plainly</h2>
+  <div class="type-specimen"><div class="sample" style="font-size:45px;">Northfern Studio</div><div class="meta">Display — Fraunces · headlines and the wordmark</div></div>
+  <div class="type-specimen"><div class="sample" style="font-size:29px;">Plant for the fifth year, not the first</div><div class="meta">Heading — Fraunces 37px</div></div>
+  <div class="type-specimen"><div class="sample" style="font-size:21px; font-style: italic;">What March asks of you</div><div class="meta">Subhead — Fraunces italic 21px</div></div>
+  <div class="type-specimen body-sample"><div class="sample" style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">From the potting bench</div><div class="meta">Eyebrow — Inter bold caps</div></div>
+  <div class="type-specimen body-sample"><div class="sample" style="font-size:16px;">Sow the hardy annuals where they are to flower, and thin them without mercy when they crowd.</div><div class="meta">Body — Inter regular</div></div>
+  <p style="margin-top:19px; font-size:12px; color:var(--color-neutral-mid);">Licence: Fraunces and Inter are open source (SIL Open Font License) and ship as local files with this book.</p>
+  <div class="page-footer"><span>Northfern Studio</span><span>04</span></div>
+</div>
+
+<div class="page">
+  <div class="section-label">05 — The mark</div>
+  <h2>A fern, drawn in three strokes</h2>
+  <div class="mark-showcase">
+    <svg width="86" height="86" viewBox="0 0 86 86" role="img" aria-label="Northfern fern mark"><path d="M43 78 V30" stroke="#2C5744" stroke-width="4" stroke-linecap="round"/><path d="M43 44 C32 44 24 36 22 24 C34 26 42 32 43 44 Z" fill="#2C5744"/><path d="M43 44 C54 44 62 36 64 24 C52 26 44 32 43 44 Z" fill="#C9A24B"/></svg>
+    <div class="mark-wordmark">Northfern<span class="sub">Studio · Gardens</span></div>
+  </div>
+  <h3>Variations</h3>
+  <div class="logo-variation-grid">
+    <div class="cell" style="background: var(--color-neutral-light);"><svg width="34" height="34" viewBox="0 0 86 86"><path d="M43 78 V30" stroke="#2C5744" stroke-width="5" stroke-linecap="round"/><path d="M43 44 C32 44 24 36 22 24 C34 26 42 32 43 44 Z" fill="#2C5744"/><path d="M43 44 C54 44 62 36 64 24 C52 26 44 32 43 44 Z" fill="#C9A24B"/></svg><div class="cap">On light</div></div>
+    <div class="cell" style="background: var(--color-primary-bold);"><svg width="34" height="34" viewBox="0 0 86 86"><path d="M43 78 V30" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M43 44 C32 44 24 36 22 24 C34 26 42 32 43 44 Z" fill="#FFFFFF"/><path d="M43 44 C54 44 62 36 64 24 C52 26 44 32 43 44 Z" fill="#C9A24B"/></svg><div class="cap" style="color:#fff;">On Fern</div></div>
+    <div class="cell" style="background: var(--color-secondary);"><svg width="34" height="34" viewBox="0 0 86 86"><path d="M43 78 V30" stroke="#1B3A2F" stroke-width="5" stroke-linecap="round"/><path d="M43 44 C32 44 24 36 22 24 C34 26 42 32 43 44 Z" fill="#1B3A2F"/><path d="M43 44 C54 44 62 36 64 24 C52 26 44 32 43 44 Z" fill="#1B3A2F"/></svg><div class="cap">On Hay</div></div>
+    <div class="cell" style="background: var(--color-neutral-dark);"><svg width="34" height="34" viewBox="0 0 86 86"><path d="M43 78 V30" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M43 44 C32 44 24 36 22 24 C34 26 42 32 43 44 Z" fill="#FFFFFF"/><path d="M43 44 C54 44 62 36 64 24 C52 26 44 32 43 44 Z" fill="#C9A24B"/></svg><div class="cap" style="color:#fff;">On dark</div></div>
+    <div class="cell" style="background: #FFFFFF;"><svg width="34" height="34" viewBox="0 0 86 86"><path d="M43 78 V30" stroke="#2C5744" stroke-width="5" stroke-linecap="round"/><path d="M43 44 C32 44 24 36 22 24 C34 26 42 32 43 44 Z" fill="#2C5744"/><path d="M43 44 C54 44 62 36 64 24 C52 26 44 32 43 44 Z" fill="#C9A24B"/></svg><div class="cap">Mark only</div></div>
+  </div>
+  <div class="spec-box"><h4>Clear space and minimum size</h4><p style="margin-bottom:0;">Keep clear space of one frond width on every side. The full lockup never prints smaller than 28mm wide; below that, use the mark alone, never smaller than 10mm.</p></div>
+  <div class="spec-box"><h4>Don't</h4><p style="margin-bottom:0;">Do not recolour the fronds separately, outline the mark, set the wordmark in Inter, or place the colour mark on Damson. Do not redraw the fern with more fronds.</p></div>
+  <div class="page-footer"><span>Northfern Studio</span><span>05</span></div>
+</div>
+
+<div class="page">
+  <div class="section-label">06 — Pieces</div>
+  <h2>The working pieces</h2>
+  <div class="ui-block">
+    <div class="caption">Buttons</div>
+    <div class="btn-row"><span class="btn btn-primary">Book a visit</span><span class="btn btn-secondary">See planting plans</span><span class="btn btn-ghost">Read the journal</span></div>
+  </div>
+  <div class="ui-block">
+    <div class="caption">Content cards</div>
+    <div class="card-row">
+      <div class="ui-card"><div class="card-title">The March list</div><div class="card-body">Six jobs, one weekend, in the order the garden wants them done.</div></div>
+      <div class="ui-card"><div class="card-title">Borders that feed bees</div><div class="card-body">Twelve plants that flower in sequence from April to October.</div></div>
+    </div>
+  </div>
+  <div class="ui-block">
+    <div class="caption">Numbers bar</div>
+    <div class="stats-bar">
+      <div class="stat"><div class="num">140+</div><div class="lbl">Gardens planted</div></div>
+      <div class="stat"><div class="num">5 yrs</div><div class="lbl">Care calendar included</div></div>
+      <div class="stat"><div class="num">92%</div><div class="lbl">Plants thriving at year two</div></div>
+    </div>
+  </div>
+  <div class="page-footer"><span>Northfern Studio</span><span>06</span></div>
+</div>
+
+<div class="page full-bleed closing">
+  <div class="pattern-band dots-on-dark"></div>
+  <div class="closing-text">
+    <h2>Plant it once.<br><em>Keep it for years.</em></h2>
+    <div class="meta">Northfern Studio · Brand book, first edition</div>
+    <div class="tag">Gardens that look after themselves, mostly.</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

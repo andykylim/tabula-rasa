@@ -1,0 +1,13 @@
+{
+  "positioning": "frames/positioning.preview.png",
+  "suite": "frames/suite.preview.png",
+  "sizes": "frames/sizes.preview.png",
+  "colour-versions": "frames/colour-versions.preview.png",
+  "misuse": "frames/misuse.preview.png",
+  "colour": "frames/colour.preview.png",
+  "type": "frames/type.preview.png",
+  "device-imagery": "frames/device-imagery.preview.png",
+  "print-documents": "frames/print-documents.preview.png",
+  "place-packaging": "frames/place-packaging.preview.png",
+  "digital": "frames/digital.preview.png"
+}

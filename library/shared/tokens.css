@@ -1,0 +1,135 @@
+/*
+ * Canvas library, shared token backbone.
+ *
+ * The numeric layer every library template and board frame draws
+ * from, so two generations cannot drift apart. Values are adapted
+ * from two MIT licensed sources (see README.md next to this file):
+ *
+ * - Spacing, type, radius and shadow scales follow Open Props
+ *   (argyleink/open-props): category plus step naming, plain CSS
+ *   custom properties, no build step.
+ * - Colour follows the Radix Colors contract (radix-ui/colors):
+ *   every scale has 12 steps and every step has a job. Steps 1 to 2
+ *   are backgrounds, 3 to 5 component fills, 6 to 8 borders and
+ *   focus, 9 to 10 solid fills, 11 to 12 text. Steps 11 and 12 are
+ *   calibrated to pass contrast on a step 1 to 2 background of the
+ *   same scale, so colour picked by step number stays readable.
+ *
+ * Frames are self contained: a frame copies the tokens it uses
+ * into its own style block. It never links this file at runtime.
+ */
+
+:root {
+  /* Spacing, Open Props size scale (rem) */
+  --size-1: 0.25rem;
+  --size-2: 0.5rem;
+  --size-3: 1rem;
+  --size-4: 1.25rem;
+  --size-5: 1.5rem;
+  --size-6: 1.75rem;
+  --size-7: 2rem;
+  --size-8: 3rem;
+  --size-9: 4rem;
+  --size-10: 5rem;
+  --size-11: 7.5rem;
+  --size-12: 10rem;
+
+  /* Type size, Open Props font size scale (rem) */
+  --font-size-0: 0.75rem;
+  --font-size-1: 0.875rem;
+  --font-size-2: 1rem;
+  --font-size-3: 1.125rem;
+  --font-size-4: 1.25rem;
+  --font-size-5: 1.5rem;
+  --font-size-6: 2rem;
+  --font-size-7: 2.5rem;
+  --font-size-8: 3rem;
+
+  /* Line height, Open Props */
+  --line-height-0: 0.95;
+  --line-height-1: 1.1;
+  --line-height-2: 1.25;
+  --line-height-3: 1.375;
+  --line-height-4: 1.5;
+  --line-height-5: 1.75;
+
+  /* Letter spacing, Open Props */
+  --letter-spacing-0: -0.05em;
+  --letter-spacing-1: 0.025em;
+  --letter-spacing-2: 0.05em;
+  --letter-spacing-3: 0.075em;
+  --letter-spacing-4: 0.15em;
+
+  /* Radius, Open Props */
+  --radius-1: 2px;
+  --radius-2: 5px;
+  --radius-3: 8px;
+  --radius-4: 12px;
+  --radius-5: 20px;
+  --radius-6: 32px;
+  --radius-round: 100000px;
+
+  /* Shadows, Open Props, light theme, simplified one notch */
+  --shadow-1: 0 1px 2px rgba(28, 32, 36, 0.06);
+  --shadow-2: 0 1px 2px rgba(28, 32, 36, 0.05), 0 4px 12px rgba(28, 32, 36, 0.07);
+  --shadow-3: 0 2px 4px rgba(28, 32, 36, 0.05), 0 10px 24px rgba(28, 32, 36, 0.09);
+  --shadow-4: 0 4px 8px rgba(28, 32, 36, 0.06), 0 16px 36px rgba(28, 32, 36, 0.12);
+  --shadow-5: 0 8px 16px rgba(28, 32, 36, 0.07), 0 24px 52px rgba(28, 32, 36, 0.15);
+
+  /* Colour: Radix slate (the neutral scale) */
+  --slate-1: #fbfcfd;
+  --slate-2: #f9fafb;
+  --slate-3: #f0f0f3;
+  --slate-4: #e8e8ec;
+  --slate-5: #e0e1e6;
+  --slate-6: #d9d9e0;
+  --slate-7: #cdced6;
+  --slate-8: #b9bbc6;
+  --slate-9: #8b8d98;
+  --slate-10: #80838d;
+  --slate-11: #60646c;
+  --slate-12: #1c2024;
+
+  /* Colour: Radix indigo (the worked accent example) */
+  --indigo-1: #fdfdfe;
+  --indigo-2: #f7f9ff;
+  --indigo-3: #edf2fe;
+  --indigo-4: #e1e9ff;
+  --indigo-5: #d2deff;
+  --indigo-6: #c1d0ff;
+  --indigo-7: #abbdf9;
+  --indigo-8: #8da4ef;
+  --indigo-9: #3e63dd;
+  --indigo-10: #3358d4;
+  --indigo-11: #3a5bc7;
+  --indigo-12: #1f2d5c;
+
+  /*
+   * Semantic layer. Frames should reach for these first, and for
+   * the numbered steps only when a semantic name does not fit.
+   * Swap the accent scale (indigo here) for the board's own Radix
+   * scale; keep slate, or the board's matching grey family, as
+   * the neutral.
+   */
+  --bg-app: var(--slate-1);
+  --bg-subtle: var(--slate-2);
+  --bg-component: var(--slate-3);
+  --bg-component-hover: var(--slate-4);
+  --bg-component-active: var(--slate-5);
+  --border-subtle: var(--slate-6);
+  --border-component: var(--slate-7);
+  --border-strong: var(--slate-8);
+  --text-low: var(--slate-11);
+  --text-high: var(--slate-12);
+
+  --accent-bg: var(--indigo-1);
+  --accent-bg-subtle: var(--indigo-2);
+  --accent-component: var(--indigo-3);
+  --accent-component-hover: var(--indigo-4);
+  --accent-border: var(--indigo-7);
+  --accent-solid: var(--indigo-9);
+  --accent-solid-hover: var(--indigo-10);
+  --accent-text-low: var(--indigo-11);
+  --accent-text-high: var(--indigo-12);
+  --accent-on-solid: #ffffff;
+}

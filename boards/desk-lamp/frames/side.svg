@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720">
+<rect width="480" height="720" fill="#f7f3ec"/>
+<circle cx="240" cy="330" r="215" fill="#e9efe9"/>
+<ellipse cx="185" cy="640" rx="105" ry="15" fill="#33302a"/>
+<rect x="173" y="330" width="24" height="310" rx="12" fill="#45423c"/>
+<path d="M 185 345 L 320 300" stroke="#45423c" stroke-width="22" stroke-linecap="round"/>
+<circle cx="185" cy="338" r="17" fill="#2b2b28"/>
+<path d="M 306 268 L 392 292 L 380 348 L 296 326 Z" fill="#33302a"/>
+<circle cx="344" cy="308" r="12" fill="#ffd98a"/>
+<path d="M 330 340 L 400 340 L 366 430 Z" fill="#ffd98a" opacity="0.35"/>
+<rect x="120" y="470" width="230" height="8" rx="4" fill="#c9c0ac"/>
+<text x="235" y="500" font-family="Arial" font-size="14" fill="#7a7264" text-anchor="middle">Reach, 340 mm from stem to shade</text>
+<text x="240" y="56" font-family="Arial" font-size="21" font-weight="700" fill="#33302a" text-anchor="middle">Arc desk lamp, side view</text>
+<text x="240" y="84" font-family="Arial" font-size="14" fill="#7a7264" text-anchor="middle">The shade reaches over a laptop without crowding the desk</text>
+<text x="240" y="700" font-family="Arial" font-size="12" fill="#7a7264" text-anchor="middle">Scale 1:2. Third angle projection.</text>
+</svg>

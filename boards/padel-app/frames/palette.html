@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #ffffff; color: #1d2721; }
+.wrap { width: 560px; height: 440px; padding: 14px 20px; overflow: hidden; }
+h1 { font-size: 20px; color: #123524; letter-spacing: -0.01em; }
+.lede { color: #5f7165; font-size: 12.5px; margin-top: 3px; }
+.swatches { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.sw { border-radius: 12px; padding: 10px; height: 71px; display: flex; flex-direction: column; justify-content: flex-end; }
+.sw b { font-size: 13px; } .sw span { font-size: 11px; line-height: 1.35; opacity: .9; }
+.type { margin-top: 8px; background: #f4f6f1; border-radius: 12px; padding: 10px 12px; }
+.type .sizes { font-size: 13px; color: #123524; }
+.type .sizes b.d { font-size: 20px; } .type .sizes b.h { font-size: 16px; } .type .sizes b.b { font-size: 13px; }
+.type p { color: #5f7165; font-size: 11.5px; margin-top: 5px; line-height: 1.4; }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 9px; }
+.part span.lab { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7a887f; margin-bottom: 5px; }
+.btn { display: block; text-align: center; background: #17452c; color: white; font-weight: 750; padding: 6px; border-radius: 10px; font-size: 12.5px; margin-bottom: 5px; }
+.btn.dis { background: #e3e9e2; color: #9aa79e; }
+.btn.load { background: #2e5b1e; color: white; }
+.mini { background: white; border: 1.5px solid #e0e7de; border-radius: 12px; padding: 9px 10px; margin-bottom: 6px; }
+.mini b { font-size: 12.5px; color: #123524; } .mini p { font-size: 11px; color: #66776c; margin-top: 2px; line-height: 1.35; }
+.lrow { display: flex; align-items: center; gap: 8px; background: white; border: 1.5px solid #e0e7de; border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; background: #e07a5f; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10px; flex: none; }
+.lrow b { font-size: 12.5px; color: #123524; } .lrow p { font-size: 11px; color: #66776c; }
+.field { background: white; border: 1.5px solid #d8e0d5; border-radius: 10px; padding: 6px 10px; font-size: 12.5px; color: #23402f; margin-bottom: 6px; }
+.field small { display: block; font-size: 10px; color: #7a887f; font-weight: 700; margin-bottom: 2px; }
+.tabbar { display: flex; justify-content: space-around; background: white; border: 1.5px solid #e0e7de; border-radius: 12px; padding: 7px 4px; font-size: 10.5px; color: #7a887f; font-weight: 600; }
+.tabbar b { color: #17452c; }
+</style></head><body>
+<div class="wrap">
+<h1>Brand and system</h1>
+<p class="lede">Deep court green, fresh lime and warm clay. Every screen is built from these parts, drawn once here.</p>
+<div class="swatches">
+  <div class="sw" style="background:#123524;color:white"><b>Court Green</b><span>123524, primary. Means action.</span></div>
+  <div class="sw" style="background:#bfe36b;color:#1d3312"><b>Lime</b><span>BFE36B, highlights. Means success.</span></div>
+  <div class="sw" style="background:#e07a5f;color:white"><b>Clay</b><span>E07A5F, people. Means warning.</span></div>
+  <div class="sw" style="background:#f4f6f1;color:#43544a;border:1px solid #e0e7de"><b>Chalk</b><span>F4F6F1, backgrounds and quiet surfaces.</span></div>
+</div>
+<div class="type">
+  <div class="sizes"><b class="d">Display 27</b> &nbsp;<b class="h">Heading 21</b> &nbsp;<b class="b">Body 15</b></div>
+  <p>A rounded grotesque in three named sizes only: Display for screen titles, Heading for card titles, Body for everything else. Voice: short, encouraging, no jargon. We say court, match and racket, never facility, fixture or equipment.</p>
+</div>
+<div class="parts">
+  <div>
+    <div class="part"><span class="lab">Button</span>
+      <a class="btn">Join this match</a>
+      <a class="btn dis">Join this match</a>
+      <a class="btn load">Booking, one moment...</a>
+    </div>
+    <div class="part" style="margin-top:8px"><span class="lab">Field</span>
+      <div class="field"><small>Your level</small>4.1, competitive</div>
+    </div>
+  </div>
+  <div>
+    <div class="part"><span class="lab">Card and list row</span>
+      <div class="mini"><b>Tonight, 19:00, Court 3</b><p>Friendly doubles, level 3.5 to 4.5.</p></div>
+      <div class="lrow"><div class="avatar">MR</div><div><b>Maya R.</b><p>Level 4.4, plays left side</p></div></div>
+    </div>
+    <div class="part" style="margin-top:8px"><span class="lab">Tab bar</span>
+      <div class="tabbar"><b>Home</b><span>Book</span><span>Matches</span><span>Profile</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</body></html>

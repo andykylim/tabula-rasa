@@ -1,0 +1,7 @@
+{
+  "precedent-teardown": "frames/precedent-teardown.preview.png",
+  "reference-board": "frames/reference-board.preview.png",
+  "three-directions": "frames/three-directions.preview.png",
+  "polarity-map": "frames/polarity-map.preview.png",
+  "assumption-map": "frames/assumption-map.preview.png"
+}

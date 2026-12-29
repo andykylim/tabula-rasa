@@ -1,0 +1,205 @@
+<!doctype html>
+<!-- Canvas library template: appendix-ledger
+     Source: the trend ledger slide from Cobalt Grid, in
+     zarazhangrui/beautiful-html-templates (MIT). See SOURCES.md in
+     this folder for provenance and the list of conversion changes.
+     Converted by hand rather than extracted: the upstream slide is
+     one of eight in a deck runtime, so its chrome (stage, hairlines,
+     page number) is rebuilt here at fixed sizes for the 960x540
+     frame. Fill the rows; keep the CSS. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>appendix-ledger</title>
+<style>
+  @font-face { font-family: "Newsreader"; src: url("fonts/newsreader.woff2") format("woff2"); font-weight: 400 700; }
+  @font-face { font-family: "Newsreader"; src: url("fonts/newsreader-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 400 700; }
+  @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; }
+
+  :root {
+    --paper: #F0EBDE;
+    --ink: #1F2BE0;
+    --grid: rgba(31, 43, 224, 0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 960px; height: 540px; overflow: hidden; }
+  body {
+    font-family: "Hanken Grotesk", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    position: relative;
+    width: 960px; height: 540px;
+    overflow: hidden;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  /* Top and bottom hairlines framing the slide (upstream chrome). */
+  .slide::before, .slide::after {
+    content: ""; position: absolute; left: 48px; right: 48px;
+    height: 1.5px; background: var(--ink); z-index: 4; pointer-events: none;
+  }
+  .slide::before { top: 28px; }
+  .slide::after { bottom: 20px; }
+  .pagenum {
+    position: absolute; right: 48px; bottom: 30px;
+    font-family: "DM Mono", ui-monospace, monospace;
+    font-size: 12px; letter-spacing: 0.06em; color: var(--ink); z-index: 9;
+  }
+  .frame {
+    position: absolute; inset: 52px 48px 44px 48px;
+    display: flex; flex-direction: column; z-index: 5;
+  }
+  .topbar {
+    display: flex; align-items: end; justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 12px; margin-bottom: 14px; gap: 30px;
+  }
+  .topbar .h {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 44px; line-height: 0.95; color: var(--ink);
+  }
+  .topbar .lab-tag {
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 12px; color: var(--ink); text-align: right;
+  }
+  .ledger { flex: 1; display: flex; flex-direction: column; justify-content: stretch; }
+  .row {
+    display: grid;
+    grid-template-columns: 76px 0.6fr 1.4fr 0.7fr 0.5fr;
+    gap: 20px; align-items: center;
+    flex: 1 1 0; min-height: 30px;
+    border-bottom: 1px solid rgba(31, 43, 224, 0.18);
+  }
+  .row.headrow {
+    border-bottom: 1.5px solid var(--ink);
+    flex: 0 0 auto; min-height: 0; padding: 8px 0;
+  }
+  .row.headrow > div {
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 11px; color: var(--ink);
+  }
+  .num-tag {
+    font-family: "DM Mono", ui-monospace, monospace;
+    font-size: 13px; color: var(--ink); letter-spacing: 0.04em;
+  }
+  .nm {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 20px; line-height: 1.15; color: var(--ink);
+  }
+  .desc {
+    font-family: "Hanken Grotesk", sans-serif;
+    font-size: 14px; line-height: 1.4; color: var(--ink);
+  }
+  .mood-tag {
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: 600; font-size: 13px; color: var(--ink);
+  }
+  .delta-tag {
+    font-family: "DM Mono", ui-monospace, monospace;
+    font-size: 13px; text-align: right; color: var(--ink); letter-spacing: 0.04em;
+  }
+  .delta-tag.up::before  { content: "↑ "; }
+  .delta-tag.down::before { content: "↓ "; opacity: 0.6; }
+  .delta-tag.flat::before { content: "· "; opacity: 0.6; }
+  /* Dense variant, added during conversion (see SOURCES.md): for
+     appendix tables with more than ten rows, add class "dense" to
+     the ledger element. Rows pack tighter and type steps down. */
+  .ledger.dense .row { min-height: 0; }
+  .ledger.dense .nm { font-size: 16px; }
+  .ledger.dense .desc, .ledger.dense .mood-tag,
+  .ledger.dense .delta-tag, .ledger.dense .num-tag { font-size: 12px; }
+  /* Wide labels variant, added during the Northwind proof (see
+     SOURCES.md): for tables whose row labels are long, add class
+     "wide" to the ledger. The label column widens and its type
+     steps down so labels stay on one line. */
+  .ledger.wide .row { grid-template-columns: 64px 1.15fr 1fr 0.85fr 0.55fr; }
+  .ledger.wide .nm { font-size: 17px; }
+  /* Four column variant, added during the Northwind proof: for
+     tables with four columns, add class "four" to the ledger and
+     drop the fifth cell from each row. */
+  .ledger.four .row { grid-template-columns: 76px 1.6fr 0.7fr 0.5fr; }
+</style></head><body>
+<section class="slide">
+  <div class="frame">
+    <div class="topbar">
+      <div class="h">[Ledger headline.]</div>
+      <div class="lab-tag">[Scope note · what the rows cover]</div>
+    </div>
+    <div class="ledger">
+      <div class="row headrow">
+        <div>No.</div>
+        <div>[Column 2]</div>
+        <div>[Column 3]</div>
+        <div>[Column 4]</div>
+        <div>[Column 5]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">01.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag up">[00]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">02.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag up">[00]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">03.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag flat">[00]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">04.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag down">[00]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">05.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag up">[00]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">06.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag up">[00]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">07.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag up">[00]</div>
+      </div>
+      <div class="row">
+        <div class="num-tag">08.</div>
+        <div class="nm">[Row label]</div>
+        <div class="desc">[The reading or detail for this row, one line.]</div>
+        <div class="mood-tag">[Status · note]</div>
+        <div class="delta-tag up">[00]</div>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">[NN] / [NN]</div>
+</section>
+</body></html>

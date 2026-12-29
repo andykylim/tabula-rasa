@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Inter", -apple-system, "Segoe UI", Arial, sans-serif; color: #23201b; width: 920px; height: 600px; overflow: hidden; }
+/* The wall: warm paper with light in it, not a flat fill */
+.wall { position: relative; width: 920px; height: 600px; overflow: hidden;
+  background:
+    radial-gradient(1100px 500px at 18% -10%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%),
+    radial-gradient(900px 600px at 105% 115%, rgba(146,118,72,.20), rgba(146,118,72,0) 55%),
+    repeating-linear-gradient(0deg, rgba(120,96,58,.028) 0 2px, rgba(120,96,58,0) 2px 5px),
+    linear-gradient(160deg, #f4eee0 0%, #ece2cc 58%, #e7dbc0 100%);
+}
+header { position: absolute; top: 22px; left: 32px; right: 32px; }
+h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; color: #26221a; }
+p.lede { font-size: 13.5px; font-weight: 450; color: #6b6459; margin-top: 5px; line-height: 1.45; }
+
+/* Pinned photographs */
+.pin-card { position: absolute; background: #fff; padding: 8px 8px 0; box-shadow: 0 1px 2px rgba(74,58,28,.12), 0 14px 30px rgba(74,58,28,.20); }
+.pin-card::before { content: ""; position: absolute; top: -9px; left: 50%; margin-left: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3d9a4, #c39a3f 55%, #8a6a24); box-shadow: 0 2px 5px rgba(74,58,28,.4); z-index: 3; }
+.pin-card img { display: block; width: 100%; object-fit: cover; }
+.pin-card .cap { padding: 8px 6px 9px; }
+.group { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.group.cur { color: #35611f; } .group.tired { color: #8a6d1a; } .group.miss { color: #b34724; }
+.pin-card b, .note b { display: block; font-size: 12.5px; font-weight: 750; letter-spacing: -0.01em; color: #26221a; margin-bottom: 2px; }
+.pin-card .src, .note .src { display: block; font-size: 10.5px; font-weight: 450; color: #7a7263; margin-bottom: 3px; line-height: 1.3; }
+.pin-card p, .note p { font-size: 11.3px; font-weight: 450; line-height: 1.38; color: #3d382e; }
+
+.pin-a { left: 28px; top: 104px; width: 298px; transform: rotate(-2deg); }
+.pin-a img { height: 130px; object-position: 50% 42%; }
+.pin-b { left: 342px; top: 114px; width: 270px; transform: rotate(1.6deg); }
+.pin-b img { height: 122px; object-position: 50% 50%; }
+.pin-c { left: 628px; top: 100px; width: 264px; transform: rotate(-1.2deg); }
+.pin-c img { height: 116px; object-position: 50% 46%; }
+
+/* Pinned notes: the references with no photograph of their own */
+.notes { position: absolute; left: 28px; right: 28px; top: 374px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 12px; }
+.note { position: relative; background: linear-gradient(180deg, #fffef9, #fdfaf1); padding: 10px 12px 9px; box-shadow: 0 1px 2px rgba(74,58,28,.10), 0 8px 20px rgba(74,58,28,.13); }
+.note::before { content: ""; position: absolute; top: -6px; left: 50%; margin-left: -6px; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3d9a4, #c39a3f 55%, #8a6a24); box-shadow: 0 2px 4px rgba(74,58,28,.35); }
+.note.r1 { transform: rotate(-.5deg); } .note.r2 { transform: rotate(.6deg); } .note.r3 { transform: rotate(-.3deg); }
+.note b { font-size: 12.5px; }
+.note .src { font-size: 10.5px; margin-bottom: 3px; }
+.note p { font-size: 11.3px; }
+.note .group { margin-bottom: 3px; }
+</style></head><body>
+<div class="wall">
+<header>
+<h1>Reference board</h1>
+<p class="lede">Every reference has a source, a job and a limit. If it does not change a decision, it is decoration and it is not here.</p>
+</header>
+
+<div class="pin-card pin-a">
+  <img src="img/tools.jpg" alt="">
+  <div class="cap">
+    <div class="group cur">Current, take</div>
+    <b>Library of Things catalogue</b>
+    <span class="src">Source: Library of Things, its published item list and prices</span>
+    <p>Take: plain item names and a clear price per borrow. Nothing hidden.</p>
+  </div>
+</div>
+
+<div class="pin-card pin-b">
+  <img src="img/drill.jpg" alt="">
+  <div class="cap">
+    <div class="group cur">Current, take</div>
+    <b>Hire shop day rates</b>
+    <span class="src">Source: HSS Hire, published hire rates</span>
+    <p>Take: the price ceiling. Sharing must feel clearly cheaper than hiring.</p>
+  </div>
+</div>
+
+<div class="pin-card pin-c">
+  <img src="img/planting.jpg" alt="">
+  <div class="cap">
+    <div class="group tired">Tired, rework</div>
+    <b>Open listing websites</b>
+    <span class="src">Source: Streetbank, neighbour to neighbour listings</span>
+    <p>Rework: listing everything, from everyone, made trust thin. One street, known faces.</p>
+  </div>
+</div>
+
+<div class="notes">
+<div class="note r1">
+  <div class="group cur">Current, take</div>
+  <b>Berkeley tool lending rules</b>
+  <span class="src">Source: Berkeley Public Library, tool lending pages</span>
+  <p>Take: short loan periods and late rules written in plain words, up front.</p>
+</div>
+<div class="note r2">
+  <div class="group tired">Tired, rework</div>
+  <b>Asking in the street chat</b>
+  <span class="src">Source: the street group chat, as neighbours describe it today</span>
+  <p>Rework: requests vanish in the scroll and nobody knows who has what. Keep the log.</p>
+</div>
+<div class="note r3">
+  <div class="group tired">Tired, rework</div>
+  <b>Hire shop deposit forms</b>
+  <span class="src">Source: standard tool hire terms and deposits</span>
+  <p>Rework: heavy deposits protect the kit and kill the neighbourly feeling. Test a small one.</p>
+</div>
+<div class="note r2">
+  <div class="group miss">Missing, leave</div>
+  <b>This street's own demand</b>
+  <span class="src">Source: none exists yet</span>
+  <p>Leave: do not invent it. The first test exists to create this evidence.</p>
+</div>
+<div class="note r3">
+  <div class="group miss">Missing, leave</div>
+  <b>Insurance for shared power tools</b>
+  <span class="src">Source: none found for this board</span>
+  <p>Leave: marked unknown. No borrowing of powered tools until this is answered.</p>
+</div>
+<div class="note r1">
+  <div class="group miss">Missing, leave</div>
+  <b>What damage really costs</b>
+  <span class="src">Source: none specific to street schemes</span>
+  <p>Leave: no rate is quoted anywhere on this board, because none is known.</p>
+</div>
+</div>
+</div>
+</body></html>

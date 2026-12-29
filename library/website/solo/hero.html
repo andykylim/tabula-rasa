@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero · Solo family · Wren Pottery (sample)</title>
+<!--
+  Solo family, hero. Original work for the Canvas library, designed
+  in the spirit of Carrd's one page sites: one name, one line, one
+  action, then one photograph. Not a Carrd template; Carrd's are
+  commercial and platform locked. See SOURCES.md one level up.
+  Sample content: Wren Pottery, the family's sample subject. A real
+  board re-skins every word and swaps the photographs for its own.
+  Tokens are copied from library/shared/tokens.css: slate neutrals,
+  bronze accent, Inter throughout. Frame size: desktop, 1280 x 800.
+-->
+<style>
+@font-face { font-family: 'Inter'; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+:root {
+  --size-2: 0.5rem; --size-3: 1rem; --size-4: 1.25rem; --size-5: 1.5rem; --size-6: 1.75rem; --size-7: 2rem; --size-8: 3rem; --size-9: 4rem; --size-10: 5rem;
+  --font-size-0: 0.75rem; --font-size-1: 0.875rem; --font-size-2: 1rem; --font-size-3: 1.125rem; --font-size-4: 1.25rem; --font-size-5: 1.5rem; --font-size-8: 3rem;
+  --line-height-1: 1.1; --line-height-4: 1.5;
+  --letter-spacing-0: -0.05em; --letter-spacing-4: 0.15em;
+  --radius-5: 20px; --radius-round: 100000px;
+  --shadow-2: 0 1px 2px rgba(28, 32, 36, 0.05), 0 4px 12px rgba(28, 32, 36, 0.07);
+  --slate-1: #fbfcfd; --slate-11: #60646c; --slate-12: #1c2024;
+  --bronze-8: #c2a499; --bronze-9: #a18072; --bronze-10: #957468; --bronze-11: #7d5e54;
+  --bg-app: var(--slate-1); --text-low: var(--slate-11); --text-high: var(--slate-12);
+  --accent-solid: var(--bronze-9); --accent-solid-hover: var(--bronze-10); --accent-text-low: var(--bronze-11); --accent-on-solid: #ffffff;
+}
+body { font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--text-high); background: var(--bg-app); -webkit-font-smoothing: antialiased; }
+section.hero { width: 1280px; height: 800px; overflow: hidden; background: var(--bg-app); display: flex; flex-direction: column; align-items: center; padding: var(--size-10) var(--size-8) var(--size-9); }
+.label { font-size: var(--font-size-0); font-weight: 600; letter-spacing: var(--letter-spacing-4); text-transform: uppercase; color: var(--accent-text-low); text-align: center; }
+h1 { margin-top: var(--size-5); font-size: var(--font-size-8); font-weight: 300; line-height: var(--line-height-1); letter-spacing: var(--letter-spacing-0); text-align: center; }
+p.line { margin-top: var(--size-4); font-size: var(--font-size-4); line-height: var(--line-height-4); color: var(--text-low); text-align: center; max-width: 560px; text-wrap: balance; }
+.cta { margin-top: var(--size-7); }
+a.button { display: inline-block; background: var(--accent-solid); color: var(--accent-on-solid); font-size: var(--font-size-2); font-weight: 600; line-height: 1; padding: var(--size-3) var(--size-7); border-radius: var(--radius-round); text-decoration: none; }
+a.button:hover { background: var(--accent-solid-hover); }
+p.quiet { margin-top: var(--size-3); font-size: var(--font-size-1); line-height: var(--line-height-4); color: var(--text-low); text-align: center; }
+figure { margin-top: var(--size-9); width: 880px; }
+figure img { display: block; width: 880px; height: 320px; object-fit: cover; border-radius: var(--radius-5); box-shadow: var(--shadow-2); }
+</style>
+</head>
+<body>
+<section class="hero">
+  <p class="label">Frome, Somerset · Pottery classes and handmade ware</p>
+  <h1>Wren Pottery</h1>
+  <p class="line">Small classes and pots made to be used every day, from one small studio.</p>
+  <div class="cta"><a class="button" href="#">Book a class</a></div>
+  <p class="quiet">No experience needed. Aprons, clay and tools are all here.</p>
+  <figure><img src="img/wheel.jpg" alt="Hands shaping a bowl on the pottery wheel, seen from above"></figure>
+</section>
+</body>
+</html>

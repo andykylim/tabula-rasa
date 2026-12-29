@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f2f6ef; color: #1d2721; }
+
+.phone { padding: 20px 22px 90px; min-height: 844px; position: relative; background: #f4f6f1; }
+.status { display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:#5a6a5f; margin-bottom:14px; }
+h1 { font-size: 27px; letter-spacing:-0.02em; color:#274435; line-height:1.12; }
+.sub { color:#5f7165; font-size:14.5px; margin-top:6px; line-height:1.4; }
+.card { background:white; border-radius:20px; padding:18px; margin-top:12px; box-shadow:0 4px 16px rgba(18,53,36,.07); }
+.tag { display:inline-block; background:#dcefd8; color:#2e5b1e; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:999px; letter-spacing:.05em; text-transform:uppercase; }
+.big { font-size:21px; font-weight:800; color:#274435; margin-top:10px; line-height:1.2; }
+.meta { color:#66776c; font-size:13.5px; margin-top:5px; line-height:1.45; }
+.btn { display:block; text-align:center; background:#2e5b3e; color:white; font-weight:750; padding:14px; border-radius:14px; margin-top:10px; font-size:15.5px; }
+.btn.lime { background:#a8d89a; color:#1d3312; }
+.row { display:flex; align-items:center; gap:12px; }
+.avatar { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; color:white; font-size:14px; flex:none; }
+.nav { position:absolute; left:0; right:0; bottom:0; background:white; border-top:1px solid #e3e9e2; display:flex; justify-content:space-around; padding:14px 6px 22px; font-size:11.5px; color:#7a887f; font-weight:600; }
+.nav b { color:#2e5b3e; }
+.chip { display:inline-block; padding:9px 13px; border-radius:999px; background:white; border:1.5px solid #d8e0d5; font-size:13.5px; font-weight:650; margin:0 6px 8px 0; }
+.chip.on { background:#2e5b3e; color:white; border-color:#2e5b3e; }
+.slot { background:white; border:1.5px solid #dfe6dc; border-radius:13px; padding:11px 6px; text-align:center; font-size:13.5px; font-weight:700; color:#23402f; }
+.slot.full { background:#eef0ec; color:#9aa79e; font-weight:600; text-decoration:line-through; }
+.slot.hot { background:#dcefd8; border-color:#b7d98a; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin-top:12px; }
+.bar { height:9px; border-radius:99px; background:#e6ece4; overflow:hidden; margin-top:8px; }
+.bar i { display:block; height:100%; border-radius:99px; background:#7fb069; }
+
+</style></head><body><div class="phone"><div class="status"><span>9:41</span><span>Moss</span></div>
+<p class="sub" style="margin:0 0 6px;font-weight:700;color:#2e5b3e">Set up, step 2 of 3</p>
+<h1>Pair Moss with your phone</h1>
+<p class="sub">Pairing is over Bluetooth. Your phone needs to be near the pot, in the same room is close enough.</p>
+<div class="card">
+  <div class="big" style="font-size:19px;margin:0">Hold the button on the pot for 3 seconds</div>
+  <p class="meta">The button is in the middle of the light ring. The ring pulses leaf green while Moss is pairing, and Moss stays in pairing for 10 minutes, so there is no rush.</p>
+</div>
+<div class="card">
+  <div class="row" style="justify-content:space-between"><span style="font-weight:750">Moss, this pot</span><span class="tag">Found</span></div>
+  <p class="meta" style="margin-top:9px">Found in about 10 seconds. If your pot is not the one listed, hold the button again and check the ring is pulsing.</p>
+  <a class="btn">Pair with this Moss</a>
+</div>
+<div class="card">
+  <span class="tag" style="background:#fdeeda;color:#8a5a12">If pairing fails</span>
+  <div class="big" style="font-size:19px">It is usually the phone</div>
+  <p class="meta">Bluetooth is off, or the app is not allowed nearby devices. Turn Bluetooth on in your phone settings, then tap Try again here. You do not start again, and nothing on the pot is lost.</p>
+  <a class="btn lime">Try again</a>
+</div>
+<div class="nav"><b>Plants</b><span>Water</span><span>Tips</span><span>Profile</span></div></div></body></html>

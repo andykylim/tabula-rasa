@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<!--
+  Converted for Canvas from uiuxlabz, "CHEFER atelier, chef portfolio"
+  (github.com/uiuxlabz/chef-portfolio-html-template), MIT. Conversion: the template's
+  stylesheets are inlined below, its scripts are removed (content is visible
+  as served), its fonts are local files in this library's fonts folder, and
+  its images are local files under img/chefer/. Only the page named in
+  the title is vendored; the source template's sibling pages stay upstream.
+  The words and pictures are the template's own demo content: a board built
+  from this template replaces all of them with its subject's own. See
+  SOURCES.md in this folder.
+-->
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEFER — Taste, Memory, Place</title>
+<style>
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; src: url(fonts/CormorantGaramond-300i.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; src: url(fonts/CormorantGaramond-400i.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; src: url(fonts/CormorantGaramond-500i.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; src: url(fonts/CormorantGaramond-300.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; src: url(fonts/CormorantGaramond-400.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; src: url(fonts/CormorantGaramond-500.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; src: url(fonts/CormorantGaramond-600.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 700; src: url(fonts/CormorantGaramond-700.woff2) format('woff2'); }
+
+/* ---- base.css ---- */
+/* CHEFER — Chef / Fine Dining Portfolio — bespoke, no sibling copy */
+
+
+:root{
+  --ink:#0F0F0F;
+  --ink-2:#1A1A18;
+  --ink-3:#2A2A28;
+  --cream:#FFF8F0;
+  --cream-2:#F5EBDC;
+  --cream-3:#EDE0CC;
+  --copper:#B87333;
+  --copper-2:#C98A4A;
+  --copper-3:#9A5F2A;
+  --sage:#7A9E7E;
+  --sage-light:#A8C4AB;
+  --line:rgba(255,248,240,.12);
+  --line-dark:rgba(15,15,15,.1);
+  --radius:14px;
+  --radius-lg:22px;
+  --max:1180px;
+  --pad:24px;
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+  --shadow-soft:0 10px 30px rgba(15,15,15,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 1em;color:rgba(15,15,15,.72)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.smallcaps{
+  font-family:Inter,sans-serif;
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* Header — dark minimal */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:66px;
+}
+.brand{
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.45rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--cream);
+}
+.brand em{font-style:italic;letter-spacing:.08em;text-transform:none;font-weight:400;color:var(--copper)}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  color:rgba(255,248,240,.72);
+  position:relative;padding:4px 0;
+}
+.nav a:hover,.nav a.is-active{color:var(--cream)}
+.nav a.is-active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--copper);
+}
+.btn-reserve{
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  border:1px solid rgba(255,248,240,.22);
+  padding:10px 18px;border-radius:999px;color:var(--cream);
+  transition:all .25s;
+}
+.btn-reserve:hover{border-color:var(--copper);background:var(--copper);color:#fff}
+.burger{
+  display:none;background:none;border:1px solid rgba(255,248,240,.18);
+  width:42px;height:42px;border-radius:999px;color:var(--cream);cursor:pointer;
+  align-items:center;justify-content:center;
+}
+.burger span,.burger span::before,.burger span::after{
+  content:"";display:block;width:18px;height:1.5px;background:var(--cream);border-radius:2px;transition:.25s;
+}
+.burger span::before{transform:translateY(-6px)}
+.burger span::after{transform:translateY(4px)}
+.burger.open span{background:transparent}
+.burger.open span::before{transform:rotate(45deg)}
+.burger.open span::after{transform:rotate(-45deg) translate(1px,-1px)}
+
+/* Hero — dish focused */
+.hero{
+  background:var(--ink);
+  color:var(--cream);
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;min-height:560px;align-items:stretch;
+}
+.hero-media{
+  position:relative;overflow:hidden;min-height:520px;
+}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{
+  position:absolute;inset:auto 0 0 0;
+  background:linear-gradient(180deg,transparent 0%, rgba(15,15,15,.72) 75%);
+  padding:28px 28px 26px;
+}
+.hero-overlay .smallcaps{color:var(--copper-2)}
+.hero-overlay h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.35rem;font-weight:400;font-style:italic;margin:6px 0 0;color:var(--cream);
+}
+.hero-copy{
+  padding:48px 36px 40px 42px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.eyebrow{color:var(--copper-2);margin-bottom:14px}
+.hero-copy h1{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(2.6rem,5vw,4rem);
+  line-height:.95;font-weight:300;letter-spacing:-.02em;margin:0;
+}
+.hero-copy h1 em{font-style:italic;font-weight:400;color:var(--cream)}
+.hero-copy h1 strong{font-weight:600}
+.hero-copy .lead{
+  margin:18px 0 26px;color:rgba(255,248,240,.62);max-width:36ch;font-size:.98rem;line-height:1.7;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--copper);color:#fff;
+  padding:13px 22px;border-radius:999px;
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  border:1px solid var(--copper);transition:.25s;
+}
+.btn-primary:hover{background:var(--copper-3);border-color:var(--copper-3)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,248,240,.2);color:var(--cream);
+  padding:13px 22px;border-radius:999px;
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:.25s;
+}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(255,248,240,.06)}
+.hero-meta{
+  display:flex;gap:22px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.hero-meta div strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:600;color:var(--cream)}
+.hero-meta div span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,240,.5)}
+
+/* Reveal motion — plate circle */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.plate-reveal{clip-path:circle(0% at 50% 50%);transition:clip-path .8s cubic-bezier(.4,0,.2,1)}
+.plate-reveal.in{clip-path:circle(75% at 50% 50%)}
+
+/* Sections */
+.section{padding:64px 0}
+.section-dark{background:var(--ink);color:var(--cream)}
+.section-cream{background:var(--cream)}
+.section-title{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(1.9rem,3.5vw,2.8rem);
+  font-weight:300;line-height:1;margin:0;letter-spacing:-.02em;
+}
+.section-title em{font-style:italic;font-weight:400}
+.section-sub{color:rgba(15,15,15,.55);max-width:52ch;margin:10px 0 0}
+.section-dark .section-sub{color:rgba(255,248,240,.58)}
+.divider{height:1px;background:var(--line-dark);margin:18px 0}
+.section-dark .divider{background:var(--line)}
+.kicker{color:var(--copper);margin-bottom:8px}
+
+/* Tasting menu — numbered courses */
+.courses{display:grid;gap:0;margin-top:32px;border:1px solid var(--line-dark);border-radius:var(--radius-lg);overflow:hidden;background:#fff;box-shadow:var(--shadow-soft)}
+.course{
+  display:grid;grid-template-columns:72px 1fr 160px;gap:18px;
+  padding:22px 22px;align-items:center;
+  border-bottom:1px solid var(--line-dark);
+}
+.course:last-child{border-bottom:none}
+.course-num{
+  font-family:"Cormorant Garamond",serif;
+  font-size:2rem;font-weight:300;color:var(--copper);line-height:1;
+}
+.course-num small{display:block;font-family:Inter,sans-serif;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(15,15,15,.45);margin-top:4px}
+.course h3{font-family:"Cormorant Garamond",serif;font-size:1.2rem;font-weight:600;margin:0}
+.course h3 em{font-style:italic;font-weight:400;color:var(--copper)}
+.course p{margin:6px 0 0;font-size:.92rem;color:rgba(15,15,15,.62)}
+.course-price{
+  text-align:right;
+  font-family:"Cormorant Garamond",serif;font-size:1.15rem;font-weight:600;
+}
+.course-price span{display:block;font-family:Inter,sans-serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(15,15,15,.45)}
+.course img{width:100%;height:112px;object-fit:cover;border-radius:10px}
+
+/* Chef story */
+.chef-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.chef-portrait{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--ink)}
+.chef-portrait img{width:100%;height:560px;object-fit:cover;opacity:.92}
+.chef-badge{
+  position:absolute;left:18px;bottom:18px;
+  background:var(--cream);color:var(--ink);
+  padding:14px 16px;border-radius:12px;box-shadow:var(--shadow);
+  display:flex;gap:12px;align-items:center;
+}
+.chef-badge img{width:44px;height:44px;border-radius:999px;object-fit:cover}
+.quote{
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.45rem;line-height:1.35;font-style:italic;color:var(--ink);margin:14px 0;
+  border-left:2px solid var(--copper);padding-left:18px;
+}
+.bullets{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.bullets li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:rgba(15,15,15,.7)}
+.bullets li i{color:var(--copper);margin-top:2px}
+
+/* Gallery masonry */
+.masonry{columns:3 200px;column-gap:16px;margin-top:28px}
+.masonry figure{break-inside:avoid;margin:0 0 16px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow-soft)}
+.masonry figure img{width:100%;height:auto;display:block}
+.masonry figcaption{padding:10px 12px 12px}
+.masonry figcaption strong{font-family:"Cormorant Garamond",serif;font-size:1rem}
+.masonry figcaption span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(15,15,15,.5)}
+
+/* Reservations */
+.reserve-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.reserve-card{background:var(--ink);color:var(--cream);border-radius:var(--radius-lg);padding:26px;border:1px solid var(--line)}
+.reserve-card h3{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:400;margin:0 0 6px}
+.reserve-card h3 em{font-style:italic;color:var(--copper-2)}
+.form{display:grid;gap:12px;margin-top:18px}
+.field{display:grid;gap:6px}
+.field label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,240,.6)}
+.field input,.field select,.field textarea{
+  background:rgba(255,248,240,.06);border:1px solid rgba(255,248,240,.14);
+  color:var(--cream);padding:12px 14px;border-radius:10px;font:inherit;font-size:.92rem;outline:none;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,248,240,.35)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--copper)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-ok,.form-err{padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.form-ok{background:rgba(122,158,126,.14);border:1px solid rgba(122,158,126,.3);color:#d8e8da}
+.form-err{background:rgba(184,115,51,.12);border:1px solid rgba(184,115,51,.3);color:#f0d0b0}
+.form-ok.show,.form-err.show{display:block}
+.reserve-side{background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-soft)}
+.hours{display:grid;gap:8px;margin:12px 0 0;font-size:.92rem}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line-dark);padding:8px 0}
+.hours div:last-child{border:none}
+
+/* Press quotes */
+.press{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.press blockquote{
+  background:#fff;border:1px solid var(--line-dark);border-radius:14px;padding:18px;box-shadow:var(--shadow-soft);margin:0;
+}
+.press blockquote p{font-family:"Cormorant Garamond",serif;font-size:1.05rem;font-style:italic;color:var(--ink);margin:0 0 10px}
+.press cite{font-style:normal;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,15,15,.55)}
+
+/* Contact page extras */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.info-list{display:grid;gap:10px;margin-top:12px}
+.info-list div{display:flex;gap:12px;align-items:flex-start}
+.info-list i{color:var(--copper)}
+
+/* Footer */
+.site-footer{background:var(--ink);color:rgba(255,248,240,.72);border-top:1px solid var(--line);padding:28px 0 18px}
+.footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:24px}
+.footer-grid h4{color:var(--cream);font-family:"Cormorant Garamond",serif;font-size:1.05rem;margin:0 0 10px}
+.footer-grid a{color:rgba(255,248,240,.72);font-size:.9rem}
+.footer-grid a:hover{color:var(--cream)}
+.copy{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:rgba(255,248,240,.5)}
+
+/* Utilities */
+.pill{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;background:var(--cream-2);border:1px solid var(--line-dark);padding:6px 10px;border-radius:999px}
+.price{font-family:"Cormorant Garamond",serif;font-weight:600}
+.sep{height:1px;background:var(--line-dark)}
+
+/* Responsive */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-media{min-height:420px}
+  .chef-grid{grid-template-columns:1fr}
+  .chef-portrait img{height:460px}
+  .reserve-grid{grid-template-columns:1fr}
+  .press{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .course{grid-template-columns:64px 1fr 120px}
+}
+@media(max-width:720px){
+  .nav{position:fixed;inset:66px 0 auto 0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:18px var(--pad) 22px;gap:14px;border-bottom:1px solid var(--line);transform:translateY(-110%);opacity:0;pointer-events:none;transition:.25s}
+  .nav.open{transform:none;opacity:1;pointer-events:auto}
+  .burger{display:inline-flex}
+  .btn-reserve{display:none}
+  .hero-copy{padding:28px 20px}
+  .masonry{columns:1}
+  .press{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .course{grid-template-columns:56px 1fr;gap:12px}
+  .course img{grid-column:1 / -1;height:180px}
+  .course-price{text-align:left}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto !important;transition:none !important;animation:none !important}
+  .reveal{opacity:1;transform:none}
+  .plate-reveal{clip-path:none}
+}
+
+/* ---- conversion override: settled state ---- */
+.reveal { opacity: 1 !important; transform: none !important; }
+.plate-reveal { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+
+</style>
+<meta name="description" content="Chefer — chef portfolio and tasting kitchen. Seasonal plates, kitchen notes, private tables.">
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">Chefer <em>atelier</em></a>
+    <nav class="nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">Atelier</a>
+      <a href="menu.html">Tasting</a>
+      <a href="contact.html">Reserve</a>
+    </nav>
+    <a class="btn-reserve" href="contact.html">Reserve a table</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-media plate-reveal">
+      <img src="img/chefer/img/hero-1.jpg" alt="Signature dish">
+      <div class="hero-overlay">
+        <div class="smallcaps">Plate 01 — Tonight</div>
+        <h2>Coal, citrus, sea herbs</h2>
+      </div>
+    </div>
+    <div class="hero-copy reveal">
+      <div class="smallcaps eyebrow">Taste &middot; Memory &middot; Place</div>
+      <h1><strong>Taste</strong> <em>is</em> memory<br>given form.</h1>
+      <p class="lead">A small tasting kitchen. Eight seats. Ingredients walked to the door the same morning they are cooked. We write a new menu when the market tells us to.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="menu.html">View tasting menu</a>
+        <a class="btn-ghost" href="about.html">Meet the chef</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>8</strong><span>Seats per service</span></div>
+        <div><strong>5</strong><span>Courses, seasonal</span></div>
+        <div><strong>6pm</strong><span>Doors, Wed–Sat</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured plates strip -->
+<section class="section section-cream">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="smallcaps kicker">Tonight at the pass</div>
+      <h2 class="section-title">Three <em>plates</em> from this week.</h2>
+      <p class="section-sub">What came through the door, what the fire wanted, what the plate needed.</p>
+    </div>
+    <div class="masonry reveal">
+      <figure><img src="img/chefer/img/menu-1.jpg" alt="Plate"><figcaption><strong>Beetroot, sheep's curd</strong><span>Garden · Early spring</span></figcaption></figure>
+      <figure><img src="img/chefer/img/menu-3.jpg" alt="Plate"><figcaption><strong>Line fish, coastal herbs</strong><span>Day boat · Alder</span></figcaption></figure>
+      <figure><img src="img/chefer/img/menu-5.jpg" alt="Plate"><figcaption><strong>Pear, brown butter</strong><span>Orchard · Ending</span></figcaption></figure>
+      <figure><img src="img/chefer/img/menu-2.jpg" alt="Plate"><figcaption><strong>Hearth bread, cultured butter</strong><span>Milled today</span></figcaption></figure>
+      <figure><img src="img/chefer/img/menu-4.jpg" alt="Plate"><figcaption><strong>Mushroom, pine</strong><span>Woodland walk</span></figcaption></figure>
+      <figure><img src="img/chefer/img/menu-6.jpg" alt="Plate"><figcaption><strong>Chocolate, sea salt</strong><span>Small, dark</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Chef teaser -->
+<section class="section section-dark">
+  <div class="wrap chef-grid reveal">
+    <div class="chef-portrait plate-reveal">
+      <img src="img/chefer/img/team-1.jpg" alt="Chef portrait">
+      <div class="chef-badge"><img src="img/chefer/img/testimonial-1.jpg" alt=""><div><strong style="font-family:'Cormorant Garamond',serif;font-size:1rem">Chef &amp; Founder</strong><br><span style="font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6">At the stove since 2007</span></div></div>
+    </div>
+    <div>
+      <div class="smallcaps" style="color:var(--copper-2)">The kitchen</div>
+      <h2 class="section-title" style="color:var(--cream)">One room, <em>one table</em>,<br>no shortcuts.</h2>
+      <p class="quote">"We cook what we can carry. If it doesn't arrive before noon, it doesn't go on the plate that night."</p>
+      <ul class="bullets">
+        <li><i>—</i><span><strong>Market first:</strong> the menu is written after the walk, not before.</span></li>
+        <li><i>—</i><span><strong>Fire &amp; time:</strong> coal, embers, slow hands — not tricks.</span></li>
+        <li><i>—</i><span><strong>Eight seats:</strong> so we remember every name at the table.</span></li>
+      </ul>
+      <div style="margin-top:18px"><a class="btn-primary" href="about.html">The atelier story</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Press -->
+<section class="section section-cream">
+  <div class="wrap reveal">
+    <div class="smallcaps kicker">Press &amp; notes</div>
+    <h2 class="section-title">What was <em>said</em>.</h2>
+    <div class="press">
+      <blockquote><p>"A room that tastes like it listens."</p><cite>— Food Quarterly</cite></blockquote>
+      <blockquote><p>"The most honest plate in the city right now."</p><cite>— Weekend Review</cite></blockquote>
+      <blockquote><p>"Eight seats, zero pretence, all memory."</p><cite>— Dining Notes</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="brand" style="font-size:1.1rem">Chefer <em>atelier</em></div><p style="margin-top:8px;color:rgba(255,248,240,.55)">Eight seats. Seasonal tasting. Cooked that day.</p></div>
+      <div><h4>Visit</h4><p style="font-size:.9rem;color:rgba(255,248,240,.6)">14 Market Row<br>London — Wed to Sat, 6pm<br><a href="mailto:hello@chefer.example">hello@chefer.example</a></p></div>
+      <div><h4>Table</h4><p style="font-size:.9rem;color:rgba(255,248,240,.6)"><a href="menu.html">Tasting menu</a><br><a href="contact.html">Reserve</a><br><a href="about.html">Atelier</a></p></div>
+    </div>
+    <div class="copy"><span>© <span data-year>2026</span> Chefer Atelier</span><span>Taste, memory, place.</span></div>
+  </div>
+</footer>
+
+
+</body>
+</html>

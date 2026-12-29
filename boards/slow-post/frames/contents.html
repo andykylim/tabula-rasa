@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/libre-franklin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 920px; height: 600px; overflow: hidden; }
+body { font-family: "Fraunces", Georgia, serif; background: #faf6ee; color: #22343f; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; height: 600px; background: linear-gradient(to right, #fbf7ef 0%, #faf6ee 48%, #f6f0e2 52%, #faf6ee 100%); }
+.page { padding: 18px 32px 12px; }
+.page.left { border-right: 1px solid #ddd2bd; padding-left: 36px; }
+.page.right { padding-right: 36px; }
+.kicker { font-family: "Libre Franklin", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #b3392e; }
+h1 { font-size: 36px; font-weight: 620; letter-spacing: -0.015em; line-height: 1.05; margin: 4px 0 4px; }
+.sub { font-family: "Libre Franklin", sans-serif; font-size: 12px; font-weight: 400; line-height: 1.4; color: #51626d; margin-bottom: 2px; }
+h2 { font-family: "Libre Franklin", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #b3392e; margin: 8px 0 5px; border-top: 2px solid #22343f; padding-top: 5px; }
+.item { display: flex; gap: 12px; margin-bottom: 3px; }
+.pg { font-size: 19px; font-weight: 620; line-height: 1.1; color: #b3392e; min-width: 32px; font-variant-numeric: tabular-nums; }
+.item b { font-size: 13.8px; font-weight: 620; line-height: 1.2; display: block; }
+.item span { font-family: "Libre Franklin", sans-serif; font-size: 10.8px; font-weight: 400; color: #51626d; line-height: 1.32; display: block; margin-top: 1px; }
+.pic { height: 60px; overflow: hidden; margin-bottom: 6px; box-shadow: 0 1px 2px rgba(34,52,63,.08), 0 8px 24px rgba(34,52,63,.10); }
+.pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; display: block; }
+.caption { font-family: "Libre Franklin", sans-serif; font-size: 11px; font-weight: 400; line-height: 1.45; color: #51626d; }
+.folio { font-family: "Libre Franklin", sans-serif; font-size: 10.5px; font-weight: 500; color: #6b7a83; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+</style></head><body>
+<div class="spread">
+<div class="page left">
+<p class="kicker">Slow Post, Issue 07, Winter 2026</p>
+<h1>Contents</h1>
+<p class="sub">Quarterly, 64 pages. Everything in this issue, in the order you will meet it.</p>
+<h2>Front of book</h2>
+<div class="item"><div class="pg">5</div><div><b>Editor's letter</b><span>Margot Ellison on why this issue is about waiting, and why waiting is not wasted time.</span></div></div>
+<div class="item"><div class="pg">6</div><div><b>Dispatches</b><span>Your letters: a found postcard returned after 41 years, and a defence of the second class stamp.</span></div></div>
+<div class="item"><div class="pg">7</div><div><b>Postmarks</b><span>News from the postal world: rural rounds saved, a new sorting office, and the price of a stamp explained.</span></div></div>
+<div class="item"><div class="pg">9</div><div><b>The Essay: In praise of waiting</b><span>Ruth Calder argues that a letter's delay is not a flaw. It is the whole point.</span></div></div>
+<h2>Features</h2>
+<div class="item"><div class="pg">10</div><div><b>The last letter writers of the Hebrides</b><span>On islands where the ferry decides the post, Catriona MacLeod meets the people who still write every week.</span></div></div>
+<div class="item"><div class="pg">19</div><div><b>The night sorters of Mount Pleasant</b><span>Daniel Okafor spends a night inside London's great sorting office, where Christmas begins in November.</span></div></div>
+<div class="item"><div class="pg">26</div><div><b>Love, in pencil</b><span>Priya Shah reads the wartime letters held by the Postal Museum archive, many written to be read once and kept forever.</span></div></div>
+</div>
+<div class="page right">
+<div class="pic"><img src="img/writingdesk.jpg" alt="A fountain pen resting on a ruled notebook on a wooden desk"></div>
+<p class="caption">A fountain pen on a ruled notebook, ready for the next letter. The Writing Desk starts on page 49.</p>
+<h2>Features, continued</h2>
+<div class="item"><div class="pg">32</div><div><b>A pen for life</b><span>James Hartley visits the repairers who keep fountain pens writing long after their makers have gone.</span></div></div>
+<div class="item"><div class="pg">39</div><div><b>Wish you were here</b><span>Eleanor Brooks meets the new postcard collectors, who buy by the shoebox and send by the dozen.</span></div></div>
+<div class="item"><div class="pg">45</div><div><b>The paper maker, in conversation</b><span>Lucy Fenwick makes paper by hand in the Cotswolds. She talks pulp, patience and the perfect sheet.</span></div></div>
+<h2>Back of book</h2>
+<div class="item"><div class="pg">49</div><div><b>The Writing Desk</b><span>Our service department: how to choose writing paper, match an ink, and seal an envelope properly.</span></div></div>
+<div class="item"><div class="pg">52</div><div><b>Reviewed</b><span>A history of the British letter, a pocket fountain pen, and three papers put through their paces.</span></div></div>
+<div class="item"><div class="pg">54</div><div><b>Post Room Diary</b><span>Listings for winter: pen shows, writing circles, exhibitions and a letter writing night near you.</span></div></div>
+<div class="item"><div class="pg">57</div><div><b>Pen pals wanted</b><span>24 readers looking for a correspondent. Write to the Post Room and we will pass your letter on.</span></div></div>
+<div class="item"><div class="pg">64</div><div><b>The Last Page: The Letter I Never Sent</b><span>Thomas Reid finally writes to the brother he has not spoken to in thirty years.</span></div></div>
+<p class="folio">Slow Post 3 and 4, Contents, Winter 2026</p>
+</div>
+</div>
+</body></html>

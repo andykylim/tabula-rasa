@@ -1,0 +1,9 @@
+{
+  "palette": "frames/palette.preview.png",
+  "first-run": "frames/first-run.preview.png",
+  "home": "frames/home.preview.png",
+  "book": "frames/book.preview.png",
+  "match": "frames/match.preview.png",
+  "states": "frames/states.preview.png",
+  "dashboard": "frames/dashboard.preview.png"
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family:"Fraunces"; src:url("fonts/fraunces.woff2") format("woff2"); font-weight:100 900; }
+@font-face { font-family:"Inter"; src:url("fonts/inter.woff2") format("woff2"); font-weight:100 900; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter",sans-serif; background:#faf7f1; color:#262019; width:960px; height:540px; overflow:hidden; font-variant-numeric:tabular-nums; }
+.slide { position:relative; width:960px; height:540px; padding:44px 56px 40px; display:flex; flex-direction:column; background:linear-gradient(168deg,#fdfbf7 0%,#faf7f1 55%,#f4efe4 100%); }
+.kickrow { display:flex; justify-content:space-between; align-items:baseline; }
+.kicker { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#b3541e; }
+.slidenum { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#6f6455; }
+h1 { font-family:"Fraunces",serif; font-size:30px; font-weight:700; line-height:1.15; letter-spacing:-0.01em; color:#262019; margin-top:12px; max-width:848px; }
+.sub { font-size:13px; line-height:1.5; color:#6f6455; margin-top:8px; max-width:760px; }
+.evidence { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.takeaway { border-top:2px solid #b3541e; padding-top:10px; font-size:15px; font-weight:600; line-height:1.45; color:#262019; }
+.takeaway .tl { color:#b3541e; }
+.source { margin-top:8px; font-size:11px; line-height:1.4; color:#6f6455; }
+.stat { font-family:"Fraunces",serif; font-weight:700; color:#b3541e; letter-spacing:-0.02em; }
+table { border-collapse:collapse; width:100%; }
+
+body { background:#262019; }
+.tslide { position:relative; width:960px; height:540px; overflow:hidden; }
+.photo { position:absolute; inset:0; width:960px; height:540px; object-fit:cover; object-position:center 62%; }
+.scrim { position:absolute; inset:0; background:linear-gradient(to top, rgba(38,32,25,0.92) 0%, rgba(38,32,25,0.72) 38%, rgba(38,32,25,0.18) 68%, rgba(38,32,25,0.10) 100%); }
+.tcontent { position:absolute; inset:0; padding:44px 56px 40px; display:flex; flex-direction:column; }
+.kicker.light, .slidenum.light { color:rgba(255,255,255,0.7); }
+.tblock { margin-top:auto; max-width:720px; }
+.ttitle { font-family:"Fraunces",serif; font-size:46px; font-weight:700; line-height:1.12; letter-spacing:-0.01em; color:#ffffff; margin:0 0 14px; max-width:720px; }
+.tsub { font-size:17px; line-height:1.5; color:rgba(255,255,255,0.85); margin-bottom:16px; max-width:620px; }
+.tmeta { font-size:12px; line-height:1.6; color:rgba(255,255,255,0.7); }
+</style></head><body>
+
+<div class="tslide">
+<img class="photo" src="img/kitchen1.jpg" alt="">
+<div class="scrim"></div>
+<div class="tcontent">
+<div class="kickrow"><div class="kicker light">Board review</div><div class="slidenum light">Slide 1</div></div>
+<div class="tblock">
+<h1 class="ttitle">A second showroom in Ilkley: the decision before the board</h1>
+<p class="tsub">Prepared for the Northwind Kitchens board, the four partners who own the business.</p>
+<p class="tmeta">Date: 18 December 2026</p>
+<p class="tmeta">Owner: Eleanor Hart, Managing Director</p>
+<p class="tmeta">Status: For decision</p>
+</div>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560">
+<rect width="560" height="560" fill="#FFFFFF"/>
+<text x="36" y="52" font-family="Georgia,serif" font-size="24" font-weight="bold" fill="#2A1810">Clear space and minimum size</text>
+<text x="36" y="78" font-family="Arial,sans-serif" font-size="13" fill="#5C4033">The unit x is the height of the letter E in the wordmark, 28 units here.</text>
+<rect x="96" y="116" width="368" height="200" fill="none" stroke="#C75127" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="106" y="140" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#C75127">x</text>
+<text x="440" y="140" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#C75127">x</text>
+<text x="270" y="140" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#C75127">x on every side</text>
+<g transform="translate(140,150) scale(2.1875)"><path d="M32 5C46 5 56 18 56 32C56 46 46 59 32 59C18 59 8 46 8 32C8 18 18 5 32 5Z" fill="#C75127"/><path d="M32 15C35.5 20.5 39 24.5 39 30.5C39 36 36 39.5 32 39.5C28 39.5 25 36 25 30.5C25 24.5 28.5 20.5 32 15Z" fill="#F6EFE6"/></g>
+<text x="292" y="212" font-family="Georgia,serif" font-size="44" font-weight="bold" fill="#2A1810">Ember</text>
+<text x="294" y="238" font-family="Arial,sans-serif" font-size="11" letter-spacing="4" fill="#2A1810">ROASTERS</text>
+<text x="36" y="368" font-family="Arial,sans-serif" font-size="14" fill="#2A1810">Nothing enters the dashed box: no type, no edges, no other logos.</text>
+<text x="36" y="392" font-family="Arial,sans-serif" font-size="14" fill="#2A1810">If there is no room for the box, there is no room for the mark.</text>
+<rect x="36" y="420" width="488" height="104" rx="12" fill="#F6EFE6"/>
+<text x="56" y="448" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#2A1810">Minimum sizes, never smaller</text>
+<text x="56" y="474" font-family="Arial,sans-serif" font-size="13" fill="#2A1810">Primary lockup: 84 px wide on screen, 28 mm in print</text>
+<text x="56" y="496" font-family="Arial,sans-serif" font-size="13" fill="#2A1810">Symbol alone: 16 px on screen, 5 mm in print. Stacked lockup: 20 mm in print</text>
+</svg>

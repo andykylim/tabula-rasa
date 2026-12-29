@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Archivo, -apple-system, "Segoe UI", Arial, sans-serif; background: #ffffff; color: #2b2b28; height: 600px; padding: 22px 36px; }
+h1 { font-size: 21px; margin-bottom: 4px; }
+p.sub { font-size: 13px; color: #6f6a5e; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.spec { border: 1px solid #ddd6c8; border-radius: 8px; overflow: hidden; }
+.sample { height: 68px; }
+.body { padding: 9px 11px 11px; }
+.code { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #8a6d1f; }
+.name { font-size: 13.5px; font-weight: 700; margin: 2px 0 3px; line-height: 1.3; }
+.where { font-size: 12px; color: #5d564a; line-height: 1.45; min-height: 48px; }
+.bar { height: 7px; background: #efe9dc; border-radius: 4px; margin-top: 7px; }
+.bar i { display: block; height: 7px; border-radius: 4px; background: #b98d5e; }
+.prop { font-size: 11px; color: #6f6a5e; margin-top: 4px; }
+.oak { background: repeating-linear-gradient(93deg, #c49a68 0 22px, #bd9160 22px 25px, #cba26f 25px 48px); }
+.cream { background: #f3ecdc; }
+.sagepaint { background: #9db38a; }
+.sagetile { background: repeating-linear-gradient(0deg, #7d9b76 0 22px, #f3ecdc 22px 24px), repeating-linear-gradient(90deg, #7d9b76 0 22px, #f3ecdc 22px 24px); background-blend-mode: multiply; }
+.stone { background: repeating-linear-gradient(45deg, #d9d4c8 0 14px, #cfc9ba 14px 20px); }
+.black { background: #33322f; }
+.brass { background: linear-gradient(135deg, #c9a24d, #a37f2e 55%, #cdb267); }
+.terrazzo { background: #e8e2d2 radial-gradient(circle at 20% 40%, #b98d5e 0 3px, transparent 4px), radial-gradient(circle at 70% 60%, #7d9b76 0 3px, transparent 4px), radial-gradient(circle at 45% 80%, #8a8f93 0 2px, transparent 3px); }
+.leather { background: #a9805a; }
+.foot { margin-top: 16px; font-size: 12.5px; color: #5d564a; line-height: 1.55; }
+</style></head><body>
+<h1>Specification board</h1>
+<p class="sub">Every sample is named, coded, and tied to a room and a surface. The bar under each sample shows roughly how much of the room it covers, by what you see standing in it.</p>
+<div class="grid">
+  <div class="spec"><div class="sample oak"></div><div class="body"><div class="code">M1</div><div class="name">Engineered oak boards, oiled</div><div class="where">Cafe floor throughout, and the column wrap. Kitchen and WC get M8 instead.</div><div class="bar"><i style="width:92%"></i></div><div class="prop">About 30 percent of what you see</div></div></div>
+  <div class="spec"><div class="sample cream"></div><div class="body"><div class="code">M2</div><div class="name">Warm cream limewash</div><div class="where">All cafe walls above the tiling line, and the ceiling.</div><div class="bar"><i style="width:100%"></i></div><div class="prop">About 34 percent of what you see</div></div></div>
+  <div class="spec"><div class="sample sagepaint"></div><div class="body"><div class="code">M3</div><div class="name">Sage green paint, matt</div><div class="where">Counter front panels and the servery partition, cafe side.</div><div class="bar"><i style="width:38%"></i></div><div class="prop">About 12 percent of what you see</div></div></div>
+  <div class="spec"><div class="sample sagetile"></div><div class="body"><div class="code">M4</div><div class="name">Sage glazed tile, 100 by 100</div><div class="where">Splashback behind the back bar and around the pass, kitchen side of the partition.</div><div class="bar"><i style="width:26%"></i></div><div class="prop">About 8 percent of what you see</div></div></div>
+  <div class="spec"><div class="sample stone"></div><div class="body"><div class="code">M5</div><div class="name">Pale quartz worktop, 25 thick</div><div class="where">Counter top and back bar top, both at 900 high.</div><div class="bar"><i style="width:20%"></i></div><div class="prop">About 6 percent of what you see</div></div></div>
+  <div class="spec"><div class="sample black"></div><div class="body"><div class="code">M6</div><div class="name">Blackened steel</div><div class="where">Table and stool frames, shelf brackets, door handles.</div><div class="bar"><i style="width:14%"></i></div><div class="prop">About 4 percent of what you see</div></div></div>
+  <div class="spec"><div class="sample brass"></div><div class="body"><div class="code">M7</div><div class="name">Brushed brass</div><div class="where">Pendant shades inside, taps, the foot rail on the counter.</div><div class="bar"><i style="width:10%"></i></div><div class="prop">About 3 percent of what you see</div></div></div>
+  <div class="spec"><div class="sample terrazzo"></div><div class="body"><div class="code">M8</div><div class="name">Terrazzo tiles, 600 by 600</div><div class="where">Kitchen and WC floors, non slip, coved skirting in the kitchen.</div><div class="bar"><i style="width:9%"></i></div><div class="prop">About 3 percent of what you see</div></div></div>
+</div>
+<p class="foot">Banquette cushions in tan leathercloth to match the mood frame, wipeable, one 1,400 bench on the east wall. All paints low odour and water based, so the room can open a week after decorating.</p>
+</body></html>

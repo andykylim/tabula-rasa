@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer, large with newsletter · HyperUI (converted)</title>
+<!--
+  Converted for Canvas from markmead/hyperui, public/examples/marketing/footers/1.html
+  ("Large with newsletter", MIT). Conversion: Tailwind classes translated to
+  the plain CSS below, sized to the Canvas landscape preset (960 x 540) with
+  the footer filling the frame, the source's SVG wordmark replaced with the
+  name set as type, and its social icon set replaced with text links, so the
+  file stays small enough to read and adapt. Content is the source's own.
+  See SOURCES.md.
+-->
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #111827; background: #ffffff; -webkit-font-smoothing: antialiased; }
+footer { width: 960px; height: 540px; border-top: 1px solid #e5e7eb; background: #ffffff; padding: 48px 40px 32px; display: flex; flex-direction: column; }
+.top { display: grid; grid-template-columns: 400px 1fr; gap: 48px; }
+.wordmark { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #4f46e5; }
+.blurb { margin-top: 16px; font-size: 16px; line-height: 1.625; color: #4b5563; }
+form { margin-top: 24px; }
+form label { display: block; font-size: 14px; font-weight: 500; }
+.fields { margin-top: 8px; display: flex; gap: 12px; }
+input { flex: 1; min-width: 0; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 14px; font-size: 14px; color: #111827; }
+button { border: none; background: #4f46e5; color: #ffffff; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.links h2 { font-size: 14px; font-weight: 600; }
+.links ul { list-style: none; margin-top: 16px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.links a { font-size: 14px; color: #4b5563; text-decoration: none; }
+.links a:hover { color: #111827; }
+.bottom { margin-top: auto; border-top: 1px solid #e5e7eb; padding-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.copy { font-size: 14px; color: #6b7280; }
+.legal ul, .social ul { list-style: none; display: flex; gap: 16px; padding: 0; }
+.legal a, .social a { font-size: 14px; color: #4b5563; text-decoration: none; }
+.legal a:hover, .social a:hover { color: #111827; }
+.right { display: flex; align-items: center; gap: 32px; }
+</style>
+</head>
+<body>
+<footer>
+  <div class="top">
+    <div>
+      <p class="wordmark">Northwind</p>
+      <p class="blurb">Northwind helps small teams plan, track and invoice their work in one place.</p>
+      <form action="#">
+        <label for="footer-email">Get one email a month</label>
+        <div class="fields">
+          <input id="footer-email" type="email" autocomplete="email" required placeholder="you@company.com">
+          <button type="submit">Subscribe</button>
+        </div>
+      </form>
+    </div>
+    <div class="links">
+      <nav aria-labelledby="f-product">
+        <h2 id="f-product">Product</h2>
+        <ul>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-resources">
+        <h2 id="f-resources">Resources</h2>
+        <ul>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Templates</a></li>
+          <li><a href="#">Help centre</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="bottom">
+    <p class="copy">&copy; 2026 Northwind Traders Ltd. All rights reserved.</p>
+    <div class="right">
+      <nav class="legal" aria-label="Legal">
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </nav>
+      <div class="social">
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

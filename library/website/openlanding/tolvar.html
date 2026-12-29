@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolvar Earthworks · OpenLandingPage (rebuilt)</title>
+<!--
+  Rebuilt for Canvas from OpenLandingPage, "Tolvar Earthworks"
+  (github.com/Famanias/openlanding.page, commit
+  7ca8ba68638fdd6532c12222d60547858df0c97e), MIT, following the template's
+  published rebuild prompt (openlanding.page/copy/tolvar-prompt.md) as a
+  static page: the four service tabs are laid out as four panels, the job log
+  shows a selection of its tickets, and the estimate form is present but
+  inert. The hero photograph is a stock photo of an excavator at dusk found
+  through image search (source: tradesourceire.ie), stored locally at
+  img/tolvar/hero.jpg. Fonts are local files in this library's
+  openlanding/fonts folder. The words are the template's own demo content:
+  a board built from this template replaces all of them with its subject's
+  own. See SOURCES.md in this folder.
+-->
+<style>
+@font-face { font-family: 'Sofia Sans Extra Condensed'; font-style: normal; font-weight: 800; src: url(fonts/SofiaSansExtraCondensed-800.woff2) format('woff2'); }
+@font-face { font-family: 'Sofia Sans Extra Condensed'; font-style: normal; font-weight: 900; src: url(fonts/SofiaSansExtraCondensed-900.woff2) format('woff2'); }
+@font-face { font-family: 'Work Sans'; font-style: normal; font-weight: 400; src: url(fonts/WorkSans-400.woff2) format('woff2'); }
+@font-face { font-family: 'Work Sans'; font-style: normal; font-weight: 500; src: url(fonts/WorkSans-500.woff2) format('woff2'); }
+@font-face { font-family: 'Work Sans'; font-style: normal; font-weight: 600; src: url(fonts/WorkSans-600.woff2) format('woff2'); }
+@font-face { font-family: 'B612 Mono'; font-style: normal; font-weight: 400; src: url(fonts/B612Mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'B612 Mono'; font-style: normal; font-weight: 700; src: url(fonts/B612Mono-700.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+:root { --diesel:#1B1A17; --lime:#ECE7DC; --chalk:#F8F5EE; --blade:#F2B31B; --topsoil:#2F261E; --gravel:#6A645A; --locate:#1F5FA8; }
+body { font-family: "Work Sans", sans-serif; font-size: 16.5px; line-height: 1.55; color: var(--diesel); background: var(--lime); }
+.cond { font-family: "Sofia Sans Extra Condensed", sans-serif; text-transform: uppercase; }
+.mono { font-family: "B612 Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+.level { height: 10px; background: var(--diesel); position: relative; }
+.level i { position: absolute; left: 38%; top: 2px; width: 44px; height: 6px; background: var(--blade); border-radius: 3px; }
+header.bar { display: flex; align-items: center; gap: 28px; padding: 16px clamp(18px,4vw,56px); background: var(--lime); border-bottom: 2px solid var(--diesel); flex-wrap: wrap; }
+.mark { display: flex; align-items: center; gap: 12px; }
+.mark .word { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; font-size: 30px; letter-spacing: 0.04em; line-height: 0.9; }
+.mark .word small { display: block; font-size: 11px; letter-spacing: 0.52em; font-weight: 800; }
+nav.main { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
+nav.main a { color: var(--diesel); text-decoration: none; font-weight: 600; }
+.phone { background: var(--diesel); color: var(--chalk); padding: 10px 16px; font-family: "B612 Mono", monospace; font-size: 14px; }
+.btn { display: inline-block; font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 19px; padding: 12px 26px; background: var(--blade); color: var(--diesel); text-decoration: none; border: 2px solid var(--diesel); }
+.btn.dark { background: var(--diesel); color: var(--chalk); }
+.hero { background: var(--diesel); color: var(--chalk); padding: 56px clamp(18px,4vw,56px) 0; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: end; }
+.hero h1 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 7.6vw, 118px); line-height: 0.92; }
+.hero h1 .y { color: var(--blade); }
+.hero .lede { max-width: 32em; margin: 20px 0 26px; color: color-mix(in srgb, var(--chalk) 82%, transparent); }
+.hero .photo { position: relative; }
+.hero .photo img { display: block; width: 100%; height: 100%; object-fit: cover; outline: 2px dashed var(--chalk); outline-offset: -14px; }
+.tag { position: absolute; top: 16px; left: 16px; background: var(--blade); color: var(--diesel); padding: 6px 12px; font-family: "B612 Mono", monospace; font-size: 12px; text-transform: uppercase; }
+.tickets { display: flex; gap: 14px; margin: 26px 0 34px; flex-wrap: wrap; }
+.ticket { border: 2px dashed color-mix(in srgb, var(--chalk) 55%, transparent); padding: 10px 16px; font-family: "B612 Mono", monospace; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.grade { height: 8px; background: var(--blade); margin: 0 calc(-1 * clamp(18px,4vw,56px)); }
+.ticker { background: var(--blade); color: var(--diesel); overflow: hidden; white-space: nowrap; padding: 10px 0; border-bottom: 2px solid var(--diesel); }
+.ticker span { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 20px; letter-spacing: 0.05em; }
+section.blk { padding: 64px clamp(18px,4vw,56px); }
+h2.big { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(38px, 4.6vw, 64px); line-height: 0.95; margin: 10px 0 14px; }
+.panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+.panel { background: var(--chalk); border: 2px solid var(--diesel); padding: 22px; }
+.panel .verb { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; margin: 6px 0 8px; }
+.panel ul { list-style: none; margin-top: 12px; display: grid; gap: 5px; color: var(--gravel); font-size: 15px; }
+.panel .kind { display: inline-block; background: var(--diesel); color: var(--blade); padding: 3px 10px; }
+.panel.pipe .kind { background: var(--locate); color: #fff; }
+.log { background: var(--topsoil); color: var(--chalk); }
+.log .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+.job { border: 2px dashed color-mix(in srgb, var(--chalk) 45%, transparent); padding: 16px; }
+.job .no { color: var(--blade); }
+.job h3 { font-family: "Sofia Sans Extra Condensed", sans-serif; text-transform: uppercase; font-size: 22px; margin: 6px 0 4px; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.chip { border: 2px solid var(--diesel); padding: 6px 14px; font-family: "B612 Mono", monospace; font-size: 12px; text-transform: uppercase; background: var(--chalk); }
+.chip.on { background: var(--blade); }
+table.fleet { width: 100%; border-collapse: collapse; margin-top: 24px; background: var(--chalk); border: 2px solid var(--diesel); }
+table.fleet th, table.fleet td { text-align: left; padding: 11px 14px; border-bottom: 1px solid color-mix(in srgb, var(--diesel) 20%, transparent); }
+table.fleet th { font-family: "B612 Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
+.stat { background: var(--chalk); border: 2px solid var(--diesel); padding: 20px; }
+.stat .n { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; font-size: 54px; }
+.crew { background: var(--diesel); color: var(--chalk); }
+.crew .job2 { border: 2px solid color-mix(in srgb, var(--chalk) 40%, transparent); padding: 20px 22px; margin-top: 14px; }
+form.est { background: var(--chalk); border: 2px solid var(--diesel); padding: 26px; display: grid; gap: 14px; max-width: 640px; margin-top: 24px; }
+form.est input, form.est textarea { font: inherit; padding: 11px 13px; border: 2px solid var(--diesel); background: #fff; border-radius: 2px; }
+footer.foot { background: var(--topsoil); color: var(--chalk); padding: 48px clamp(18px,4vw,56px) 30px; }
+footer.foot .huge { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(48px, 8vw, 120px); line-height: 0.9; color: var(--blade); }
+@media (max-width: 900px) { .hero-grid, .panels, .log .grid, .stats { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="level"><i></i></div>
+<header class="bar">
+  <div class="mark">
+    <svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><rect x="0" y="18" width="44" height="8" fill="#1B1A17"/><rect x="6" y="26" width="12" height="8" fill="#1B1A17"/><rect x="26" y="8" width="12" height="10" fill="#F2B31B" stroke="#1B1A17" stroke-width="2"/></svg>
+    <div class="word">TOLVAR<small>EARTHWORKS</small></div>
+  </div>
+  <nav class="main"><a href="#work">The work</a><a href="#log">Job log</a><a href="#yard">The yard</a><a href="#about">About</a><a href="#crew">Crew</a></nav>
+  <span class="phone">(218) 555-0142</span>
+  <a class="btn" href="#estimate">Free estimate</a>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="mono" style="color:var(--blade)">Excavating · Grading · Hauling · Est. 2002</p>
+      <h1>Dig it right.<br><span class="y">Move it once.</span></h1>
+      <p class="lede">Family-run excavating, grading and hauling out of Aitkin, Minnesota. Owner-operator Dale Tolvar bids it, runs it and stands behind it. Dirt only moves four ways, and we do all four.</p>
+      <p><a class="btn" href="#estimate">Free estimate</a> <a class="btn dark" href="#work">See the work</a></p>
+      <div class="tickets"><span class="ticket">Free estimates</span><span class="ticket">Licensed &amp; insured</span><span class="ticket">Call before you dig: 811</span></div>
+    </div>
+    <div class="photo"><img src="img/tolvar/hero.jpg" alt="Excavator at work at dusk"><span class="tag">Job 214 · Cut · Basement dig</span></div>
+  </div>
+  <div class="grade"></div>
+</section>
+
+<div class="ticker"><span>Basements · Footers · Piers · Ponds · Demolition · Clearing · Building pads · Terraces · Yard grades · Top soil · Rock walls · Water lines · Storm drains · Utilities · Drainage · Hauling · Trucking · Dirt work · Concrete ·&nbsp;</span></div>
+
+<section class="blk" id="work">
+  <p class="mono">The work</p>
+  <h2 class="big">Dirt only moves four ways.</h2>
+  <p style="max-width:36em">Every job is one of four kinds of dirt moving. The estimate form asks the same question, so the ticket is written right the first time.</p>
+  <div class="panels">
+    <div class="panel"><span class="kind mono">Cut</span><div class="verb">Dig it out.</div><p>Ground that has to go somewhere else starts here.</p><ul><li>Basements</li><li>Footers</li><li>Piers</li><li>Ponds &amp; waterfalls</li><li>Demolition</li><li>Clearing</li></ul></div>
+    <div class="panel"><span class="kind mono">Fill</span><div class="verb">Build it up.</div><p>Ground that has to be higher, flatter or stronger.</p><ul><li>Building pads</li><li>Terraces</li><li>Yard grades</li><li>Top soil</li><li>Rock walls</li><li>Excavating &amp; grading</li></ul></div>
+    <div class="panel pipe"><span class="kind mono">Pipe</span><div class="verb">Lay it in.</div><p>What runs under the ground, marked in blue before we dig.</p><ul><li>Water lines</li><li>Storm drains</li><li>Underground utilities</li><li>Drainage improvements</li></ul></div>
+    <div class="panel"><span class="kind mono">Haul</span><div class="verb">Truck it.</div><p>Dirt, rock and rubble, in or out, by the load.</p><ul><li>Hauling</li><li>Trucking services</li><li>Dirt work</li><li>Concrete</li></ul></div>
+  </div>
+</section>
+
+<section class="blk log" id="log">
+  <p class="mono" style="color:var(--blade)">Job log</p>
+  <h2 class="big">Recent tickets.</h2>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Cut</span><span class="chip">Fill</span><span class="chip">Pipe</span><span class="chip">Haul</span><span class="chip">Built on it</span></div>
+  <div class="grid">
+    <div class="job"><span class="mono no">No. 214 · Cut</span><h3>Basement dig, Lake Mille Lacs</h3><p>380 yards out, footers trenched the same week.</p></div>
+    <div class="job"><span class="mono no">No. 209 · Fill</span><h3>Building pad, Aitkin</h3><p>Pad built up 900mm and compacted in lifts.</p></div>
+    <div class="job"><span class="mono no">No. 205 · Pipe</span><h3>Storm drain, Main Street</h3><p>Two runs, four catch basins, road patched.</p></div>
+    <div class="job"><span class="mono no">No. 198 · Haul</span><h3>Demolition haul-out</h3><p>22 loads to the county site in three days.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="yard">
+  <p class="mono">The yard</p>
+  <h2 class="big">We own the iron.</h2>
+  <table class="fleet">
+    <tr><th>Qty</th><th>Unit</th><th>Size</th><th>What it does</th></tr>
+    <tr><td>2</td><td>Excavator</td><td>20 t / 8 t</td><td>Digging, trenching, demolition</td></tr>
+    <tr><td>1</td><td>Dozer</td><td>D6 class</td><td>Grading pads and yards to level</td></tr>
+    <tr><td>3</td><td>Dump truck</td><td>14 yd</td><td>Hauling dirt, rock and rubble</td></tr>
+    <tr><td>2</td><td>Skid steer</td><td>With forks and auger</td><td>Tight sites, piers, finish work</td></tr>
+    <tr><td>2</td><td>Compactor</td><td>Padfoot / smooth</td><td>Fill compacted in lifts</td></tr>
+  </table>
+</section>
+
+<section class="blk" id="about" style="padding-top:0">
+  <p class="mono">About</p>
+  <h2 class="big">Twenty-five years in the seat.</h2>
+  <p style="max-width:38em">Dale Tolvar started with one machine and a borrowed trailer in 2002. The company is still small on purpose: the person who bids your job is the person in the cab, and the ticket says what was moved, where it went, and what it cost.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">25</div><p>Years in the seat</p></div>
+    <div class="stat"><div class="n">20</div><p>Kinds of work</p></div>
+    <div class="stat"><div class="n">10</div><p>Machines in the yard</p></div>
+    <div class="stat"><div class="n">3</div><p>Counties covered</p></div>
+  </div>
+</section>
+
+<section class="blk crew" id="crew">
+  <p class="mono" style="color:var(--blade)">Crew</p>
+  <h2 class="big">Three seats open.</h2>
+  <div class="job2"><h3 class="cond" style="font-size:26px">Laborer</h3><p>Grade checking, pipe laying, site work. Licence to drive required; we train the rest.</p></div>
+  <div class="job2"><h3 class="cond" style="font-size:26px">Operator</h3><p>Excavator and dozer time, finish grading to tolerance. Five years in a cab, references checked.</p></div>
+  <div class="job2"><h3 class="cond" style="font-size:26px">Foreman</h3><p>Runs the ticket, the crew and the call to the customer. Paid weekly, winter work guaranteed.</p></div>
+</section>
+
+<section class="blk" id="estimate">
+  <p class="mono">Estimate</p>
+  <h2 class="big">Get it quoted.</h2>
+  <p>4410 Tamarack Pit Road, Aitkin, MN 56431 · (218) 555-0142 · Open Mon to Fri, 7:00 to 17:00. Call 811 before any dig, ours included.</p>
+  <form class="est" onsubmit="return false">
+    <div class="chips" style="margin:0"><span class="chip on">Cut</span><span class="chip">Fill</span><span class="chip">Pipe</span><span class="chip">Haul</span></div>
+    <input type="text" placeholder="First name" aria-label="First name">
+    <input type="text" placeholder="Last name" aria-label="Last name">
+    <input type="email" placeholder="Email" aria-label="Email">
+    <input type="tel" placeholder="Mobile phone" aria-label="Mobile phone">
+    <textarea rows="3" placeholder="Tell us about the job" aria-label="Comments"></textarea>
+    <p><a class="btn" href="#estimate">Write the ticket</a></p>
+  </form>
+</section>
+
+<footer class="foot">
+  <div class="huge">Move it once.</div>
+  <p class="mono" style="margin-top:18px">Tolvar Earthworks · Aitkin, Minnesota · (218) 555-0142</p>
+  <p style="margin-top:8px; color:color-mix(in srgb, var(--chalk) 70%, transparent)">Tolvar Earthworks is a fictional company, drawn for a template.</p>
+</footer>
+</body>
+</html>

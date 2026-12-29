@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family:"Fraunces"; src:url("fonts/fraunces.woff2") format("woff2"); font-weight:100 900; }
+@font-face { font-family:"Inter"; src:url("fonts/inter.woff2") format("woff2"); font-weight:100 900; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter",sans-serif; background:#faf7f1; color:#262019; width:960px; height:540px; overflow:hidden; font-variant-numeric:tabular-nums; }
+.slide { position:relative; width:960px; height:540px; padding:44px 56px 40px; display:flex; flex-direction:column; background:linear-gradient(168deg,#fdfbf7 0%,#faf7f1 55%,#f4efe4 100%); }
+.kickrow { display:flex; justify-content:space-between; align-items:baseline; }
+.kicker { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#b3541e; }
+.slidenum { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#6f6455; }
+h1 { font-family:"Fraunces",serif; font-size:30px; font-weight:700; line-height:1.15; letter-spacing:-0.01em; color:#262019; margin-top:12px; max-width:848px; }
+.sub { font-size:13px; line-height:1.5; color:#6f6455; margin-top:8px; max-width:760px; }
+.evidence { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.takeaway { border-top:2px solid #b3541e; padding-top:10px; font-size:15px; font-weight:600; line-height:1.45; color:#262019; }
+.takeaway .tl { color:#b3541e; }
+.source { margin-top:8px; font-size:11px; line-height:1.4; color:#6f6455; }
+.stat { font-family:"Fraunces",serif; font-weight:700; color:#b3541e; letter-spacing:-0.02em; }
+table { border-collapse:collapse; width:100%; }
+
+.bignum { display:flex; gap:48px; align-items:center; }
+.left { width:48%; }
+.bigstat { font-size:84px; line-height:1; }
+.biglabel { font-size:15px; font-weight:600; color:#262019; margin-top:10px; }
+.right { width:52%; }
+.rintro { font-size:15.5px; line-height:1.5; color:#262019; margin-bottom:16px; }
+.yrow { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.ylab { width:52px; font-size:14px; font-weight:600; }
+.track { flex:1; }
+.fill { height:26px; background:#7d8b6f; border-radius:0 6px 6px 0; }
+.yval { width:76px; font-size:15px; font-weight:700; }
+</style></head><body>
+
+<div class="slide">
+<div class="kickrow"><div class="kicker">The Ilkley case</div><div class="slidenum">Slide 10</div></div>
+<h1>Ilkley breaks even at 31 orders a year and pays back its opening costs in 14 months</h1>
+<div class="evidence">
+<div class="bignum">
+<div class="left">
+<div class="stat bigstat">31 orders</div>
+<div class="biglabel">a year is the break even line for Ilkley</div>
+</div>
+<div class="right">
+<p class="rintro">Forecast Ilkley orders by year, against the break even line of 31 orders a year.</p>
+<div class="yrow"><div class="ylab">Year 1</div><div class="track"><div class="fill" style="width:70%"></div></div><div class="yval">52 orders</div></div>
+<div class="yrow"><div class="ylab">Year 2</div><div class="track"><div class="fill" style="width:86%"></div></div><div class="yval">64 orders</div></div>
+<div class="yrow"><div class="ylab">Year 3</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="yval">74 orders</div></div>
+</div>
+</div>
+</div>
+<div class="takeaway"><span class="tl">Takeaway:</span> at the average order value of £17,400 and a gross margin of 41 per cent, each order contributes £7,134. The first year forecast of 52 orders gives a trading surplus of £153,000.</div>
+<div class="source">Source: Ilkley forecast, December 2026, based on Harrogate conversion rates and the Ilkley catchment study.</div>
+</div>
+
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ, chevron accordions · HyperUI (converted)</title>
+<!--
+  Converted for Canvas from markmead/hyperui, public/examples/marketing/faqs/1.html
+  ("Base with chevrons", MIT). Conversion: Tailwind classes translated to the
+  plain CSS below, sized to the Canvas wide preset (920 x 600). The pattern
+  is native details and summary, so it works with no script. The source's
+  lorem ipsum is replaced with sample questions for Northwind, the fictional
+  product used across the HyperUI examples; on a real board these are the
+  board subject's own questions, answered in its own words. See SOURCES.md.
+-->
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #111827; background: #ffffff; -webkit-font-smoothing: antialiased; }
+.frame { width: 920px; height: 600px; display: flex; align-items: center; justify-content: center; padding: 32px; }
+.stack { width: 100%; max-width: 768px; display: flex; flex-direction: column; gap: 16px; }
+details { border: none; }
+summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 1px solid #f3f4f6; background: #f9fafb; border-radius: 6px; padding: 16px; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary h2 { font-size: 18px; font-weight: 500; }
+summary svg { width: 20px; height: 20px; flex: none; transition: transform 0.3s; }
+details[open ] summary svg { transform: rotate(180deg); }
+details p { padding: 16px 16px 0; font-size: 16px; line-height: 1.625; color: #111827; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="stack">
+    <details open>
+      <summary><h2>How long does it take to set Northwind up?</h2><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
+      <p>Most teams are set up in one sitting. Create the workspace, invite the team, and import open projects from a spreadsheet. Nothing needs installing, and the first invoice can go out the same day.</p>
+    </details>
+    <details>
+      <summary><h2>Can I try it before paying?</h2><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
+      <p>Yes. The free trial runs for 14 days with every feature on, and no card is asked for up front. If you do nothing, the workspace simply pauses at the end of the trial.</p>
+    </details>
+    <details>
+      <summary><h2>What happens to our data if we cancel?</h2><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
+      <p>You can export everything, projects, timesheets and invoices, as spreadsheets at any time, including after cancelling. Exports stay available for 90 days, then the workspace is deleted.</p>
+    </details>
+    <details>
+      <summary><h2>Do you offer discounts for small teams?</h2><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
+      <p>Teams of five or fewer pay the Starter price per person with every Pro feature included for the first year. Registered charities and nonprofits get a further 30 percent off any plan.</p>
+    </details>
+  </div>
+</div>
+</body>
+</html>

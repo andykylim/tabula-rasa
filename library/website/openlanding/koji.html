@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KŌJI · OpenLandingPage (rebuilt)</title>
+<!--
+  Rebuilt for Canvas from OpenLandingPage, "KŌJI"
+  (github.com/Famanias/openlanding.page, commit
+  7ca8ba68638fdd6532c12222d60547858df0c97e), MIT, following the template's
+  published rebuild prompt (openlanding.page/copy/koji-prompt.md) as a
+  static page. The prompt's centrepieces are interactive, a drag-to-rotate
+  3D dish and a scroll-scrubbed film of five dishes; both stay upstream, and
+  this frame carries the design, the words and the still photograph of the
+  dish (found through image search, source rollinporcelain.com, stored
+  locally at img/koji/dish.jpg). Board-marked concrete is drawn in CSS
+  exactly as the prompt specifies. Fonts are local files in this library's
+  openlanding/fonts folder. The words are the template's own demo content:
+  a board built from this template replaces all of them with its subject's
+  own. See SOURCES.md in this folder.
+-->
+<style>
+@font-face { font-family: 'Dela Gothic One'; font-style: normal; font-weight: 400; src: url(fonts/DelaGothicOne-400.woff2) format('woff2'); }
+@font-face { font-family: 'Zen Kaku Gothic New'; font-style: normal; font-weight: 500; src: url(fonts/ZenKakuGothicNew-500.woff2) format('woff2'); }
+@font-face { font-family: 'Zen Kaku Gothic New'; font-style: normal; font-weight: 700; src: url(fonts/ZenKakuGothicNew-700.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; src: url(fonts/DMMono-400.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; src: url(fonts/DMMono-500.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+:root { --sumi:#1A1918; --shadow:#4A4743; --beton:#8E8A83; --washi:#EDEAE4; --shu:#C8331F; }
+body { font-family: "Zen Kaku Gothic New", sans-serif; font-size: 16.5px; line-height: 1.6; color: var(--washi); background: var(--sumi); }
+.gothic { font-family: "Dela Gothic One", sans-serif; }
+.mono { font-family: "DM Mono", monospace; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.12em; }
+.concrete { background-color: var(--beton); background-image: repeating-linear-gradient(to bottom, transparent 0 59px, rgba(26,25,24,0.16) 59px 60px); color: var(--sumi); }
+.concrete-dark { background-color: var(--shadow); background-image: repeating-linear-gradient(to bottom, transparent 0 59px, rgba(26,25,24,0.25) 59px 60px); }
+header.bar { position: sticky; top: 0; z-index: 5; height: 72px; display: flex; align-items: stretch; justify-content: space-between; background: var(--sumi); border-bottom: 3px solid var(--sumi); }
+.brand { display: flex; align-items: center; gap: 13px; padding: 0 22px; }
+.hanko { width: 40px; height: 40px; background: var(--shu); border-radius: 7px; display: grid; place-items: center; color: var(--washi); font-family: "Dela Gothic One", sans-serif; font-size: 21px; box-shadow: inset 0 0 0 2px var(--shu), inset 0 0 0 4px var(--washi); }
+.brand .wm { font-family: "Dela Gothic One", sans-serif; font-size: 23px; }
+.brand .wm b { color: var(--shu); font-weight: 400; }
+nav.noren { display: flex; }
+nav.noren a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 20px; background: var(--shadow); color: var(--washi); text-decoration: none; border-bottom: 4px solid var(--shu); border-left: 2px solid var(--sumi); }
+nav.noren a .k { font-family: "Dela Gothic One", sans-serif; font-size: 17px; }
+nav.noren a .e { font-family: "DM Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; }
+.hero { position: relative; padding: 84px clamp(20px,5vw,76px) 0; overflow: hidden; }
+.hero .ghost { position: absolute; top: 8px; right: 4vw; font-family: "Dela Gothic One", sans-serif; font-size: clamp(120px, 17vw, 240px); color: var(--washi); opacity: 0.13; line-height: 1; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; position: relative; }
+h1.word { font-family: "Dela Gothic One", sans-serif; font-size: clamp(76px, 11vw, 168px); line-height: 1; }
+h1.word b { color: var(--shu); font-weight: 400; }
+.hero p.lead { max-width: 30em; margin: 22px 0 28px; color: color-mix(in srgb, var(--washi) 85%, transparent); }
+.btn { display: inline-block; background: var(--shu); color: var(--washi); font-family: "DM Mono", monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; padding: 16px 30px; text-decoration: none; }
+.hero .dish img { display: block; width: 100%; border: 3px solid var(--shadow); }
+.strip { background: var(--shu); color: var(--washi); margin-top: 64px; padding: 13px clamp(20px,5vw,76px); font-family: "DM Mono", monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; display: flex; gap: 26px; flex-wrap: wrap; }
+section.blk { padding: 72px clamp(20px,5vw,76px); }
+h2.big { font-family: "Dela Gothic One", sans-serif; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.15; margin: 10px 0 18px; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+.pillar { border: 3px solid var(--sumi); padding: 26px; background: color-mix(in srgb, var(--washi) 22%, var(--beton)); }
+.pillar .kanji { font-family: "Dela Gothic One", sans-serif; font-size: 74px; line-height: 1.1; }
+.pillar h3 { font-family: "Dela Gothic One", sans-serif; font-size: 21px; margin: 8px 0 6px; }
+.menu-card { background: var(--washi); color: var(--sumi); padding: 34px; max-width: 760px; margin-top: 30px; }
+.menu-card .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid color-mix(in srgb, var(--sumi) 25%, transparent); }
+.menu-card .row .grp { font-family: "Dela Gothic One", sans-serif; }
+.facts { display: grid; gap: 0; max-width: 640px; margin-top: 22px; }
+.facts div { display: flex; justify-content: space-between; padding: 11px 2px; border-bottom: 3px solid var(--sumi); }
+.quote { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.45; border-left: 6px solid var(--shu); padding-left: 26px; max-width: 26em; }
+.reserve-card { background: var(--washi); color: var(--sumi); padding: 30px; box-shadow: 10px 10px 0 var(--sumi); max-width: 560px; }
+.reserve-card label { display: grid; gap: 6px; margin-bottom: 14px; }
+.reserve-card input, .reserve-card select { font: inherit; padding: 11px 13px; border: 3px solid var(--sumi); background: #fff; border-radius: 0; }
+footer.foot { border-top: 6px solid var(--shu); padding: 44px clamp(20px,5vw,76px); display: flex; gap: 26px; flex-wrap: wrap; justify-content: space-between; }
+@media (max-width: 900px) { .hero-grid, .pillars { grid-template-columns: 1fr; } nav.noren a .e { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="hanko">麹</span><span class="wm">K<b>Ō</b>JI <span style="font-size:15px">麹</span></span></div>
+  <nav class="noren">
+    <a href="#kitchen"><span class="k">厨房</span><span class="e">Kitchen</span></a>
+    <a href="#omakase"><span class="k">献立</span><span class="e">Omakase</span></a>
+    <a href="#building"><span class="k">塔</span><span class="e">Building</span></a>
+    <a href="#chef"><span class="k">板前</span><span class="e">Chef</span></a>
+    <a href="#reserve"><span class="k">予約</span><span class="e">Reserve</span></a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="ghost">麹</div>
+  <div class="hero-grid">
+    <div>
+      <p class="mono" style="color:var(--beton)">Fermentation kitchen · 麹 · Est. 1972 tower</p>
+      <h1 class="word">K<b>Ō</b>JI</h1>
+      <p class="lead">Eleven courses built on kōji, miso and shio, served at one concrete counter on the fourteenth floor of a Metabolist tower.</p>
+      <a class="btn" href="#reserve">Reserve a seat</a>
+    </div>
+    <div class="dish"><img src="img/koji/dish.jpg" alt="Nigiri on dark stoneware against concrete"><p class="mono" style="color:var(--beton); margin-top:10px">The dish, as served · the turning plate stays in the live template</p></div>
+  </div>
+  <div class="strip"><span>Open 18:00–23:00</span><span>11 courses</span><span>12 seats</span><span>B1–14F</span><span>Tower 1972</span><span>Ginza</span></div>
+</section>
+
+<section class="blk concrete" id="kitchen">
+  <p class="mono">厨房 · The kitchen</p>
+  <h2 class="big">Fermentation is the kitchen.</h2>
+  <p style="max-width:36em">Nothing here is cooked first and flavoured later. The flavour is grown: rice inoculated with kōji, soybeans aged into miso, brine and time doing the work that heat does elsewhere.</p>
+  <div class="pillars">
+    <div class="pillar"><div class="kanji">麹</div><h3>Kōji</h3><p>The mould that starts everything: rice, barley and soy, bloomed in the cedar room off the kitchen.</p></div>
+    <div class="pillar"><div class="kanji">味噌</div><h3>Miso</h3><p>Four ages on the shelf, from three months to three years. The glaze on tonight's dish is the oldest.</p></div>
+    <div class="pillar"><div class="kanji">塩</div><h3>Shio</h3><p>Salt, and salt water. Shio-kōji cures the fish for exactly as long as the fish asks for.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="omakase">
+  <p class="mono" style="color:var(--beton)">献立 · Omakase</p>
+  <h2 class="big">Eleven courses. One counter.</h2>
+  <div class="menu-card">
+    <div class="row"><span class="grp">Autumn menu</span><span class="mono">¥38,000 · per seat</span></div>
+    <div class="row"><span><span class="grp">先付</span> Sakizuke</span><span class="mono">Courses 01–02</span></div>
+    <div class="row"><span><span class="grp">向付</span> Mukōzuke</span><span class="mono">Courses 03–04</span></div>
+    <div class="row"><span><span class="grp">焼物</span> Yakimono</span><span class="mono">Courses 05–06</span></div>
+    <div class="row"><span><span class="grp">煮物</span> Nimono</span><span class="mono">Courses 07–09</span></div>
+    <div class="row"><span><span class="grp">食事</span> Shokuji</span><span class="mono">Courses 10–11</span></div>
+  </div>
+</section>
+
+<section class="blk" id="building" style="background:var(--washi); color:var(--sumi)">
+  <p class="mono" style="color:var(--shadow)">塔 · The building</p>
+  <h2 class="big">A tower built to be rebuilt.</h2>
+  <p style="max-width:36em">The tower went up in 1972 on the Metabolist idea: a permanent core, with capsules plugged in and replaced as they wear out. The restaurant is one capsule that has never been replaced. The concrete is board-marked, the window is a porthole, and the counter was poured in place.</p>
+  <div class="facts mono">
+    <div><span>Built</span><span>1972</span></div>
+    <div><span>Floor</span><span>14 of 14</span></div>
+    <div><span>Counter</span><span>Cast concrete, 6.4 m</span></div>
+    <div><span>Seats</span><span>12, one row</span></div>
+  </div>
+</section>
+
+<section class="blk" id="chef">
+  <p class="mono" style="color:var(--beton)">板前 · The chef</p>
+  <h2 class="big">Ren Ishikawa.</h2>
+  <blockquote class="quote">"Fermentation is cooking at the speed of the ingredient. My job is to be there when it is ready, and not before."</blockquote>
+  <p style="margin-top:18px; max-width:36em; color:color-mix(in srgb, var(--washi) 80%, transparent)">Ishikawa trained in Kyoto, ran the fermentation programme at two Tokyo counters, and took over this one in 2016. He serves every course himself.</p>
+</section>
+
+<section class="blk concrete" id="reserve">
+  <p class="mono">予約 · Reserve</p>
+  <h2 class="big">Twelve seats. Two seatings.</h2>
+  <form class="reserve-card" onsubmit="return false">
+    <label class="mono">Date<input type="date"></label>
+    <label class="mono">Seating<select><option>18:00</option><option>18:30</option><option>20:45</option><option>21:15</option></select></label>
+    <label class="mono">Guests (1–4)<input type="number" min="1" max="4" value="2"></label>
+    <label class="mono">Name<input type="text" autocomplete="name"></label>
+    <label class="mono">Email<input type="email" autocomplete="email"></label>
+    <p style="margin-top:6px"><a class="btn" href="#reserve">Hold the seats</a></p>
+  </form>
+</section>
+
+<footer class="foot">
+  <div class="brand" style="padding:0"><span class="hanko">麹</span><span class="wm">K<b style="color:var(--shu)">Ō</b>JI</span></div>
+  <p class="mono">14F, Tower 1972, Ginza, Tokyo</p>
+  <p class="mono">18:00–23:00 · Closed Sundays</p>
+  <p class="mono">reserve@koji.example</p>
+</footer>
+</body>
+</html>

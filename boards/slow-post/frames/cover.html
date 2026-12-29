@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Libre Franklin"; src: url("fonts/libre-franklin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 480px; height: 720px; overflow: hidden; }
+body { font-family: "Fraunces", Georgia, serif; background: #22343f; color: #fff; }
+.cover { position: relative; width: 480px; height: 720px; overflow: hidden; }
+.cover img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.scrim-top { position: absolute; left: 0; right: 0; top: 0; height: 264px; background: linear-gradient(to bottom, rgba(16,26,32,.84) 0%, rgba(16,26,32,.62) 52%, rgba(16,26,32,0) 100%); }
+.scrim-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 440px; background: linear-gradient(to top, rgba(13,22,27,.92) 0%, rgba(13,22,27,.84) 48%, rgba(13,22,27,.52) 78%, rgba(13,22,27,0) 100%); }
+header { position: absolute; top: 0; left: 0; right: 0; padding: 24px 24px 0; text-align: center; }
+.masthead { font-size: 84px; font-weight: 640; letter-spacing: -0.02em; line-height: 1.02; color: #fff; text-shadow: 0 2px 18px rgba(10,18,22,.35); white-space: nowrap; }
+.strapline { margin-top: 10px; font-family: "Libre Franklin", sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.92); }
+.furniture { position: absolute; top: 168px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: baseline; font-family: "Libre Franklin", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; border-top: 1px solid rgba(255,255,255,.55); padding-top: 8px; }
+.furniture .price { font-weight: 500; letter-spacing: .1em; }
+.lines { position: absolute; left: 24px; bottom: 24px; width: 312px; }
+.kicker { font-family: "Libre Franklin", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #ffcabd; text-shadow: 0 1px 8px rgba(10,18,22,.6); margin-bottom: 8px; }
+h1.main { font-size: 39px; font-weight: 620; line-height: 1.08; letter-spacing: -0.015em; color: #fff; margin-bottom: 16px; }
+.other { list-style: none; border-top: 1px solid rgba(255,255,255,.45); }
+.other li { font-size: 15.5px; font-weight: 480; line-height: 1.32; color: rgba(255,255,255,.96); padding: 7px 0 6px; border-bottom: 1px solid rgba(255,255,255,.28); }
+.other li:last-child { border-bottom: none; padding-bottom: 0; }
+.barcode { position: absolute; right: 24px; bottom: 24px; width: 96px; background: #fff; padding: 8px 8px 6px; }
+.barcode .bars { height: 30px; background: repeating-linear-gradient(to right, #1c262b 0 3px, transparent 3px 5px, #1c262b 5px 6px, transparent 6px 10px, #1c262b 10px 14px, transparent 14px 16px, #1c262b 16px 17px, transparent 17px 20px, #1c262b 20px 23px, transparent 23px 25px, #1c262b 25px 26px, transparent 26px 30px, #1c262b 30px 32px, transparent 32px 34px, #1c262b 34px 37px, transparent 37px 39px, #1c262b 39px 40px, transparent 40px 44px, #1c262b 44px 48px, transparent 48px 50px, #1c262b 50px 51px, transparent 51px 54px, #1c262b 54px 57px, transparent 57px 59px, #1c262b 59px 60px, transparent 60px 64px, #1c262b 64px 66px, transparent 66px 68px, #1c262b 68px 71px, transparent 71px 74px, #1c262b 74px 75px, transparent 75px 78px, #1c262b 78px 80px, transparent 80px 80px); }
+.barcode .num { margin-top: 4px; font-family: "Libre Franklin", sans-serif; font-size: 8.5px; letter-spacing: .28em; text-align: center; color: #1c262b; }
+</style></head><body>
+<div class="cover">
+<img class="photo" src="img/lewis.jpg" alt="The rocky coast of the Isle of Lewis, dark rock above the sea">
+<div class="scrim-top"></div>
+<div class="scrim-bottom"></div>
+<header>
+<div class="masthead">Slow Post</div>
+<p class="strapline">Letters, post and the people who still write by hand</p>
+</header>
+<div class="furniture"><span>Issue 07</span><span>Winter 2026</span><span class="price">Price £9</span></div>
+<div class="lines">
+<p class="kicker">The cover story, page 10</p>
+<h1 class="main">The last letter writers of the Hebrides</h1>
+<ul class="other">
+<li>Inside the night sort at Mount Pleasant, page 19</li>
+<li>Love, in pencil: wartime letters that came home, page 26</li>
+<li>Choose paper that makes you want to write, page 49</li>
+<li>Pen pals wanted: 24 readers, page 57</li>
+</ul>
+</div>
+<div class="barcode"><div class="bars"></div><div class="num">07</div></div>
+</div>
+</body></html>

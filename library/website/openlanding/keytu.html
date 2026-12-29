@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEYTU · OpenLandingPage (rebuilt)</title>
+<!--
+  Rebuilt for Canvas from OpenLandingPage, "KEYTU"
+  (github.com/Famanias/openlanding.page, commit
+  7ca8ba68638fdd6532c12222d60547858df0c97e), MIT, following the template's
+  published rebuild prompt (openlanding.page/copy/keytu-prompt.md) as a
+  static page: the scroll-driven ascent stage is shown as a fixed panel with
+  the route drawn at Camp 3, and the seven chapters follow as sections. The
+  hero photograph is a mountain photograph from the Canvas HTML5 UP shelf
+  (Aerial's backdrop, CC BY 3.0), tritone mapped at build time to black,
+  #0F1E33 and white exactly as the prompt specifies; product photographs use
+  the prompt's own fallback, hatched navy boxes labelled with their keys.
+  Fonts are local files in this library's openlanding/fonts folder. The
+  words are the template's own demo content: a board built from this
+  template replaces all of them with its subject's own. See SOURCES.md.
+-->
+<style>
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; src: url(fonts/BarlowCondensed-600.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; src: url(fonts/BarlowCondensed-800.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; src: url(fonts/Barlow-400.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; src: url(fonts/Barlow-500.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; src: url(fonts/IBMPlexMono-400.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; src: url(fonts/IBMPlexMono-500.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+:root { --black:#0B0C0E; --navy:#0F1E33; --white:#F5F6F7; --line:#2A3D5E; --mute:#A5AEBD; --deep:#16294A; }
+body { font-family: "Barlow", sans-serif; font-size: 16.5px; line-height: 1.55; color: var(--white); background: var(--black); }
+.cond { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.mono { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+header.bar { position: sticky; top: 0; z-index: 5; height: 68px; display: flex; align-items: center; gap: 30px; padding: 0 clamp(18px,4vw,52px); background: var(--black); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 11px; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.06em; }
+nav.main { display: flex; gap: 24px; margin-left: auto; }
+nav.main a { color: var(--mute); text-decoration: none; }
+.btn { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; padding: 13px 22px; border: 1px solid var(--white); color: var(--white); text-decoration: none; }
+.btn.solid { background: var(--white); color: var(--black); }
+.hero { position: relative; min-height: calc(100vh - 68px); display: flex; align-items: flex-end; padding: 56px clamp(18px,4vw,52px); overflow: hidden; }
+.hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,12,14,0.92), rgba(11,12,14,0.15) 55%); }
+.hero .in { position: relative; z-index: 2; max-width: 900px; }
+.hero h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(58px, 8.4vw, 128px); line-height: 0.94; margin: 14px 0 16px; }
+.hero p.lead { max-width: 34em; color: #DDE1E7; }
+.cta-row { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+.stage-wrap { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.stage { background: var(--navy); padding: 30px clamp(18px,3vw,44px); border-right: 1px solid var(--line); }
+.stage .readout { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(52px, 5.6vw, 84px); line-height: 1; }
+.meter { display: grid; gap: 9px; margin-top: 22px; }
+.meter div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 7px; color: var(--mute); }
+.meter div.on { color: var(--white); }
+.chapters { padding: 0 clamp(18px,3vw,44px); }
+.chapter { padding: 44px 0; border-bottom: 1px solid var(--line); }
+.chapter h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 50px); line-height: 1; margin: 8px 0 12px; }
+.hatch { border: 1px solid var(--line); background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(165,174,189,0.10) 10px 11px); display: grid; place-items: center; min-height: 150px; margin: 16px 0; }
+.hatch span { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; background: var(--black); padding: 4px 10px; color: var(--mute); }
+.spec { background: var(--white); color: var(--black); padding: 20px 22px; margin-top: 16px; outline: 1px dashed var(--black); outline-offset: -7px; }
+.spec table { width: 100%; border-collapse: collapse; }
+.spec td { padding: 6px 0; border-bottom: 1px solid #DDE1E7; }
+.spec td:first-child { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #56657F; }
+.spec td:last-child { text-align: right; font-weight: 500; }
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); margin-top: 16px; }
+.grid6 .cell { background: var(--black); padding: 14px; }
+.grid6 .hatch { min-height: 110px; margin: 0 0 10px; }
+.layers { display: grid; gap: 8px; margin-top: 16px; }
+.layers div { border: 1px solid var(--line); padding: 14px 16px; display: flex; justify-content: space-between; }
+.layers div.on { background: var(--white); color: var(--black); }
+footer.foot { padding: 40px clamp(18px,4vw,52px); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; color: var(--mute); }
+@media (max-width: 900px) { .stage-wrap { grid-template-columns: 1fr; } .grid6 { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo"><svg width="20" height="26" viewBox="0 0 20 26" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="4" fill="#F5F6F7"/><ellipse cx="10" cy="14" rx="8" ry="5" fill="#F5F6F7"/><ellipse cx="10" cy="23" rx="10" ry="3" fill="#F5F6F7" fill-opacity="0.55"/></svg>KEYTU</div>
+  <nav class="main mono"><a href="#base">Collection</a><a href="#c1">Layering</a><a href="#c3">Shells</a><a href="#c4">Down</a><a href="#summit">Lookbook</a></nav>
+  <a class="btn" href="#summit">Expedition list</a>
+</header>
+
+<section class="hero">
+  <img class="bg" src="img/keytu/hero-k2.jpg" alt="K2 above the treeline, tritone">
+  <div class="in">
+    <p class="mono" style="color:var(--mute)">Alpine equipment · Tested on K2</p>
+    <h1>Built above<br>the treeline.</h1>
+    <p class="lead">Shells, down and layers for the long climb. Every piece in the FW26 collection was worn on the Abruzzi Spur, from base camp at 5,000 metres to the summit at 8,611.</p>
+    <div class="cta-row"><a class="btn solid" href="#base">Begin the ascent</a><a class="btn" href="#summit">Expedition lookbook</a></div>
+  </div>
+</section>
+
+<div class="stage-wrap">
+  <div class="stage">
+    <p class="mono" style="color:var(--mute)">The stage · K2 from Concordia</p>
+    <svg viewBox="0 0 1000 620" style="width:100%; margin-top:16px" role="img" aria-label="K2 silhouette with the Abruzzi Spur route and camps">
+      <polygon points="60,620 430,90 520,190 610,60 940,620" fill="#16294A"/>
+      <polygon points="610,60 940,620 610,620" fill="#2A3D5E"/>
+      <polygon points="545,140 610,60 668,138 610,168" fill="#F5F6F7"/>
+      <path d="M880,590 C760,520 700,470 668,410 C640,355 655,300 628,238 C615,205 606,140 610,66" fill="none" stroke="#A5AEBD" stroke-width="3" stroke-dasharray="10 9"/>
+      <path d="M880,590 C760,520 700,470 668,410 C640,355 655,300 640,262" fill="none" stroke="#F5F6F7" stroke-width="4"/>
+      <g fill="#F5F6F7"><circle cx="880" cy="590" r="8"/><circle cx="700" cy="470" r="8"/><circle cx="668" cy="410" r="8"/><circle cx="640" cy="262" r="9"/></g>
+      <circle cx="640" cy="262" r="20" fill="none" stroke="#F5F6F7" stroke-opacity="0.6"/>
+      <g stroke="#2A3D5E"><line x1="80" y1="586" x2="920" y2="586"/><line x1="120" y1="566" x2="880" y2="566"/></g>
+    </svg>
+    <div class="readout">7,350 M</div>
+    <p class="mono" style="color:var(--mute); margin-top:6px">Camp 3 · The outer wall · 35.8825° N · 76.5133° E · Karakoram</p>
+    <div class="meter mono">
+      <div><span>Base Camp</span><span>5,000 m</span></div>
+      <div><span>Camp 1</span><span>6,050 m</span></div>
+      <div><span>Camp 2</span><span>6,700 m</span></div>
+      <div class="on"><span>Camp 3</span><span>7,350 m</span></div>
+      <div><span>Camp 4</span><span>7,900 m</span></div>
+      <div><span>Bottleneck</span><span>8,200 m</span></div>
+      <div><span>Summit</span><span>8,611 m</span></div>
+    </div>
+  </div>
+  <div class="chapters">
+    <article class="chapter" id="base">
+      <p class="mono" style="color:var(--mute)">5,000 m · Base Camp</p>
+      <h2>The FW26 collection.</h2>
+      <p>Six pieces, one system. Weights are for size M, colours are black, navy and white, and nothing carries a logo bigger than a thumbnail.</p>
+      <div class="grid6">
+        <div class="cell"><div class="hatch"><span>product-base</span></div><p class="mono">Base</p><p>Merino 200 Half-Zip · 218 g</p></div>
+        <div class="cell"><div class="hatch"><span>product-mid</span></div><p class="mono">Mid</p><p>Grid Fleece Hoody · 342 g</p></div>
+        <div class="cell"><div class="hatch"><span>product-shell</span></div><p class="mono">Shell</p><p>Summit Shell 3L · 412 g</p></div>
+        <div class="cell"><div class="hatch"><span>product-down</span></div><p class="mono">Down</p><p>8000 Down Suit · 1,980 g</p></div>
+        <div class="cell"><div class="hatch"><span>product-hands</span></div><p class="mono">Hands</p><p>Summit Mitt · 190 g</p></div>
+        <div class="cell"><div class="hatch"><span>product-gaiter</span></div><p class="mono">Feet</p><p>Alpine Gaiter · 156 g</p></div>
+      </div>
+    </article>
+    <article class="chapter" id="c1">
+      <p class="mono" style="color:var(--mute)">6,050 m · Camp 1</p>
+      <h2>Start with what touches skin.</h2>
+      <p>The Merino 200 Half-Zip is the layer that never comes off: it dries on the body, resists odour for the full rotation, and its half zip dumps heat on the walk in.</p>
+      <div class="spec"><p class="mono">FW26-BS-01 · Gear label</p><table>
+        <tr><td>Fabric</td><td>200 gsm merino, 17.5 micron</td></tr>
+        <tr><td>Weight</td><td>218 g</td></tr>
+        <tr><td>Fit</td><td>Next to skin, thumb loops</td></tr>
+      </table></div>
+    </article>
+    <article class="chapter" id="c2">
+      <p class="mono" style="color:var(--mute)">6,700 m · Camp 2</p>
+      <h2>Three layers. One job each.</h2>
+      <div class="layers mono">
+        <div><span>01 · Base</span><span>Move moisture</span></div>
+        <div class="on"><span>02 · Mid</span><span>Hold warmth</span></div>
+        <div><span>03 · Shell</span><span>Stop weather</span></div>
+      </div>
+      <p style="margin-top:14px">The Grid Fleece Hoody is the mid layer: a raised grid that traps air where you are still and vents it where you move.</p>
+    </article>
+    <article class="chapter" id="c3">
+      <p class="mono" style="color:var(--mute)">7,350 m · Camp 3</p>
+      <h2>The outer wall.</h2>
+      <p>The Summit Shell 3L is the piece the route is remembered by. Colourways: black, navy, white.</p>
+      <div class="spec"><p class="mono">FW26-SH-01 · Gear label</p><table>
+        <tr><td>Weight</td><td>412 g</td></tr>
+        <tr><td>Waterproof</td><td>28,000 mm</td></tr>
+        <tr><td>Breathability</td><td>25,000 g/m²</td></tr>
+        <tr><td>Fabric</td><td>3-layer, 40D face</td></tr>
+      </table></div>
+    </article>
+    <article class="chapter" id="c4">
+      <p class="mono" style="color:var(--mute)">7,900 m · Camp 4</p>
+      <h2>Nights on the Shoulder.</h2>
+      <p>The 8000 Down Suit is worn above Camp 4 and at every bivouac: 850 fill power, rated to −40 °C, and it packs into its own chest pocket.</p>
+      <div class="spec"><p class="mono">FW26-DN-01 · Gear label</p><table>
+        <tr><td>Fill</td><td>850 FP down</td></tr>
+        <tr><td>Rating</td><td>−40 °C</td></tr>
+        <tr><td>Weight</td><td>1,980 g</td></tr>
+      </table></div>
+    </article>
+    <article class="chapter" id="summit">
+      <p class="mono" style="color:var(--mute)">8,611 m · Summit</p>
+      <h2>8,611 metres. Nothing above but sky.</h2>
+      <p>The expedition list hears about restocks, route reports and the next collection first. One email a month, written from wherever the team is.</p>
+      <form onsubmit="return false" style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap">
+        <input type="email" placeholder="Email address" aria-label="Email address" style="font:inherit; padding:12px 14px; background:var(--black); border:1px solid var(--line); color:var(--white); min-width:260px">
+        <button class="btn solid" type="submit">Join the expedition list</button>
+      </form>
+    </article>
+  </div>
+</div>
+
+<footer class="foot">
+  <span class="mono">KEYTU · Alpine equipment</span>
+  <span class="mono">Tested on K2 · 35.8825° N · 76.5133° E</span>
+  <span class="mono">FW26</span>
+</footer>
+</body>
+</html>

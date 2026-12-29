@@ -1,0 +1,14 @@
+{
+  "description": "A canvas an agent fills and a person explores. Editing happens in files, never on the canvas.",
+  "name": "canvas",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "index": "node scripts/index.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node scripts/check.mjs && node --test tests/*.test.mjs",
+    "thumbs": "node scripts/thumbs.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

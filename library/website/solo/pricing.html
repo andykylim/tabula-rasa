@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · Solo family · Wren Pottery (sample)</title>
+<!--
+  Solo family, pricing or offer block. Original work for the
+  Canvas library, in the spirit of Carrd's one page sites. Three
+  offers, one marked, one primary button in the whole section
+  and it sits on the marked offer. Sample content: Wren Pottery,
+  and its prices agree with the services list, as they must.
+  See SOURCES.md one level up.
+  Tokens copied from library/shared/tokens.css: slate, bronze,
+  Inter. Frame size: desktop, 1280 x 800.
+-->
+<style>
+@font-face { font-family: 'Inter'; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+:root {
+  --size-2: 0.5rem; --size-3: 1rem; --size-4: 1.25rem; --size-5: 1.5rem; --size-6: 1.75rem; --size-7: 2rem; --size-8: 3rem;
+  --font-size-0: 0.75rem; --font-size-1: 0.875rem; --font-size-2: 1rem; --font-size-3: 1.125rem; --font-size-6: 2rem; --font-size-7: 2.5rem;
+  --line-height-1: 1.1; --line-height-2: 1.25; --line-height-4: 1.5;
+  --letter-spacing-1: 0.025em; --letter-spacing-4: 0.15em;
+  --radius-4: 12px; --radius-round: 100000px;
+  --shadow-2: 0 1px 2px rgba(28, 32, 36, 0.05), 0 4px 12px rgba(28, 32, 36, 0.07);
+  --slate-1: #fbfcfd; --slate-6: #d9d9e0; --slate-11: #60646c; --slate-12: #1c2024;
+  --bronze-7: #d3bcb3; --bronze-9: #a18072; --bronze-10: #957468; --bronze-11: #7d5e54;
+  --bg-app: var(--slate-1); --border-subtle: var(--slate-6); --text-low: var(--slate-11); --text-high: var(--slate-12);
+  --accent-border: var(--bronze-7); --accent-solid: var(--bronze-9); --accent-solid-hover: var(--bronze-10); --accent-text-low: var(--bronze-11); --accent-on-solid: #ffffff;
+}
+body { font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--text-high); background: var(--bg-app); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+section.pricing { width: 1280px; height: 800px; overflow: hidden; background: var(--bg-app); display: flex; align-items: center; justify-content: center; }
+.inner { width: 1024px; }
+.head { text-align: center; }
+.label { font-size: var(--font-size-0); font-weight: 600; letter-spacing: var(--letter-spacing-4); text-transform: uppercase; color: var(--accent-text-low); }
+h2 { margin-top: var(--size-4); font-size: var(--font-size-6); font-weight: 400; line-height: var(--line-height-2); letter-spacing: var(--letter-spacing-1); }
+.cards { margin-top: var(--size-8); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--size-5); align-items: stretch; }
+.card { position: relative; background: var(--bg-app); border: 1px solid var(--border-subtle); border-radius: var(--radius-4); padding: var(--size-7); display: flex; flex-direction: column; }
+.card.marked { border-color: var(--accent-border); box-shadow: var(--shadow-2); }
+.chip { position: absolute; top: calc(var(--size-3) * -1); left: var(--size-7); background: var(--accent-solid); color: var(--accent-on-solid); font-size: var(--font-size-0); font-weight: 600; letter-spacing: var(--letter-spacing-4); text-transform: uppercase; padding: var(--size-2) var(--size-3); border-radius: var(--radius-round); }
+h3 { font-size: var(--font-size-3); font-weight: 600; line-height: var(--line-height-2); }
+.price { margin-top: var(--size-4); font-size: var(--font-size-7); font-weight: 300; line-height: var(--line-height-1); }
+.period { margin-top: var(--size-2); font-size: var(--font-size-1); color: var(--text-low); }
+ul { list-style: none; margin-top: var(--size-6); margin-bottom: var(--size-7); padding: 0; }
+li { font-size: var(--font-size-2); line-height: var(--line-height-4); color: var(--text-low); padding: var(--size-2) 0; }
+.card .spacer { flex: 1; }
+a.button { display: block; text-align: center; font-size: var(--font-size-2); font-weight: 600; line-height: 1; padding: var(--size-3) var(--size-5); border-radius: var(--radius-round); text-decoration: none; }
+a.primary { background: var(--accent-solid); color: var(--accent-on-solid); }
+a.primary:hover { background: var(--accent-solid-hover); }
+a.ghost { background: transparent; color: var(--text-high); border: 1px solid var(--border-subtle); }
+p.note { margin-top: var(--size-7); text-align: center; font-size: var(--font-size-1); line-height: var(--line-height-4); color: var(--text-low); }
+</style>
+</head>
+<body>
+<section class="pricing">
+  <div class="inner">
+    <div class="head">
+      <p class="label">Prices</p>
+      <h2>Ways to learn</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Taster class</h3>
+        <p class="price">£48</p>
+        <p class="period">One Saturday morning</p>
+        <ul>
+          <li>Two pots of your own</li>
+          <li>Glazing and firing included</li>
+          <li>Collect in about three weeks</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="button ghost" href="#">Book a class</a>
+      </div>
+      <div class="card marked">
+        <p class="chip">Most booked</p>
+        <h3>Six week course</h3>
+        <p class="price">£210</p>
+        <p class="period">Six Wednesday evenings</p>
+        <ul>
+          <li>The same group each week</li>
+          <li>Your own shelf and 10 kg of clay</li>
+          <li>Two firings, glaze library included</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="button primary" href="#">Book a class</a>
+      </div>
+      <div class="card">
+        <h3>Studio membership</h3>
+        <p class="price">£60</p>
+        <p class="period">A month, for practised makers</p>
+        <ul>
+          <li>Eight hours of wheel time</li>
+          <li>Kiln space in every firing</li>
+          <li>Bring your own clay, or buy it here</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="button ghost" href="#">Book a class</a>
+      </div>
+    </div>
+    <p class="note">Prices include materials, glazing and firing unless a card says otherwise.</p>
+  </div>
+</section>
+</body>
+</html>
