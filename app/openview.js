@@ -459,10 +459,13 @@ export function createOpenView(deps) {
     $("open-hint").hidden = !(canRotate && !rotated);
     // The header floats over the top of the stage. The frame is
     // fitted into, and centred in, the space below it, header
-    // height plus a gap, so the top of the frame is never under
-    // the header. In rotated mode the header stays upright and the
-    // turned frame centres in the same space below it.
-    const inset = $("open-head").offsetHeight + 14;
+    // height plus a clear gap, so the top of the frame is never
+    // under the header and never crowds it either: when a frame
+    // fills its space the gap below the pill is this constant, so
+    // it is set generously. In rotated mode the header stays
+    // upright and the turned frame centres in the same space
+    // below it.
+    const inset = $("open-head").offsetHeight + 26;
     // The bottom bar floats over the stage's lower edge. Reserve
     // its height and the gap under it, so a fitted frame's bottom
     // is clear of the bar, never tucked underneath it.
